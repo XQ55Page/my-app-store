@@ -62,7 +62,8 @@ def token_check(repo):
 
 
 def head_sha(repo):
-    out = sh(["git", "ls-remote", clone_url(repo), "HEAD"]).stdout.split()
+    # Run outside the store checkout, whose git config carries the store's own token.
+    out = sh(["git", "ls-remote", clone_url(repo), "HEAD"], cwd=tempfile.gettempdir()).stdout.split()
     return out[0] if out else None
 
 
@@ -129,7 +130,7 @@ def main():
         with tempfile.TemporaryDirectory() as work:
             src = os.path.join(work, "src")
             try:
-                sh(["git", "clone", "-q", "--depth", "1", clone_url(repo), src])
+                sh(["git", "clone", "-q", "--depth", "1", clone_url(repo), src], cwd=work)
             except RuntimeError as e:
                 print(f"::error::{repo}: {e}")
                 failures.append(repo)
