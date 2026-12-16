@@ -6,3 +6,4 @@
 - Every app supports Arabic and English, and light and dark themes.
 - Always reply to the owner in Arabic.
 - Icons: the original XQ55 head, unchanged, in black on the gold gradient, with a body that shows what the app does.
+- After publishing an update, also send the owner the APK file in the conversation.
