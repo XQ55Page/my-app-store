@@ -2,9 +2,9 @@
 <resources>
     
     <!-- Launcher label: the short name (XQ, not XQ55) -->
-    <string name="app_name">XQ Apps</string>
+    <string name="app_name">XQ App Store</string>
     <!-- Full name, shown inside the app -->
-    <string name="store_title">XQ55 Apps</string>
+    <string name="store_title">XQ55 App Store</string>
     <string name="refresh">Refresh</string>
     <string name="auto_update">Auto-update</string>
     <string name="update_all">Update all (%d)</string>

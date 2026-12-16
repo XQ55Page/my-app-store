@@ -37,20 +37,21 @@ jobs:
         working-directory: store-app
         env:
           STORE_VERSION_CODE: ${{ github.run_number }}
+          STORE_REPO: XQ55Page/xq55-app-store
           STORE_KEYSTORE_PASSWORD: ${{ secrets.STORE_KEYSTORE_PASSWORD }}
           STORE_KEY_ALIAS: ${{ secrets.STORE_KEY_ALIAS }}
           STORE_KEY_PASSWORD: ${{ secrets.STORE_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/my-store.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/xq55-app-store.apk"
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "store-v1.0.${{ github.run_number }}" "$RUNNER_TEMP/my-store.apk" \
-            --title "XQ55 Apps 1.0.${{ github.run_number }}" \
+          gh release create "store-v1.0.${{ github.run_number }}" "$RUNNER_TEMP/xq55-app-store.apk" \
+            --title "XQ55 App Store 1.0.${{ github.run_number }}" \
             --notes "$(git log -1 --pretty=%s)"
 
   index:
