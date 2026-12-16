@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- App name: always English -->
-    <string name="app_name">XQ55 Apps</string>
+    
+    <!-- Launcher label: the short name (XQ, not XQ55) -->
+    <string name="app_name">XQ Apps</string>
+    <!-- Full name, shown inside the app -->
+    <string name="store_title">XQ55 Apps</string>
     <string name="refresh">Refresh</string>
     <string name="auto_update">Auto-update</string>
     <string name="auto_update_desc">Install updates in the background</string>
