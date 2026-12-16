@@ -59,16 +59,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 7,
-      "versionName": "0.3.2",
+      "versionCode": 17,
+      "versionName": "0.5.3",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 890116963,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.3.2-7/xq55-keyboard-0.3.2.apk",
-      "size": 34462700,
-      "changelog": "Keyboard follows style and theme changes while it is open",
-      "updatedAt": "2026-12-16T11:20:48Z",
-      "release": "xq55-keyboard-v0.3.2-7",
+      "assetId": 890356487,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.5.3-17/xq55-keyboard-0.5.3.apk",
+      "size": 34541925,
+      "changelog": "Centre the keyboard tools row",
+      "updatedAt": "2026-12-16T12:23:54Z",
+      "release": "xq55-keyboard-v0.5.3-17",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
@@ -100,5 +100,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T12:14:22Z"
+  "generatedAt": "2026-12-16T12:23:57Z"
 }
