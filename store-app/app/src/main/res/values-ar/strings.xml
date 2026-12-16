@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh">تحديث</string>
+    <string name="auto_update">التحديث التلقائي</string>
+    <string name="auto_update_desc">تثبيت التحديثات في الخلفية تلقائياً</string>
+    <string name="update_all">تحديث الكل (%d)</string>
+    <string name="load_error">تعذّر تحميل المتجر: %s</string>
+    <string name="no_apps">لا توجد تطبيقات بعد.</string>
+    <string name="version">الإصدار %s</string>
+    <string name="size_mb">%s م.ب</string>
+    <string name="working">جارٍ…</string>
+    <string name="incompatible">غير متوافق</string>
+    <string name="install">تثبيت</string>
+    <string name="update">تحديث</string>
+    <string name="open">فتح</string>
+    <string name="install_failed">فشل التثبيت (%d)</string>
+    <string name="channel_updates">التحديثات</string>
+    <string name="notif_updating">جارٍ تحديث %d تطبيق</string>
+    <string name="notif_available">تحديثات متوفرة (%d)</string>
+    <string name="list_separator">، </string>
+</resources>

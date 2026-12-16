@@ -21,6 +21,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "repo", "sources-state.json")
 INDEX = os.path.join(ROOT, "repo", "apps.json")
+NAMES = os.path.join(ROOT, "repo", "names.json")
 DRY = "--dry-run" in sys.argv
 OUT_DIR = os.environ.get("SYNC_OUT_DIR")  # keep built APKs here (for testing)
 
@@ -95,6 +96,18 @@ def build(src, work, kind, prep):
     return signed, m.group(1), int(m.group(2)), m.group(3), (label.group(1) if label else m.group(1))
 
 
+def readme_title(src):
+    """The app's full name: the first heading of its README."""
+    for f in ("README.md", "readme.md", "README"):
+        p = os.path.join(src, f)
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.startswith("#"):
+                        return line.lstrip("#").strip()
+    return None
+
+
 def published_versions():
     if not os.path.exists(INDEX):
         return {}
@@ -110,6 +123,10 @@ def main():
         with open(STATE, encoding="utf-8") as f:
             state = json.load(f)
     published = published_versions()
+    names = {}
+    if os.path.exists(NAMES):
+        with open(NAMES, encoding="utf-8") as f:
+            names = json.load(f)
     failures = []
 
     for s in sources:
@@ -137,6 +154,7 @@ def main():
                 continue
             subject = sh(["git", "log", "-1", "--format=%s"], cwd=src).stdout.strip()
             subject = re.sub(r"\s*\[skip ci\]", "", subject)
+            full_name = readme_title(src)
             try:
                 apk, pkg, code, vname, label = build(src, work, s.get("build", "plain"), s.get("prep"))
             except Exception as e:
@@ -157,11 +175,16 @@ def main():
                 final = os.path.join(work, f"{name}-{vname}.apk")
                 shutil.move(apk, final)
                 sh(["gh", "release", "create", tag, final, "--repo", os.environ["GITHUB_REPOSITORY"],
-                    "--title", f"{label} {vname}", "--notes", subject or vname])
+                    "--title", f"{full_name or label} {vname}", "--notes", subject or vname])
                 published[pkg] = code
+            if full_name:
+                names[pkg] = full_name
             state[repo] = {"sha": sha, "package": pkg, "versionCode": code}
 
     if not DRY:
+        with open(NAMES, "w", encoding="utf-8") as f:
+            json.dump(names, f, ensure_ascii=False, indent=2)
+            f.write("\n")
         with open(STATE, "w", encoding="utf-8") as f:
             json.dump(state, f, indent=2)
             f.write("\n")

@@ -2,4 +2,22 @@
 <resources>
     <!-- App name: always English -->
     <string name="app_name">XQ55 Apps</string>
+    <string name="refresh">Refresh</string>
+    <string name="auto_update">Auto-update</string>
+    <string name="auto_update_desc">Install updates in the background</string>
+    <string name="update_all">Update all (%d)</string>
+    <string name="load_error">Couldn\'t load the store: %s</string>
+    <string name="no_apps">No apps yet.</string>
+    <string name="version">Version %s</string>
+    <string name="size_mb">%s MB</string>
+    <string name="working">Working…</string>
+    <string name="incompatible">Not supported</string>
+    <string name="install">Install</string>
+    <string name="update">Update</string>
+    <string name="open">Open</string>
+    <string name="install_failed">Install failed (%d)</string>
+    <string name="channel_updates">Updates</string>
+    <string name="notif_updating">Updating %d apps</string>
+    <string name="notif_available">Updates available (%d)</string>
+    <string name="list_separator">, </string>
 </resources>
