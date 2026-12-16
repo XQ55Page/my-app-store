@@ -59,16 +59,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 17,
-      "versionName": "0.5.3",
+      "versionCode": 18,
+      "versionName": "0.5.4",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 890356487,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.5.3-17/xq55-keyboard-0.5.3.apk",
+      "assetId": 890384011,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.5.4-18/xq55-keyboard-0.5.4.apk",
       "size": 34541925,
-      "changelog": "Centre the keyboard tools row",
-      "updatedAt": "2026-12-16T12:23:54Z",
-      "release": "xq55-keyboard-v0.5.3-17",
+      "changelog": "Even settings layout, and UI rules to keep it even",
+      "updatedAt": "2026-12-16T12:31:08Z",
+      "release": "xq55-keyboard-v0.5.4-18",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
@@ -100,5 +100,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T12:23:57Z"
+  "generatedAt": "2026-12-16T12:31:12Z"
 }
