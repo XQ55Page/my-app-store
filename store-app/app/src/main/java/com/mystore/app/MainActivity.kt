@@ -15,6 +15,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -117,7 +119,6 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
     var refreshTick by remember { mutableIntStateOf(0) }
     val tasks by Installer.tasks.collectAsState()
     val installEvents by Installer.installEvents.collectAsState()
-    var autoUpdate by remember { mutableStateOf(Settings.autoUpdate(context)) }
 
     fun reload() = scope.launch {
         loading = true
@@ -144,6 +145,15 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
                 title = { Text(stringResource(R.string.store_title), fontWeight = FontWeight.Bold) },
                 actions = {
                     IconButton(onClick = { reload() }) { Icon(Icons.Default.Refresh, stringResource(R.string.refresh)) }
+                    var menu by remember { mutableStateOf(false) }
+                    Box {
+                        IconButton(onClick = { menu = true }) {
+                            Icon(Icons.Default.MoreVert, stringResource(R.string.more_options))
+                        }
+                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            SettingsMenuItems()
+                        }
+                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Bar, titleContentColor = Gold, actionIconContentColor = Gold
@@ -153,24 +163,6 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
     ) { pad ->
         PullToRefreshBox(isRefreshing = loading, onRefresh = { reload() }, modifier = Modifier.padding(pad)) {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp)) {
-                item {
-                    Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-                        Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text(stringResource(R.string.auto_update), fontWeight = FontWeight.SemiBold)
-                                Text(
-                                    stringResource(R.string.auto_update_desc),
-                                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Switch(checked = autoUpdate, onCheckedChange = {
-                                autoUpdate = it; Settings.setAutoUpdate(context, it)
-                            })
-                        }
-                        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-                        LanguagePicker()
-                    }
-                }
                 if (updates.size > 1) {
                     item {
                         Button(
@@ -251,24 +243,35 @@ private fun AppIcon(app: StoreApp) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** The ⋮ menu: auto-update on/off and the app language. */
 @Composable
-private fun LanguagePicker() {
+fun SettingsMenuItems() {
     val context = LocalContext.current
+    var autoUpdate by remember { mutableStateOf(Settings.autoUpdate(context)) }
     val lang by Settings.language(context).collectAsState()
+    DropdownMenuItem(
+        text = { Text(stringResource(R.string.auto_update)) },
+        onClick = { autoUpdate = !autoUpdate; Settings.setAutoUpdate(context, autoUpdate) },
+        trailingIcon = {
+            Checkbox(checked = autoUpdate, onCheckedChange = { autoUpdate = it; Settings.setAutoUpdate(context, it) })
+        },
+    )
+    HorizontalDivider()
+    Text(
+        stringResource(R.string.language),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+    )
     // Language names are written in their own language, so each is readable whatever is chosen.
-    val options = listOf("system" to stringResource(R.string.language_auto), "ar" to "العربية", "en" to "English")
-    Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
-        Text(stringResource(R.string.language), fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.height(8.dp))
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            options.forEachIndexed { i, (code, label) ->
-                SegmentedButton(
-                    selected = lang == code,
-                    onClick = { Settings.setLanguage(context, code) },
-                    shape = SegmentedButtonDefaults.itemShape(i, options.size),
-                ) { Text(label, maxLines = 1) }
-            }
-        }
+    listOf("system" to stringResource(R.string.language_auto), "ar" to "العربية", "en" to "English").forEach { (code, label) ->
+        DropdownMenuItem(
+            text = { Text(label) },
+            onClick = { Settings.setLanguage(context, code) },
+            leadingIcon = {
+                if (lang == code) Icon(Icons.Default.Check, null, tint = MaterialTheme.colorScheme.primary)
+                else Spacer(Modifier.size(24.dp))
+            },
+        )
     }
 }
