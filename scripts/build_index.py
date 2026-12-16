@@ -160,8 +160,11 @@ def main():
     for e in best.values():
         e.pop("_iconPath", None)
         # A committed icon in repo/icons wins; the version in the URL refreshes phone caches.
-        if os.path.exists(os.path.join(ICONS, e["packageName"] + ".png")):
-            e["iconUrl"] = raw_url(f"repo/icons/{e['packageName']}.png") + f"?v={e['versionCode']}"
+        icon = os.path.join(ICONS, e["packageName"] + ".png")
+        if os.path.exists(icon):
+            import hashlib
+            v = hashlib.sha256(open(icon, "rb").read()).hexdigest()[:10]
+            e["iconUrl"] = raw_url(f"repo/icons/{e['packageName']}.png") + f"?v={v}"
         apps.append(e)
     apps.sort(key=lambda a: a["name"].lower())
 
