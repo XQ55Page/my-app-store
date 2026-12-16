@@ -18,4 +18,6 @@
     <string name="notif_updating">جارٍ تحديث %d تطبيق</string>
     <string name="notif_available">تحديثات متوفرة (%d)</string>
     <string name="list_separator">، </string>
+    <string name="language">اللغة</string>
+    <string name="language_auto">تلقائي</string>
 </resources>

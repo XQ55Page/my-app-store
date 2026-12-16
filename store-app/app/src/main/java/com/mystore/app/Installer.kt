@@ -126,7 +126,7 @@ object Installer {
                 apkPath?.let { File(it).delete() }
             }
             else -> {
-                set(pkg, TaskState.Failed(message ?: context.getString(R.string.install_failed, status)))
+                set(pkg, TaskState.Failed(message ?: Settings.localized(context).getString(R.string.install_failed, status)))
                 apkPath?.let { File(it).delete() }
             }
         }

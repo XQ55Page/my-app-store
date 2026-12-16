@@ -24,7 +24,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.isSystemInDarkTheme
+import android.view.View
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -47,7 +51,7 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         setContent {
             // Follows the phone: Arabic or English (with its reading direction), light or dark.
-            XQ55Theme { StoreScreen(onInstall = ::install) }
+            AppLanguage { XQ55Theme { StoreScreen(onInstall = ::install) } }
         }
     }
 
@@ -70,15 +74,33 @@ private val DeepGold = Color(0xFF8A6A1F)
 private val LightColors = lightColorScheme(
     primary = DeepGold, onPrimary = Color.White, secondary = DeepGold,
     primaryContainer = Gold, onPrimaryContainer = Bar,
+    secondaryContainer = Gold, onSecondaryContainer = Bar,
     background = Color.White, surface = Color.White,
     surfaceContainerHighest = Color(0xFFF3F0E9), surfaceVariant = Color(0xFFF3F0E9),
 )
 private val DarkColors = darkColorScheme(
     primary = Gold, onPrimary = Bar, secondary = Gold,
     primaryContainer = DeepGold, onPrimaryContainer = Color.White,
+    secondaryContainer = DeepGold, onSecondaryContainer = Color.White,
     background = Color(0xFF0E0E0E), surface = Color(0xFF0E0E0E),
     surfaceContainerHighest = Color(0xFF232323), surfaceVariant = Color(0xFF232323),
 )
+
+/** Shows [content] in the language chosen in the app (or the phone's), with its reading direction. */
+@Composable
+fun AppLanguage(content: @Composable () -> Unit) {
+    val base = LocalContext.current
+    val lang by Settings.language(base).collectAsState()
+    val ctx = remember(base, lang) { Settings.localized(base, lang) }
+    val conf = ctx.resources.configuration
+    val dir = if (conf.layoutDirection == View.LAYOUT_DIRECTION_RTL) LayoutDirection.Rtl else LayoutDirection.Ltr
+    CompositionLocalProvider(
+        LocalContext provides ctx,
+        LocalConfiguration provides conf,
+        LocalLayoutDirection provides dir,
+        content = content,
+    )
+}
 
 @Composable
 fun XQ55Theme(content: @Composable () -> Unit) =
@@ -145,6 +167,8 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
                                 autoUpdate = it; Settings.setAutoUpdate(context, it)
                             })
                         }
+                        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                        LanguagePicker()
                     }
                 }
                 if (updates.size > 1) {
@@ -223,6 +247,28 @@ private fun AppIcon(app: StoreApp) {
     } else {
         Box(mod.background(Gold), contentAlignment = Alignment.Center) {
             Text(app.name.take(1), color = Bar, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LanguagePicker() {
+    val context = LocalContext.current
+    val lang by Settings.language(context).collectAsState()
+    // Language names are written in their own language, so each is readable whatever is chosen.
+    val options = listOf("system" to stringResource(R.string.language_auto), "ar" to "العربية", "en" to "English")
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+        Text(stringResource(R.string.language), fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(8.dp))
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            options.forEachIndexed { i, (code, label) ->
+                SegmentedButton(
+                    selected = lang == code,
+                    onClick = { Settings.setLanguage(context, code) },
+                    shape = SegmentedButtonDefaults.itemShape(i, options.size),
+                ) { Text(label, maxLines = 1) }
+            }
         }
     }
 }
