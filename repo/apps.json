@@ -31,16 +31,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 3,
-      "versionName": "1.0.2",
+      "versionCode": 4,
+      "versionName": "1.0.3",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 891457963,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.0.2-3/xq55-calendar-1.0.2.apk",
+      "assetId": 891575937,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.0.3-4/xq55-calendar-1.0.3.apk",
       "size": 6084271,
-      "changelog": "Choose country and city by hand for prayer times, no location permission needed (1.0.2)",
-      "updatedAt": "2026-12-16T16:49:54Z",
-      "release": "xq55-calendar-v1.0.2-3",
+      "changelog": "Refresh: spinning circle while refreshing, nothing left on the widget after (1.0.3)",
+      "updatedAt": "2026-12-16T17:20:18Z",
+      "release": "xq55-calendar-v1.0.3-4",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
     },
     {
@@ -73,16 +73,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 20,
-      "versionName": "0.5.6",
+      "versionCode": 22,
+      "versionName": "0.5.8",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 891395080,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.5.6-20/xq55-keyboard-0.5.6.apk",
+      "assetId": 891571480,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.5.8-22/xq55-keyboard-0.5.8.apk",
       "size": 34562405,
-      "changelog": "0.5.6: settings top rows even — one text size per row, no baseline shift",
-      "updatedAt": "2026-12-16T16:35:48Z",
-      "release": "xq55-keyboard-v0.5.6-20",
+      "changelog": "0.5.8: cloud style by default, larger keys, clipboard with pinning",
+      "updatedAt": "2026-12-16T17:19:08Z",
+      "release": "xq55-keyboard-v0.5.8-22",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T16:50:03Z"
+  "generatedAt": "2026-12-16T17:20:32Z"
 }
