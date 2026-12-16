@@ -92,8 +92,14 @@ for app in index:
             f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
         if pkg == "com.xq55.appstore":
             time.sleep(6)
-            adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
-            ui = adb("shell", "cat", "/sdcard/ui.xml", check=False)
+            ui = ""
+            for _ in range(4):  # read the list, scrolling down between reads
+                adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
+                ui += adb("shell", "cat", "/sdcard/ui.xml", check=False)
+                adb("shell", "input", "swipe", "540", "1800", "540", "600", "400", check=False)
+                time.sleep(2)
+            shown = sorted(set(re.findall(r'text="(XQ55[^"]*)"', ui)))
+            notes.append("store shows: " + ", ".join(shown))
             missing = [a["name"] for a in index if a["name"] not in ui and a["packageName"] != pkg]
             with open(os.path.join(OUT, f"{pkg}.png"), "wb") as f:
                 f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
