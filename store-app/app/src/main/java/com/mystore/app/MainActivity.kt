@@ -119,7 +119,7 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(context.getString(R.string.app_name), fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(R.string.store_title), fontWeight = FontWeight.Bold) },
                 actions = {
                     IconButton(onClick = { reload() }) { Icon(Icons.Default.Refresh, stringResource(R.string.refresh)) }
                 },
