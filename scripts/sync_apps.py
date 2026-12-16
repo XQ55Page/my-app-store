@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Build the apps listed in sources.json and publish new versions as store releases.
+
+For each source repository: if its newest commit has not been seen yet, clone it,
+build an APK, sign it with the store key, and publish a release when its
+versionCode is higher than the one in the store. State is kept in repo/sources-state.json.
+
+Env: APPS_TOKEN (read access to the app repositories), GH_TOKEN (to create releases),
+ANDROID_HOME, STORE_KEYSTORE_FILE/PASSWORD, STORE_KEY_ALIAS/PASSWORD.
+--dry-run builds and signs but publishes nothing and keeps the state unchanged.
+"""
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE = os.path.join(ROOT, "repo", "sources-state.json")
+INDEX = os.path.join(ROOT, "repo", "apps.json")
+DRY = "--dry-run" in sys.argv
+OUT_DIR = os.environ.get("SYNC_OUT_DIR")  # keep built APKs here (for testing)
+
+
+def sh(cmd, cwd=None, check=True):
+    print("+", cmd if isinstance(cmd, str) else " ".join(cmd), flush=True)
+    return subprocess.run(cmd, cwd=cwd, check=check, shell=isinstance(cmd, str),
+                          capture_output=True, text=True)
+
+
+def build_tools():
+    sdk = os.environ["ANDROID_HOME"]
+    return sorted(glob.glob(f"{sdk}/build-tools/*"), key=lambda p: [int(x) for x in re.findall(r"\d+", os.path.basename(p))])[-1]
+
+
+def clone_url(repo):
+    tok = os.environ.get("APPS_TOKEN")
+    return f"https://x-access-token:{tok}@github.com/{repo}" if tok else f"https://github.com/{repo}"
+
+
+def head_sha(repo):
+    out = sh(["git", "ls-remote", clone_url(repo), "HEAD"]).stdout.split()
+    return out[0] if out else None
+
+
+def build(src, work, kind, prep):
+    if prep:
+        sh([os.path.join(ROOT, prep), src])
+    raw = os.path.join(work, "raw.apk")
+    if kind == "plain":
+        r = sh([os.path.join(ROOT, "builders", "plain.sh"), src, raw], check=False)
+    else:
+        gradle = "./gradlew" if os.path.exists(os.path.join(src, "gradlew")) else "gradle"
+        if gradle == "./gradlew":
+            os.chmod(os.path.join(src, "gradlew"), 0o755)
+        r = sh([gradle, "assembleRelease", "--no-daemon", "-q"], cwd=src, check=False)
+        apks = glob.glob(os.path.join(src, "*", "build", "outputs", "apk", "release", "*.apk"))
+        if r.returncode == 0 and apks:
+            shutil.copy(apks[0], raw)
+    if r.returncode != 0 or not os.path.exists(raw):
+        raise RuntimeError((r.stdout + r.stderr)[-3000:])
+    signed = os.path.join(work, "signed.apk")
+    bt = build_tools()
+    sh([f"{bt}/apksigner", "sign", "--ks", os.environ["STORE_KEYSTORE_FILE"],
+        "--ks-pass", "env:STORE_KEYSTORE_PASSWORD", "--ks-key-alias", os.environ["STORE_KEY_ALIAS"],
+        "--key-pass", "env:STORE_KEY_PASSWORD", "--out", signed, raw])
+    sh([f"{bt}/apksigner", "verify", signed])
+    badge = sh([f"{bt}/aapt2", "dump", "badging", signed]).stdout
+    m = re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", badge)
+    label = re.search(r"^application-label:'([^']*)'", badge, re.M)
+    return signed, m.group(1), int(m.group(2)), m.group(3), (label.group(1) if label else m.group(1))
+
+
+def published_versions():
+    if not os.path.exists(INDEX):
+        return {}
+    with open(INDEX, encoding="utf-8") as f:
+        return {a["packageName"]: a["versionCode"] for a in json.load(f).get("apps", [])}
+
+
+def main():
+    with open(os.path.join(ROOT, "sources.json"), encoding="utf-8") as f:
+        sources = json.load(f)
+    state = {}
+    if os.path.exists(STATE):
+        with open(STATE, encoding="utf-8") as f:
+            state = json.load(f)
+    published = published_versions()
+    failures = []
+
+    for s in sources:
+        repo = s["repo"]
+        name = repo.split("/")[1]
+        sha = head_sha(repo)
+        prev = state.get(repo, {})
+        if not DRY and sha in (prev.get("sha"), prev.get("failedSha")):
+            print(f"{repo}: no new commits")
+            continue
+        print(f"== {repo} @ {sha[:7]}", flush=True)
+        with tempfile.TemporaryDirectory() as work:
+            src = os.path.join(work, "src")
+            sh(["git", "clone", "-q", "--depth", "1", clone_url(repo), src])
+            subject = sh(["git", "log", "-1", "--format=%s"], cwd=src).stdout.strip()
+            subject = re.sub(r"\s*\[skip ci\]", "", subject)
+            try:
+                apk, pkg, code, vname, label = build(src, work, s.get("build", "plain"), s.get("prep"))
+            except Exception as e:
+                print(f"::error::{repo} failed to build:\n{e}")
+                failures.append(repo)
+                state[repo] = {**prev, "failedSha": sha}
+                continue
+            print(f"{repo}: {pkg} {vname} ({code}), store has {published.get(pkg)}")
+            if OUT_DIR:
+                shutil.copy(apk, os.path.join(OUT_DIR, f"{name}.apk"))
+            if code > published.get(pkg, -1) and not DRY:
+                tag = f"{name}-v{vname}-{code}"
+                final = os.path.join(work, f"{name}-{vname}.apk")
+                shutil.move(apk, final)
+                sh(["gh", "release", "create", tag, final, "--repo", os.environ["GITHUB_REPOSITORY"],
+                    "--title", f"{label} {vname}", "--notes", subject or vname])
+                published[pkg] = code
+            state[repo] = {"sha": sha, "package": pkg, "versionCode": code}
+
+    if not DRY:
+        with open(STATE, "w", encoding="utf-8") as f:
+            json.dump(state, f, indent=2)
+            f.write("\n")
+    if failures:
+        sys.exit(f"Failed: {', '.join(failures)}")
+
+
+if __name__ == "__main__":
+    main()

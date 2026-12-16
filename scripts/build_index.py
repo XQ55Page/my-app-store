@@ -70,7 +70,7 @@ def badging(apk):
     if not m:
         raise ValueError("not a valid APK")
     info["packageName"], info["versionCode"], info["versionName"] = m.group(1), int(m.group(2)), m.group(3)
-    m = re.search(r"^application-label-ar:'([^']*)'", out, re.M) or re.search(r"^application-label:'([^']*)'", out, re.M)
+    m = re.search(r"^application-label:'([^']*)'", out, re.M)
     info["name"] = m.group(1) if m else info["packageName"]
     m = re.search(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", out, re.M)
     info["minSdk"] = int(m.group(1)) if m else 1
