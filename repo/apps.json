@@ -3,17 +3,17 @@
   "apps": [
     {
       "packageName": "com.mystore.app",
-      "versionCode": 2,
-      "versionName": "1.0.2",
-      "name": "متجري",
+      "versionCode": 3,
+      "versionName": "1.0.3",
+      "name": "My Store",
       "minSdk": 26,
-      "assetId": 889807203,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/store-v1.0.2/my-store.apk",
+      "assetId": 889866864,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/store-v1.0.3/my-store.apk",
       "size": 1370733,
-      "changelog": "Ignore Python cache files",
-      "updatedAt": "2026-12-16T10:00:08Z",
-      "release": "store-v1.0.2"
+      "changelog": "Use English app name and add naming rule",
+      "updatedAt": "2026-12-16T10:15:14Z",
+      "release": "store-v1.0.3"
     }
   ],
-  "generatedAt": "2026-12-16T10:00:18Z"
+  "generatedAt": "2026-12-16T10:15:24Z"
 }
