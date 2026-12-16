@@ -1,0 +1,44 @@
+package com.mystore.app
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** Draws the store screen; run with -Pshots to save PNGs in build/shots. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34])
+class ScreensTest {
+    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val apps = listOf(
+        StoreApp("com.xq55.browser", "XQ55 Browser", 12, "2.1", "", null, "", 130_000, "", 26),
+        StoreApp("com.xq55.keyboard", "XQ55 Keyboard", 7, "0.3.2", "", null, "", 34_000_000, "", 26),
+        StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "", 230_000, "", 26),
+    )
+
+    private fun shot(name: String) {
+        rule.setContent {
+            XQ55Theme { StoreScreen(onInstall = {}, preview = apps) }
+        }
+        rule.waitForIdle()
+        val dir = File(System.getProperty("shots.dir") ?: "build/shots").apply { mkdirs() }
+        val view = rule.activity.window.decorView
+        val bmp = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        view.draw(Canvas(bmp))
+        File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test @Config(qualifiers = "en-w400dp-h700dp-notnight") fun englishLight() = shot("en-light")
+    @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun englishDark() = shot("en-dark")
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun arabicLight() = shot("ar-light")
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-night") fun arabicDark() = shot("ar-dark")
+}

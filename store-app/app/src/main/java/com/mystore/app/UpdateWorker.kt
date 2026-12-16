@@ -52,16 +52,16 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         ) return
         val nm = ctx.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "التحديثات", NotificationManager.IMPORTANCE_DEFAULT)
+            NotificationChannel(CHANNEL, ctx.getString(R.string.channel_updates), NotificationManager.IMPORTANCE_DEFAULT)
         )
         val open = PendingIntent.getActivity(
             ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
-        val title = if (autoInstalled) "جارٍ تحديث ${names.size} تطبيق" else "تحديثات متوفرة (${names.size})"
+        val title = ctx.getString(if (autoInstalled) R.string.notif_updating else R.string.notif_available, names.size)
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
             .setContentTitle(title)
-            .setContentText(names.joinToString("، "))
+            .setContentText(names.joinToString(ctx.getString(R.string.list_separator)))
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()

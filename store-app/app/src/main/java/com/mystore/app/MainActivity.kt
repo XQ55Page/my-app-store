@@ -23,11 +23,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -46,11 +46,8 @@ class MainActivity : ComponentActivity() {
         UpdateWorker.schedule(this)
         if (Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         setContent {
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                MaterialTheme(colorScheme = lightColorScheme(primary = Green, secondary = Green)) {
-                    StoreScreen(onInstall = ::install)
-                }
-            }
+            // Follows the phone: Arabic or English (with its reading direction), light or dark.
+            XQ55Theme { StoreScreen(onInstall = ::install) }
         }
     }
 
@@ -66,11 +63,30 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private val Green = Color(0xFF1E6B52)
+// XQ55 colours: black bar, gold accents.
+private val Bar = Color(0xFF141414)
+private val Gold = Color(0xFFE8CB82)
+private val DeepGold = Color(0xFF8A6A1F)
+private val LightColors = lightColorScheme(
+    primary = DeepGold, onPrimary = Color.White, secondary = DeepGold,
+    primaryContainer = Gold, onPrimaryContainer = Bar,
+    background = Color.White, surface = Color.White,
+    surfaceContainerHighest = Color(0xFFF3F0E9), surfaceVariant = Color(0xFFF3F0E9),
+)
+private val DarkColors = darkColorScheme(
+    primary = Gold, onPrimary = Bar, secondary = Gold,
+    primaryContainer = DeepGold, onPrimaryContainer = Color.White,
+    background = Color(0xFF0E0E0E), surface = Color(0xFF0E0E0E),
+    surfaceContainerHighest = Color(0xFF232323), surfaceVariant = Color(0xFF232323),
+)
+
+@Composable
+fun XQ55Theme(content: @Composable () -> Unit) =
+    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors, content = content)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StoreScreen(onInstall: (StoreApp) -> Unit) {
+fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var apps by remember { mutableStateOf<List<StoreApp>>(emptyList()) }
@@ -87,12 +103,14 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit) {
         try {
             apps = StoreRepository.fetchIndex()
         } catch (e: Exception) {
-            error = "تعذّر تحميل المتجر: ${e.message}"
+            error = context.getString(R.string.load_error, e.message ?: "")
         }
         loading = false
     }
 
-    LaunchedEffect(Unit) { reload() }
+    LaunchedEffect(Unit) {
+        if (preview != null) { apps = preview; loading = false } else reload()
+    }
     // Re-read installed versions when returning to the app or after an install.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refreshTick++ }
     val entries = remember(apps, refreshTick, installEvents) { StoreRepository.withStatus(context, apps) }
@@ -103,10 +121,10 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit) {
             TopAppBar(
                 title = { Text(context.getString(R.string.app_name), fontWeight = FontWeight.Bold) },
                 actions = {
-                    IconButton(onClick = { reload() }) { Icon(Icons.Default.Refresh, "تحديث") }
+                    IconButton(onClick = { reload() }) { Icon(Icons.Default.Refresh, stringResource(R.string.refresh)) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Green, titleContentColor = Color.White, actionIconContentColor = Color.White
+                    containerColor = Bar, titleContentColor = Gold, actionIconContentColor = Gold
                 ),
             )
         },
@@ -117,9 +135,9 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit) {
                     Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
                         Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Text("التحديث التلقائي", fontWeight = FontWeight.SemiBold)
+                                Text(stringResource(R.string.auto_update), fontWeight = FontWeight.SemiBold)
                                 Text(
-                                    "تثبيت التحديثات في الخلفية تلقائياً",
+                                    stringResource(R.string.auto_update_desc),
                                     fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
@@ -134,14 +152,14 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit) {
                         Button(
                             onClick = { updates.forEach { onInstall(it.app) } },
                             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
-                        ) { Text("تحديث الكل (${updates.size})") }
+                        ) { Text(stringResource(R.string.update_all, updates.size)) }
                     }
                 }
                 error?.let { msg ->
                     item { Text(msg, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(16.dp)) }
                 }
                 if (!loading && error == null && entries.isEmpty()) {
-                    item { Text("لا توجد تطبيقات بعد.", modifier = Modifier.padding(16.dp)) }
+                    item { Text(stringResource(R.string.no_apps), modifier = Modifier.padding(16.dp)) }
                 }
                 items(entries, key = { it.app.packageName }) { entry ->
                     AppCard(entry, tasks[entry.app.packageName], onInstall)
@@ -162,10 +180,9 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(app.name, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    val sub = buildString {
-                        append("الإصدار ${app.versionName}")
-                        if (app.size > 0) append(" • ${"%.1f".format(app.size / 1_048_576.0)} م.ب")
-                    }
+                    val version = stringResource(R.string.version, app.versionName)
+                    val size = stringResource(R.string.size_mb, String.format(java.util.Locale.ROOT, "%.1f", app.size / 1_048_576.0))
+                    val sub = if (app.size > 0) "$version • $size" else version
                     Text(sub, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Spacer(Modifier.width(8.dp))
@@ -190,11 +207,11 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
 private fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onOpen: () -> Unit) {
     val busy = task is TaskState.Downloading || task is TaskState.Installing
     when {
-        busy -> OutlinedButton(onClick = {}, enabled = false) { Text("جارٍ…") }
-        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false) { Text("غير متوافق") }
-        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }) { Text("تثبيت") }
-        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }) { Text("تحديث") }
-        else -> OutlinedButton(onClick = onOpen) { Text("فتح") }
+        busy -> OutlinedButton(onClick = {}, enabled = false) { Text(stringResource(R.string.working)) }
+        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false) { Text(stringResource(R.string.incompatible)) }
+        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }) { Text(stringResource(R.string.install)) }
+        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }) { Text(stringResource(R.string.update)) }
+        else -> OutlinedButton(onClick = onOpen) { Text(stringResource(R.string.open)) }
     }
 }
 
@@ -204,8 +221,8 @@ private fun AppIcon(app: StoreApp) {
     if (app.iconUrl != null) {
         AsyncImage(model = app.iconUrl, contentDescription = null, modifier = mod)
     } else {
-        Box(mod.background(Green), contentAlignment = Alignment.Center) {
-            Text(app.name.take(1), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Box(mod.background(Gold), contentAlignment = Alignment.Center) {
+            Text(app.name.take(1), color = Bar, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
     }
 }

@@ -156,8 +156,20 @@ def main():
                     entry.pop("iconUrl", None)
                 best[entry["packageName"]] = entry
 
+    # Full app names (the README title); the short name is only the launcher label.
+    names = {}
+    names_file = os.path.join(ROOT, "repo", "names.json")
+    if os.path.exists(names_file):
+        with open(names_file, encoding="utf-8") as f:
+            names = json.load(f)
+    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+        store_title = next((l.lstrip("#").strip() for l in f if l.startswith("#")), None)
+    if store_title:
+        names["com.mystore.app"] = store_title
+
     apps = []
     for e in best.values():
+        e["name"] = names.get(e["packageName"], e["name"])
         e.pop("_iconPath", None)
         # A committed icon in repo/icons wins; the version in the URL refreshes phone caches.
         icon = os.path.join(ICONS, e["packageName"] + ".png")
