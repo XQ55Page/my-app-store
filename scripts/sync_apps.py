@@ -145,11 +145,11 @@ def main():
                 state[repo] = {**prev, "failedSha": sha}
                 continue
             print(f"{repo}: {pkg} {vname} ({code}), store has {published.get(pkg)}")
-            if s.get("icon") and os.path.exists(os.path.join(src, s["icon"])):
-                icon = os.path.join(ROOT, "repo", "icons", f"{pkg}.png")
-                r = sh(["convert", os.path.join(src, s["icon"]), "-resize", "192x192", icon], check=False)
-                if r.returncode != 0:
-                    shutil.copy(os.path.join(src, s["icon"]), icon)
+            # Draw the launcher icon from the app's own source, as the phone shows it.
+            r = sh([sys.executable, os.path.join(ROOT, "scripts", "render_icon.py"), src,
+                    os.path.join(ROOT, "repo", "icons", f"{pkg}.png"), "192"], check=False)
+            if r.returncode != 0:
+                print(f"::warning::{repo}: icon not drawn: {r.stderr.strip()[-500:]}")
             if OUT_DIR:
                 shutil.copy(apk, os.path.join(OUT_DIR, f"{name}.apk"))
             if code > published.get(pkg, -1) and not DRY:

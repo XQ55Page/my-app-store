@@ -23,6 +23,11 @@ jobs:
         with:
           ref: main
 
+      - name: Draw the store icon
+        run: |
+          pip install --quiet cairosvg
+          python3 scripts/render_icon.py store-app repo/icons/com.mystore.app.png 192
+
       - name: Build apps.json from releases
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
