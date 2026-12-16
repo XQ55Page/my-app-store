@@ -44,7 +44,7 @@ jobs:
           fi
           git commit -m "Update store index"
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git fetch -q origin main && git rebase --onto FETCH_HEAD HEAD~1 && git push origin HEAD:main && exit 0
             sleep 5
           done
           exit 1
