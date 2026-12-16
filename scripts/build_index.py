@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Build repo/apps.json from this repository's GitHub Releases.
+
+Every .apk attached to a (non-draft, non-prerelease) release becomes a store entry.
+For each package only the highest versionCode is listed. The release notes become
+the "what's new" text. An optional .png attached to the same release is used as the icon;
+otherwise the icon is extracted from the APK.
+
+Runs inside GitHub Actions (needs GITHUB_REPOSITORY and GITHUB_TOKEN).
+"""
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INDEX = os.path.join(ROOT, "repo", "apps.json")
+ICONS = os.path.join(ROOT, "repo", "icons")
+REPO = os.environ.get("GITHUB_REPOSITORY", "")
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
+BRANCH = os.environ.get("STORE_BRANCH", "main")
+API = os.environ.get("GITHUB_API_URL", "https://api.github.com")
+
+
+def find_aapt2():
+    if shutil.which("aapt2"):
+        return "aapt2"
+    sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or "/usr/local/lib/android/sdk"
+    found = sorted(glob.glob(os.path.join(sdk, "build-tools", "*", "aapt2")))
+    if not found:
+        sys.exit("aapt2 not found: install Android build-tools")
+    return found[-1]
+
+
+AAPT2 = None
+
+
+def api(path):
+    req = urllib.request.Request(API + path, headers={
+        "Accept": "application/vnd.github+json",
+        **({"Authorization": f"Bearer {TOKEN}"} if TOKEN else {}),
+    })
+    with urllib.request.urlopen(req) as r:
+        return json.load(r)
+
+
+def download(url, dest):
+    req = urllib.request.Request(url, headers={
+        "Accept": "application/octet-stream",
+        **({"Authorization": f"Bearer {TOKEN}"} if TOKEN else {}),
+    })
+    with urllib.request.urlopen(req) as r, open(dest, "wb") as f:
+        shutil.copyfileobj(r, f)
+
+
+def badging(apk):
+    """Read package name, versions, label, minSdk and icon path from an APK."""
+    global AAPT2
+    AAPT2 = AAPT2 or find_aapt2()
+    out = subprocess.run([AAPT2, "dump", "badging", apk], capture_output=True, text=True).stdout
+    info = {}
+    m = re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", out)
+    if not m:
+        raise ValueError("not a valid APK")
+    info["packageName"], info["versionCode"], info["versionName"] = m.group(1), int(m.group(2)), m.group(3)
+    m = re.search(r"^application-label-ar:'([^']*)'", out, re.M) or re.search(r"^application-label:'([^']*)'", out, re.M)
+    info["name"] = m.group(1) if m else info["packageName"]
+    m = re.search(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", out, re.M)
+    info["minSdk"] = int(m.group(1)) if m else 1
+    # Highest-density PNG icon, if the APK has one (adaptive XML icons are skipped).
+    icons = re.findall(r"^application-icon-(\d+):'([^']+)'", out, re.M)
+    pngs = [(int(d), p) for d, p in icons if p.endswith(".png")]
+    info["_iconPath"] = max(pngs)[1] if pngs else None
+    return info
+
+
+def extract_icon(apk, inner, dest):
+    try:
+        with zipfile.ZipFile(apk) as z, open(dest, "wb") as f:
+            f.write(z.read(inner))
+        return True
+    except Exception:
+        return False
+
+
+def raw_url(path):
+    return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{path}"
+
+
+def main():
+    if not REPO:
+        sys.exit("GITHUB_REPOSITORY is not set")
+    old = {}
+    if os.path.exists(INDEX):
+        with open(INDEX, encoding="utf-8") as f:
+            for a in json.load(f).get("apps", []):
+                old[a.get("assetId")] = a
+
+    releases, page = [], 1
+    while True:
+        batch = api(f"/repos/{REPO}/releases?per_page=100&page={page}")
+        releases += batch
+        if len(batch) < 100:
+            break
+        page += 1
+
+    best = {}  # packageName -> entry
+    os.makedirs(ICONS, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        for rel in releases:
+            if rel.get("draft") or rel.get("prerelease"):
+                continue
+            pngs = [a for a in rel["assets"] if a["name"].lower().endswith(".png")]
+            for asset in rel["assets"]:
+                if not asset["name"].lower().endswith(".apk"):
+                    continue
+                cached = old.get(asset["id"])
+                apk = None
+                if cached and cached.get("size") == asset["size"]:
+                    entry = dict(cached)
+                else:
+                    apk = os.path.join(tmp, f"{asset['id']}.apk")
+                    print(f"Reading {asset['name']} from release {rel['tag_name']}")
+                    download(asset["url"], apk)
+                    try:
+                        entry = badging(apk)
+                    except ValueError as e:
+                        print(f"  skipped: {e}")
+                        continue
+                entry.update({
+                    "assetId": asset["id"],
+                    "apkUrl": asset["browser_download_url"],
+                    "size": asset["size"],
+                    "changelog": (rel.get("body") or "").strip(),
+                    "updatedAt": rel.get("published_at") or rel.get("created_at"),
+                    "release": rel["tag_name"],
+                })
+                prev = best.get(entry["packageName"])
+                if prev and prev["versionCode"] >= entry["versionCode"]:
+                    continue
+                # Icon: a PNG attached to the release wins; else the one inside the APK.
+                icon_file = os.path.join(ICONS, entry["packageName"] + ".png")
+                if pngs:
+                    download(pngs[0]["url"], icon_file)
+                    entry["iconUrl"] = raw_url(f"repo/icons/{entry['packageName']}.png")
+                elif apk and entry.get("_iconPath") and extract_icon(apk, entry["_iconPath"], icon_file):
+                    entry["iconUrl"] = raw_url(f"repo/icons/{entry['packageName']}.png")
+                elif not os.path.exists(icon_file):
+                    entry.pop("iconUrl", None)
+                best[entry["packageName"]] = entry
+
+    apps = []
+    for e in best.values():
+        e.pop("_iconPath", None)
+        apps.append(e)
+    apps.sort(key=lambda a: a["name"].lower())
+
+    data = {"repo": REPO, "apps": apps}
+    if os.path.exists(INDEX):
+        with open(INDEX, encoding="utf-8") as f:
+            prev = json.load(f)
+        if prev.get("apps") == apps:
+            print("Index unchanged.")
+            return
+    data["generatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(INDEX, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"Wrote {len(apps)} app(s) to repo/apps.json")
+
+
+if __name__ == "__main__":
+    main()

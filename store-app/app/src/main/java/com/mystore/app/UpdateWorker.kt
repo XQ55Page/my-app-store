@@ -1,0 +1,88 @@
+package com.mystore.app
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.work.Constraints
+import androidx.work.CoroutineWorker
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
+import java.util.concurrent.TimeUnit
+
+/** Periodically checks the store for new versions of installed apps. */
+class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+
+    override suspend fun doWork(): Result {
+        val ctx = applicationContext
+        val updates = try {
+            StoreRepository.withStatus(ctx, StoreRepository.fetchIndex())
+                .filter { it.status == AppStatus.UPDATE_AVAILABLE }
+        } catch (_: Exception) {
+            return Result.retry()
+        }
+        if (updates.isEmpty()) return Result.success()
+
+        val silentlyUpdated = mutableListOf<String>()
+        if (Settings.autoUpdate(ctx) && Build.VERSION.SDK_INT >= 31 &&
+            ctx.packageManager.canRequestPackageInstalls()
+        ) {
+            // Install the store's own update last, since installing it restarts this process.
+            for (e in updates.sortedBy { it.app.packageName == ctx.packageName }) {
+                Installer.downloadAndInstall(ctx, e.app)
+                silentlyUpdated += e.app.name
+            }
+        }
+        notify(ctx, updates.map { it.app.name }, silentlyUpdated.isNotEmpty())
+        return Result.success()
+    }
+
+    private fun notify(ctx: Context, names: List<String>, autoInstalled: Boolean) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL, "التحديثات", NotificationManager.IMPORTANCE_DEFAULT)
+        )
+        val open = PendingIntent.getActivity(
+            ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+        )
+        val title = if (autoInstalled) "جارٍ تحديث ${names.size} تطبيق" else "تحديثات متوفرة (${names.size})"
+        val n = NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(android.R.drawable.stat_sys_download_done)
+            .setContentTitle(title)
+            .setContentText(names.joinToString("، "))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        NotificationManagerCompat.from(ctx).notify(1, n)
+    }
+
+    companion object {
+        private const val CHANNEL = "updates"
+
+        fun schedule(context: Context) {
+            val req = PeriodicWorkRequestBuilder<UpdateWorker>(6, TimeUnit.HOURS)
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .build()
+            WorkManager.getInstance(context)
+                .enqueueUniquePeriodicWork("update-check", ExistingPeriodicWorkPolicy.KEEP, req)
+        }
+    }
+}
+
+object Settings {
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    fun autoUpdate(ctx: Context) = prefs(ctx).getBoolean("auto_update", true)
+    fun setAutoUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("auto_update", v).apply()
+}
