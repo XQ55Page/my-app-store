@@ -31,16 +31,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 4,
-      "versionName": "1.0.3",
+      "versionCode": 5,
+      "versionName": "1.1.0",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 891575937,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.0.3-4/xq55-calendar-1.0.3.apk",
-      "size": 6084271,
-      "changelog": "Refresh: spinning circle while refreshing, nothing left on the widget after (1.0.3)",
-      "updatedAt": "2026-12-16T17:20:18Z",
-      "release": "xq55-calendar-v1.0.3-4",
+      "assetId": 891608646,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.1.0-5/xq55-calendar-1.1.0.apk",
+      "size": 6092463,
+      "changelog": "Six colour themes (gold, blue, green, maroon, purple, teal) for the app and widgets (1.1.0)",
+      "updatedAt": "2026-12-16T17:28:41Z",
+      "release": "xq55-calendar-v1.1.0-5",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T17:20:32Z"
+  "generatedAt": "2026-12-16T17:28:49Z"
 }
