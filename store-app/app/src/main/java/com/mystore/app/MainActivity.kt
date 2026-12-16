@@ -155,11 +155,7 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit) {
 fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) {
     val context = LocalContext.current
     val app = entry.app
-    var expanded by remember { mutableStateOf(false) }
-    Card(
-        onClick = { expanded = !expanded },
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-    ) {
+    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(app)
@@ -185,10 +181,6 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                 is TaskState.Failed -> Text(task.message, color = MaterialTheme.colorScheme.error, fontSize = 12.sp,
                     modifier = Modifier.padding(top = 8.dp))
                 null -> Unit
-            }
-            if (expanded && app.changelog.isNotBlank()) {
-                Text("ما الجديد", fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp))
-                Text(app.changelog, fontSize = 14.sp)
             }
         }
     }
