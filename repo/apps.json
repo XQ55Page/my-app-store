@@ -31,16 +31,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 10,
-      "versionName": "1.4.0",
+      "versionCode": 11,
+      "versionName": "1.5.0",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 892012267,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.4.0-10/xq55-calendar-1.4.0.apk",
-      "size": 5506950,
-      "changelog": "Choose today and weekend colours",
-      "updatedAt": "2026-12-16T19:11:14Z",
-      "release": "xq55-calendar-v1.4.0-10",
+      "assetId": 892021168,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.5.0-11/xq55-calendar-1.5.0.apk",
+      "size": 5511046,
+      "changelog": "Widget month title format",
+      "updatedAt": "2026-12-16T19:13:30Z",
+      "release": "xq55-calendar-v1.5.0-11",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T19:11:30Z"
+  "generatedAt": "2026-12-16T19:13:50Z"
 }
