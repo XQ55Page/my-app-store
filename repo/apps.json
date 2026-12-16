@@ -103,7 +103,7 @@
       "packageName": "com.xq55.app",
       "versionCode": 17,
       "versionName": "2.2.2",
-      "name": "XQ55.com",
+      "name": "XQ55 Website",
       "minSdk": 23,
       "assetId": 890103625,
       "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-app-v2.2.2-17/xq55-app-2.2.2.apk",
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T19:13:50Z"
+  "generatedAt": "2026-12-16T19:22:44Z"
 }
