@@ -31,16 +31,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 2,
-      "versionName": "1.0.1",
+      "versionCode": 3,
+      "versionName": "1.0.2",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 891400138,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.0.1-2/xq55-calendar-1.0.1.apk",
-      "size": 6076079,
-      "changelog": "Make refresh visible: status text, gold icon and a message while refreshing, then the time it finished (1.0.1)",
-      "updatedAt": "2026-12-16T16:36:46Z",
-      "release": "xq55-calendar-v1.0.1-2",
+      "assetId": 891457963,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.0.2-3/xq55-calendar-1.0.2.apk",
+      "size": 6084271,
+      "changelog": "Choose country and city by hand for prayer times, no location permission needed (1.0.2)",
+      "updatedAt": "2026-12-16T16:49:54Z",
+      "release": "xq55-calendar-v1.0.2-3",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T16:40:08Z"
+  "generatedAt": "2026-12-16T16:50:03Z"
 }
