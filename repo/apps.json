@@ -30,6 +30,20 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.browser.png?v=37417115c9"
     },
     {
+      "packageName": "com.xq55.calendar",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "name": "XQ55 Calendar",
+      "minSdk": 26,
+      "assetId": 890442388,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.0.0-1/xq55-calendar-1.0.0.apk",
+      "size": 6071983,
+      "changelog": "XQ55 Calendar 1.0.0",
+      "updatedAt": "2026-12-16T12:46:07Z",
+      "release": "xq55-calendar-v1.0.0-1",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
+    },
+    {
       "packageName": "com.xq55.click",
       "versionCode": 22,
       "versionName": "3.1",
@@ -59,16 +73,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 18,
-      "versionName": "0.5.4",
+      "versionCode": 19,
+      "versionName": "0.5.5",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 890384011,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.5.4-18/xq55-keyboard-0.5.4.apk",
-      "size": 34541925,
-      "changelog": "Even settings layout, and UI rules to keep it even",
-      "updatedAt": "2026-12-16T12:31:08Z",
-      "release": "xq55-keyboard-v0.5.4-18",
+      "assetId": 890436268,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.5.5-19/xq55-keyboard-0.5.5.apk",
+      "size": 34546021,
+      "changelog": "0.5.5: remove the bundled XQ55 Mohanad font, add a font from the phone, fix reviewed bugs",
+      "updatedAt": "2026-12-16T12:44:30Z",
+      "release": "xq55-keyboard-v0.5.5-19",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
@@ -100,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T12:31:12Z"
+  "generatedAt": "2026-12-16T12:46:16Z"
 }

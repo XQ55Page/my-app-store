@@ -25,8 +25,13 @@
     "versionCode": 59
   },
   "XQ55Page/xq55-keyboard": {
-    "sha": "5ecabe028dc79b5430a0f79ad366bc15992ba19c",
+    "sha": "008e8d108ff81c1cc8d54db182617be9d3bac33c",
     "package": "com.xq55.keyboard",
-    "versionCode": 18
+    "versionCode": 19
+  },
+  "XQ55Page/xq55-calendar": {
+    "sha": "e84648b510f0d93f525361b9e9f9841fa2858144",
+    "package": "com.xq55.calendar",
+    "versionCode": 1
   }
 }
