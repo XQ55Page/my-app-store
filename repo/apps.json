@@ -3,17 +3,17 @@
   "apps": [
     {
       "packageName": "com.mystore.app",
-      "versionCode": 3,
-      "versionName": "1.0.3",
+      "versionCode": 4,
+      "versionName": "1.0.4",
       "name": "My Store",
       "minSdk": 26,
-      "assetId": 889866864,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/store-v1.0.3/my-store.apk",
-      "size": 1370733,
-      "changelog": "Use English app name and add naming rule",
-      "updatedAt": "2026-12-16T10:15:14Z",
-      "release": "store-v1.0.3",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.mystore.app.png?v=3"
+      "assetId": 890173754,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/store-v1.0.4/my-store.apk",
+      "size": 1372481,
+      "changelog": "Store icon in the XQ55 style",
+      "updatedAt": "2026-12-16T11:36:04Z",
+      "release": "store-v1.0.4",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.mystore.app.png?v=4"
     },
     {
       "packageName": "com.xq55.browser",
@@ -100,5 +100,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=17"
     }
   ],
-  "generatedAt": "2026-12-16T11:22:59Z"
+  "generatedAt": "2026-12-16T11:36:12Z"
 }
