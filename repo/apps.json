@@ -3,16 +3,16 @@
   "apps": [
     {
       "packageName": "com.mystore.app",
-      "versionCode": 7,
-      "versionName": "1.0.7",
+      "versionCode": 8,
+      "versionName": "1.0.8",
       "name": "XQ55 Apps",
       "minSdk": 26,
-      "assetId": 890292477,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/store-v1.0.7/my-store.apk",
-      "size": 1381613,
-      "changelog": "Store: full XQ55 names, Arabic and English, light and dark themes",
-      "updatedAt": "2026-12-16T12:06:53Z",
-      "release": "store-v1.0.7",
+      "assetId": 890318979,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/store-v1.0.8/my-store.apk",
+      "size": 1382009,
+      "changelog": "Store launcher label XQ Apps; full name XQ55 Apps inside the app",
+      "updatedAt": "2026-12-16T12:14:07Z",
+      "release": "store-v1.0.8",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.mystore.app.png?v=dd2dd904c0"
     },
     {
@@ -100,5 +100,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T12:07:06Z"
+  "generatedAt": "2026-12-16T12:14:22Z"
 }
