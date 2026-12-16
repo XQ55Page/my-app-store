@@ -44,6 +44,23 @@ def clone_url(repo):
     return f"https://x-access-token:{tok}@github.com/{repo}" if tok else f"https://github.com/{repo}"
 
 
+def token_check(repo):
+    """Explain why the token cannot read a repository, without showing the token."""
+    import urllib.request, urllib.error
+    tok = (os.environ.get("APPS_TOKEN") or "")
+    kind = "fine-grained" if tok.startswith("github_pat_") else "classic" if tok.startswith("ghp_") else "unknown format"
+    notes = [f"type={kind}", f"length={len(tok)}", f"has_spaces={tok != tok.strip()}"]
+    for path in ("/user", f"/repos/{repo}", f"/repos/{repo}/contents"):
+        req = urllib.request.Request("https://api.github.com" + path,
+                                     headers={"Authorization": f"Bearer {tok.strip()}"})
+        try:
+            with urllib.request.urlopen(req) as r:
+                notes.append(f"{path}={r.status}")
+        except urllib.error.HTTPError as e:
+            notes.append(f"{path}={e.code}({e.headers.get('X-Accepted-GitHub-Permissions', '')})")
+    return " ".join(notes)
+
+
 def head_sha(repo):
     out = sh(["git", "ls-remote", clone_url(repo), "HEAD"]).stdout.split()
     return out[0] if out else None
@@ -101,6 +118,7 @@ def main():
             sha = head_sha(repo)
         except RuntimeError as e:
             print(f"::error::{repo}: cannot read the repository with APPS_READ_TOKEN: {e}")
+            print("Token check: " + token_check(repo))
             failures.append(repo)
             continue
         prev = state.get(repo, {})
