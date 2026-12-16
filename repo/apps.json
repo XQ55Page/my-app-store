@@ -13,7 +13,85 @@
       "changelog": "Use English app name and add naming rule",
       "updatedAt": "2026-12-16T10:15:14Z",
       "release": "store-v1.0.3"
+    },
+    {
+      "packageName": "com.xq55.browser",
+      "versionCode": 12,
+      "versionName": "2.1",
+      "name": "XQ Browser",
+      "minSdk": 30,
+      "assetId": 890102303,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-browser-v2.1-12/xq55-browser-2.1.apk",
+      "size": 129550,
+      "changelog": "README: short Arabic and English summary",
+      "updatedAt": "2026-12-16T11:17:11Z",
+      "release": "xq55-browser-v2.1-12"
+    },
+    {
+      "packageName": "com.xq55.click",
+      "versionCode": 22,
+      "versionName": "3.1",
+      "name": "XQ Click",
+      "minSdk": 23,
+      "assetId": 890101820,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-click-v3.1-22/xq55-click-3.1.apk",
+      "size": 59041,
+      "changelog": "README: short Arabic and English summary",
+      "updatedAt": "2026-12-16T11:17:04Z",
+      "release": "xq55-click-v3.1-22"
+    },
+    {
+      "packageName": "com.xq55.docs",
+      "versionCode": 31,
+      "versionName": "4.0",
+      "name": "XQ Docs",
+      "minSdk": 30,
+      "assetId": 890103033,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-docs-v4.0-31/xq55-docs-4.0.apk",
+      "size": 232961,
+      "changelog": "README: short Arabic and English summary",
+      "updatedAt": "2026-12-16T11:17:23Z",
+      "release": "xq55-docs-v4.0-31"
+    },
+    {
+      "packageName": "com.xq55.keyboard",
+      "versionCode": 7,
+      "versionName": "0.3.2",
+      "name": "XQ Keyboard",
+      "minSdk": 26,
+      "assetId": 890116963,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.3.2-7/xq55-keyboard-0.3.2.apk",
+      "size": 34462700,
+      "changelog": "Keyboard follows style and theme changes while it is open",
+      "updatedAt": "2026-12-16T11:20:48Z",
+      "release": "xq55-keyboard-v0.3.2-7"
+    },
+    {
+      "packageName": "com.xq55.home",
+      "versionCode": 59,
+      "versionName": "6.8",
+      "name": "XQ Launcher",
+      "minSdk": 31,
+      "assetId": 890107183,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-home-v6.8-59/xq55-home-6.8.apk",
+      "size": 145681,
+      "changelog": "README: short Arabic and English summary",
+      "updatedAt": "2026-12-16T11:18:28Z",
+      "release": "xq55-home-v6.8-59"
+    },
+    {
+      "packageName": "com.xq55.app",
+      "versionCode": 17,
+      "versionName": "2.2.2",
+      "name": "XQ Website",
+      "minSdk": 23,
+      "assetId": 890103625,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-app-v2.2.2-17/xq55-app-2.2.2.apk",
+      "size": 410882,
+      "changelog": "README: short Arabic and English summary, build notes moved to BUILD.txt",
+      "updatedAt": "2026-12-16T11:17:32Z",
+      "release": "xq55-app-v2.2.2-17"
     }
   ],
-  "generatedAt": "2026-12-16T10:15:24Z"
+  "generatedAt": "2026-12-16T11:20:52Z"
 }
