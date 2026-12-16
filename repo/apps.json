@@ -1,5 +1,5 @@
 {
-  "repo": "XQ55Page/my-app-store",
+  "repo": "XQ55Page/xq55-app-store",
   "apps": [
     {
       "packageName": "com.xq55.appstore",
@@ -13,7 +13,7 @@
       "changelog": "Store is now XQ55 App Store (com.xq55.appstore)",
       "updatedAt": "2026-12-16T23:25:08Z",
       "release": "store-v1.0.11",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.appstore.png?v=dd2dd904c0"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.appstore.png?v=dd2dd904c0"
     },
     {
       "packageName": "com.xq55.browser",
@@ -27,7 +27,7 @@
       "changelog": "XQ55 Browser 2.2: menus fit short screens, safe recovery when the page engine stops, clear message without WebView, same page after theme or language change",
       "updatedAt": "2026-12-16T19:08:47Z",
       "release": "xq55-browser-v2.2-13",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.browser.png?v=37417115c9"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.browser.png?v=37417115c9"
     },
     {
       "packageName": "com.xq55.calendar",
@@ -41,7 +41,7 @@
       "changelog": "Widget draws as soon as it is added",
       "updatedAt": "2026-12-16T23:34:39Z",
       "release": "xq55-calendar-v1.5.2-13",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
     },
     {
       "packageName": "com.xq55.click",
@@ -55,7 +55,7 @@
       "changelog": "3.2: accept a pasted number that carries its country code",
       "updatedAt": "2026-12-16T19:08:40Z",
       "release": "xq55-click-v3.2-23",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.click.png?v=76b9971059"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.click.png?v=76b9971059"
     },
     {
       "packageName": "com.xq55.docs",
@@ -69,7 +69,7 @@
       "changelog": "4.1: dialogs and menus scroll when tall, long labels and names wrap on narrow screens",
       "updatedAt": "2026-12-16T23:23:04Z",
       "release": "xq55-docs-v4.1-32",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.docs.png?v=4289792d37"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.docs.png?v=4289792d37"
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -83,7 +83,7 @@
       "changelog": "0.7.4: thin caret against the text in the translate box",
       "updatedAt": "2026-12-16T19:10:21Z",
       "release": "xq55-keyboard-v0.7.4-28",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
       "packageName": "com.xq55.launcher",
@@ -97,7 +97,7 @@
       "changelog": "7.3: short name XQ Launcher under the icon",
       "updatedAt": "2026-12-16T23:23:38Z",
       "release": "xq55-home-v7.3-64",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc"
     },
     {
       "packageName": "com.xq55.home",
@@ -111,7 +111,7 @@
       "changelog": "7.1: show or hide the page dots",
       "updatedAt": "2026-12-16T20:17:15Z",
       "release": "xq55-home-v7.1-62",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.home.png?v=1795b0b5cc"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.home.png?v=1795b0b5cc"
     },
     {
       "packageName": "com.xq55.website",
@@ -125,7 +125,7 @@
       "changelog": "2.2.4: package name com.xq55.website",
       "updatedAt": "2026-12-16T23:23:12Z",
       "release": "xq55-website-v2.2.4-19",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.website.png?v=c432c874de"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.website.png?v=c432c874de"
     },
     {
       "packageName": "com.xq55.app",
@@ -139,8 +139,8 @@
       "changelog": "README: short Arabic and English summary, build notes moved to BUILD.txt",
       "updatedAt": "2026-12-16T11:17:32Z",
       "release": "xq55-app-v2.2.2-17",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T23:34:58Z"
+  "generatedAt": "2026-12-16T23:35:37Z"
 }
