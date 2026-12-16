@@ -1,13 +1,13 @@
 {
   "XQ55Page/xq55-click": {
-    "sha": "a7e4c2da6ac1d0127fb845eea4a169e92fdd3f44",
+    "sha": "9f28f7dccc8f563479316435fc6337ade09a83c7",
     "package": "com.xq55.click",
-    "versionCode": 22
+    "versionCode": 23
   },
   "XQ55Page/xq55-browser": {
-    "sha": "be578fda841c0fde1bf77b9dae1f6b8689dc78b7",
+    "sha": "6ee676045412a7d517080dc6dd4c704739ee09c9",
     "package": "com.xq55.browser",
-    "versionCode": 12
+    "versionCode": 13
   },
   "XQ55Page/xq55-docs": {
     "sha": "d3faf51b564e3ba8d6e288e04666e35ccb5bbeb0",
@@ -20,20 +20,18 @@
     "versionCode": 17
   },
   "XQ55Page/xq55-home": {
-    "sha": "a272cb08441efb2fea0dc9a4d86c8674e908628a",
+    "sha": "09f78b5b8a80343ac2d638552575f6ca899c3353",
     "package": "com.xq55.home",
-    "versionCode": 59,
-    "failedSha": "09f78b5b8a80343ac2d638552575f6ca899c3353",
-    "failedStoreRev": "df6df7fb4cc1f12b38b248668eb5100f06affa57"
+    "versionCode": 61
   },
   "XQ55Page/xq55-keyboard": {
-    "sha": "23554eaea361bd6369dc36b0f0660876b2908124",
+    "sha": "de146d142bba43768f8fdce070e99ee439153cad",
     "package": "com.xq55.keyboard",
-    "versionCode": 27
+    "versionCode": 28
   },
   "XQ55Page/xq55-calendar": {
-    "sha": "829625b2928af998d872cc69cb657ff6d51b47c8",
+    "sha": "5e1827348c99839e3f14be9af554341918c8fef9",
     "package": "com.xq55.calendar",
-    "versionCode": 9
+    "versionCode": 10
   }
 }
