@@ -25,9 +25,10 @@ class ScreensTest {
         StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "", 230_000, "", 26),
     )
 
-    private fun shot(name: String) {
+    private fun shot(name: String, appLanguage: String = "system") {
+        Settings.setLanguage(rule.activity, appLanguage)
         rule.setContent {
-            XQ55Theme { StoreScreen(onInstall = {}, preview = apps) }
+            AppLanguage { XQ55Theme { StoreScreen(onInstall = {}, preview = apps) } }
         }
         rule.waitForIdle()
         val dir = File(System.getProperty("shots.dir") ?: "build/shots").apply { mkdirs() }
@@ -41,4 +42,8 @@ class ScreensTest {
     @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun englishDark() = shot("en-dark")
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun arabicLight() = shot("ar-light")
     @Test @Config(qualifiers = "ar-w400dp-h700dp-night") fun arabicDark() = shot("ar-dark")
+
+    // Language chosen in the app, against the phone's language.
+    @Test @Config(qualifiers = "en-w400dp-h700dp-notnight") fun arabicChosenOnEnglishPhone() = shot("app-ar-on-en-phone", "ar")
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-night") fun englishChosenOnArabicPhone() = shot("app-en-on-ar-phone", "en")
 }

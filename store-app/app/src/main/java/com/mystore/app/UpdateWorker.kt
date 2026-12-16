@@ -5,7 +5,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
+import android.content.res.Configuration
+import android.content.res.Resources
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -17,13 +20,16 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /** Periodically checks the store for new versions of installed apps. */
 class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        val ctx = applicationContext
+        val ctx = Settings.localized(applicationContext)
         val updates = try {
             StoreRepository.withStatus(ctx, StoreRepository.fetchIndex())
                 .filter { it.status == AppStatus.UPDATE_AVAILABLE }
@@ -85,4 +91,29 @@ object Settings {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
     fun autoUpdate(ctx: Context) = prefs(ctx).getBoolean("auto_update", true)
     fun setAutoUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("auto_update", v).apply()
+
+    /** App language: "system" (follow the phone), "ar" or "en". */
+    private var language: MutableStateFlow<String>? = null
+
+    fun language(ctx: Context): StateFlow<String> =
+        language ?: MutableStateFlow(prefs(ctx).getString("language", "system") ?: "system").also { language = it }
+
+    fun setLanguage(ctx: Context, v: String) {
+        prefs(ctx).edit().putString("language", v).apply()
+        (language(ctx) as MutableStateFlow).value = v
+    }
+
+    /** [ctx] with its resources in the chosen language (Activity features still work through it). */
+    fun localized(ctx: Context, lang: String = language(ctx).value): Context {
+        if (lang == "system") return ctx
+        val locale = Locale(lang)
+        val conf = Configuration(ctx.resources.configuration).apply {
+            setLocale(locale)
+            setLayoutDirection(locale)
+        }
+        val res = ctx.createConfigurationContext(conf).resources
+        return object : ContextWrapper(ctx) {
+            override fun getResources(): Resources = res
+        }
+    }
 }
