@@ -2,7 +2,6 @@
 <resources>
     <string name="refresh">تحديث</string>
     <string name="auto_update">التحديث التلقائي</string>
-    <string name="auto_update_desc">تثبيت التحديثات في الخلفية تلقائياً</string>
     <string name="update_all">تحديث الكل (%d)</string>
     <string name="load_error">تعذّر تحميل المتجر: %s</string>
     <string name="no_apps">لا توجد تطبيقات بعد.</string>
@@ -20,4 +19,5 @@
     <string name="list_separator">، </string>
     <string name="language">اللغة</string>
     <string name="language_auto">تلقائي</string>
+    <string name="more_options">خيارات أخرى</string>
 </resources>
