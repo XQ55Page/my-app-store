@@ -31,16 +31,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 6,
-      "versionName": "1.1.1",
+      "versionCode": 7,
+      "versionName": "1.2.0",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 891648564,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.1.1-6/xq55-calendar-1.1.1.apk",
-      "size": 6092463,
-      "changelog": "Calendar shows and saves only Google Calendar; events open in the Google Calendar app (1.1.1)",
-      "updatedAt": "2026-12-16T17:38:25Z",
-      "release": "xq55-calendar-v1.1.1-6",
+      "assetId": 891699599,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.2.0-7/xq55-calendar-1.2.0.apk",
+      "size": 5490510,
+      "changelog": "Remove the Google Tasks feature for now: tasks screen, tasks widget, sign-in, tasks in the calendar (1.2.0)",
+      "updatedAt": "2026-12-16T17:51:26Z",
+      "release": "xq55-calendar-v1.2.0-7",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
     },
     {
@@ -73,16 +73,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 22,
-      "versionName": "0.5.8",
+      "versionCode": 23,
+      "versionName": "0.6.0",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 891571480,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.5.8-22/xq55-keyboard-0.5.8.apk",
-      "size": 34562405,
-      "changelog": "0.5.8: cloud style by default, larger keys, clipboard with pinning",
-      "updatedAt": "2026-12-16T17:19:08Z",
-      "release": "xq55-keyboard-v0.5.8-22",
+      "assetId": 891696496,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.6.0-23/xq55-keyboard-0.6.0.apk",
+      "size": 34583949,
+      "changelog": "0.6.0: features from Gboard and Samsung Keyboard, in XQ55's own look",
+      "updatedAt": "2026-12-16T17:50:40Z",
+      "release": "xq55-keyboard-v0.6.0-23",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T17:38:34Z"
+  "generatedAt": "2026-12-16T17:51:34Z"
 }
