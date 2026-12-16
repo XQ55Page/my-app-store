@@ -87,16 +87,16 @@
     },
     {
       "packageName": "com.xq55.home",
-      "versionCode": 61,
-      "versionName": "7.0",
+      "versionCode": 62,
+      "versionName": "7.1",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 892005070,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-home-v7.0-61/xq55-home-7.0.apk",
-      "size": 162121,
-      "changelog": "7.0: Arabic or English, and clear text on every folder color",
-      "updatedAt": "2026-12-16T19:09:23Z",
-      "release": "xq55-home-v7.0-61",
+      "assetId": 892275622,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-home-v7.1-62/xq55-home-7.1.apk",
+      "size": 162177,
+      "changelog": "7.1: show or hide the page dots",
+      "updatedAt": "2026-12-16T20:17:15Z",
+      "release": "xq55-home-v7.1-62",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.home.png?v=1795b0b5cc"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T19:22:44Z"
+  "generatedAt": "2026-12-16T20:17:29Z"
 }
