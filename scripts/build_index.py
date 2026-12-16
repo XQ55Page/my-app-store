@@ -159,6 +159,9 @@ def main():
     apps = []
     for e in best.values():
         e.pop("_iconPath", None)
+        # A committed icon in repo/icons wins; the version in the URL refreshes phone caches.
+        if os.path.exists(os.path.join(ICONS, e["packageName"] + ".png")):
+            e["iconUrl"] = raw_url(f"repo/icons/{e['packageName']}.png") + f"?v={e['versionCode']}"
         apps.append(e)
     apps.sort(key=lambda a: a["name"].lower())
 

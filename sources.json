@@ -1,8 +1,8 @@
 [
-  {"repo": "XQ55Page/xq55-click", "build": "plain"},
-  {"repo": "XQ55Page/xq55-browser", "build": "plain"},
+  {"repo": "XQ55Page/xq55-click", "build": "plain", "icon": "res/mipmap-xxxhdpi/ic_launcher.png"},
+  {"repo": "XQ55Page/xq55-browser", "build": "plain", "icon": "play/icon-512.png"},
   {"repo": "XQ55Page/xq55-docs", "build": "plain"},
-  {"repo": "XQ55Page/xq55-app", "build": "plain"},
+  {"repo": "XQ55Page/xq55-app", "build": "plain", "icon": "icon_src/XQ55_App_Icon_512.png"},
   {"repo": "XQ55Page/xq55-home", "build": "gradle"},
-  {"repo": "XQ55Page/xq55-keyboard", "build": "gradle", "prep": "builders/xq55-keyboard-prep.sh"}
+  {"repo": "XQ55Page/xq55-keyboard", "build": "gradle", "prep": "builders/xq55-keyboard-prep.sh", "icon": "art/XQ55_Keyboard_Icon_512.png"}
 ]

@@ -145,6 +145,11 @@ def main():
                 state[repo] = {**prev, "failedSha": sha}
                 continue
             print(f"{repo}: {pkg} {vname} ({code}), store has {published.get(pkg)}")
+            if s.get("icon") and os.path.exists(os.path.join(src, s["icon"])):
+                icon = os.path.join(ROOT, "repo", "icons", f"{pkg}.png")
+                r = sh(["convert", os.path.join(src, s["icon"]), "-resize", "192x192", icon], check=False)
+                if r.returncode != 0:
+                    shutil.copy(os.path.join(src, s["icon"]), icon)
             if OUT_DIR:
                 shutil.copy(apk, os.path.join(OUT_DIR, f"{name}.apk"))
             if code > published.get(pkg, -1) and not DRY:
