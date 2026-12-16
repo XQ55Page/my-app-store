@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- اسم المتجر الظاهر على الجوال: غيّره كما تشاء -->
-    <string name="app_name">متجري</string>
+    <!-- App name: always English -->
+    <string name="app_name">My Store</string>
 </resources>

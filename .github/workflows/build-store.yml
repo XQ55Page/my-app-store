@@ -50,7 +50,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "store-v1.0.${{ github.run_number }}" "$RUNNER_TEMP/my-store.apk" \
-            --title "المتجر 1.0.${{ github.run_number }}" \
+            --title "My Store 1.0.${{ github.run_number }}" \
             --notes "$(git log -1 --pretty=%s)"
 
   index:
