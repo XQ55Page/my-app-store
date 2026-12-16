@@ -15,7 +15,7 @@
     "versionCode": 31
   },
   "XQ55Page/xq55-app": {
-    "sha": "dd92e8807e3d3a305ef237f248e38157599a84ba",
+    "sha": "d63fd70adb11a8a1dbbe9b2488f71512972f0cf4",
     "package": "com.xq55.app",
     "versionCode": 17
   },
@@ -30,8 +30,8 @@
     "versionCode": 22
   },
   "XQ55Page/xq55-calendar": {
-    "sha": "f09d37fa77d1b1943fa916f2e55f8cb0c24b70d2",
+    "sha": "96d682abc44d35bdae8e4e08794a1fa3a94d5e75",
     "package": "com.xq55.calendar",
-    "versionCode": 4
+    "versionCode": 5
   }
 }
