@@ -96,7 +96,8 @@ for app in index:
             for _ in range(4):  # read the list, scrolling down between reads
                 adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
                 ui += adb("shell", "cat", "/sdcard/ui.xml", check=False)
-                adb("shell", "input", "swipe", "540", "1800", "540", "600", "400", check=False)
+                w, h = map(int, re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size")).groups())
+                adb("shell", "input", "swipe", str(w // 2), str(h * 4 // 5), str(w // 2), str(h // 4), "600", check=False)
                 time.sleep(2)
             shown = sorted(set(re.findall(r'text="(XQ55[^"]*)"', ui)))
             notes.append("store shows: " + ", ".join(shown))
