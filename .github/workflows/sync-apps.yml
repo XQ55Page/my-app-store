@@ -32,6 +32,9 @@ jobs:
         with:
           gradle-version: "8.14.3"
 
+      - name: Icon renderer
+        run: pip install --quiet cairosvg
+
       - name: Android SDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 
