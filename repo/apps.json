@@ -100,20 +100,6 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc"
     },
     {
-      "packageName": "com.xq55.home",
-      "versionCode": 62,
-      "versionName": "7.1",
-      "name": "XQ55 Launcher",
-      "minSdk": 31,
-      "assetId": 892275622,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-home-v7.1-62/xq55-home-7.1.apk",
-      "size": 162177,
-      "changelog": "7.1: show or hide the page dots",
-      "updatedAt": "2026-12-16T20:17:15Z",
-      "release": "xq55-home-v7.1-62",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.home.png?v=1795b0b5cc"
-    },
-    {
       "packageName": "com.xq55.website",
       "versionCode": 19,
       "versionName": "2.2.4",
@@ -126,21 +112,7 @@
       "updatedAt": "2026-12-16T23:23:12Z",
       "release": "xq55-website-v2.2.4-19",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.website.png?v=c432c874de"
-    },
-    {
-      "packageName": "com.xq55.app",
-      "versionCode": 17,
-      "versionName": "2.2.2",
-      "name": "XQ55 Website",
-      "minSdk": 23,
-      "assetId": 890103625,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-app-v2.2.2-17/xq55-app-2.2.2.apk",
-      "size": 410882,
-      "changelog": "README: short Arabic and English summary, build notes moved to BUILD.txt",
-      "updatedAt": "2026-12-16T11:17:32Z",
-      "release": "xq55-app-v2.2.2-17",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T23:35:37Z"
+  "generatedAt": "2026-12-16T23:36:31Z"
 }

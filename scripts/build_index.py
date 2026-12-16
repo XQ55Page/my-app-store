@@ -168,8 +168,17 @@ def main():
         names["com.xq55.appstore"] = store_title
 
     apps = []
-    # The store used to be com.mystore.app; it moved to com.xq55.appstore.
-    best.pop("com.mystore.app", None)
+    # List only packages the store still builds: an app that changed its package name
+    # (com.mystore.app -> com.xq55.appstore, com.xq55.home -> com.xq55.launcher, ...)
+    # keeps its old releases, but those are no longer offered.
+    state_file = os.path.join(ROOT, "repo", "sources-state.json")
+    if os.path.exists(state_file):
+        with open(state_file, encoding="utf-8") as f:
+            current = {v["package"] for v in json.load(f).values() if v.get("package")}
+        current.add("com.xq55.appstore")
+        for pkg in [p for p in best if p not in current]:
+            print(f"Dropping {pkg}: no source builds it any more")
+            del best[pkg]
     for e in best.values():
         e["name"] = names.get(e["packageName"], e["name"])
         e.pop("_iconPath", None)
