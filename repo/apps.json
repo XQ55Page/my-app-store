@@ -12,7 +12,8 @@
       "size": 1370733,
       "changelog": "Use English app name and add naming rule",
       "updatedAt": "2026-12-16T10:15:14Z",
-      "release": "store-v1.0.3"
+      "release": "store-v1.0.3",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.mystore.app.png?v=3"
     },
     {
       "packageName": "com.xq55.browser",
@@ -25,7 +26,8 @@
       "size": 129550,
       "changelog": "README: short Arabic and English summary",
       "updatedAt": "2026-12-16T11:17:11Z",
-      "release": "xq55-browser-v2.1-12"
+      "release": "xq55-browser-v2.1-12",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.browser.png?v=12"
     },
     {
       "packageName": "com.xq55.click",
@@ -38,7 +40,8 @@
       "size": 59041,
       "changelog": "README: short Arabic and English summary",
       "updatedAt": "2026-12-16T11:17:04Z",
-      "release": "xq55-click-v3.1-22"
+      "release": "xq55-click-v3.1-22",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.click.png?v=22"
     },
     {
       "packageName": "com.xq55.docs",
@@ -51,7 +54,8 @@
       "size": 232961,
       "changelog": "README: short Arabic and English summary",
       "updatedAt": "2026-12-16T11:17:23Z",
-      "release": "xq55-docs-v4.0-31"
+      "release": "xq55-docs-v4.0-31",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.docs.png?v=31"
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -64,7 +68,8 @@
       "size": 34462700,
       "changelog": "Keyboard follows style and theme changes while it is open",
       "updatedAt": "2026-12-16T11:20:48Z",
-      "release": "xq55-keyboard-v0.3.2-7"
+      "release": "xq55-keyboard-v0.3.2-7",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.keyboard.png?v=7"
     },
     {
       "packageName": "com.xq55.home",
@@ -77,7 +82,8 @@
       "size": 145681,
       "changelog": "README: short Arabic and English summary",
       "updatedAt": "2026-12-16T11:18:28Z",
-      "release": "xq55-home-v6.8-59"
+      "release": "xq55-home-v6.8-59",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.home.png?v=59"
     },
     {
       "packageName": "com.xq55.app",
@@ -90,8 +96,9 @@
       "size": 410882,
       "changelog": "README: short Arabic and English summary, build notes moved to BUILD.txt",
       "updatedAt": "2026-12-16T11:17:32Z",
-      "release": "xq55-app-v2.2.2-17"
+      "release": "xq55-app-v2.2.2-17",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=17"
     }
   ],
-  "generatedAt": "2026-12-16T11:20:52Z"
+  "generatedAt": "2026-12-16T11:22:59Z"
 }
