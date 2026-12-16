@@ -26,9 +26,12 @@ OUT_DIR = os.environ.get("SYNC_OUT_DIR")  # keep built APKs here (for testing)
 
 
 def sh(cmd, cwd=None, check=True):
-    print("+", cmd if isinstance(cmd, str) else " ".join(cmd), flush=True)
-    return subprocess.run(cmd, cwd=cwd, check=check, shell=isinstance(cmd, str),
-                          capture_output=True, text=True)
+    shown = cmd if isinstance(cmd, str) else " ".join(cmd)
+    print("+", re.sub(r"x-access-token:[^@]+@", "", shown), flush=True)
+    r = subprocess.run(cmd, cwd=cwd, shell=isinstance(cmd, str), capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"{shown.split()[0]} failed: {(r.stderr or r.stdout).strip()[-3000:]}")
+    return r
 
 
 def build_tools():
@@ -94,7 +97,12 @@ def main():
     for s in sources:
         repo = s["repo"]
         name = repo.split("/")[1]
-        sha = head_sha(repo)
+        try:
+            sha = head_sha(repo)
+        except RuntimeError as e:
+            print(f"::error::{repo}: cannot read the repository with APPS_READ_TOKEN: {e}")
+            failures.append(repo)
+            continue
         prev = state.get(repo, {})
         if not DRY and sha in (prev.get("sha"), prev.get("failedSha")):
             print(f"{repo}: no new commits")
@@ -102,7 +110,12 @@ def main():
         print(f"== {repo} @ {sha[:7]}", flush=True)
         with tempfile.TemporaryDirectory() as work:
             src = os.path.join(work, "src")
-            sh(["git", "clone", "-q", "--depth", "1", clone_url(repo), src])
+            try:
+                sh(["git", "clone", "-q", "--depth", "1", clone_url(repo), src])
+            except RuntimeError as e:
+                print(f"::error::{repo}: {e}")
+                failures.append(repo)
+                continue
             subject = sh(["git", "log", "-1", "--format=%s"], cwd=src).stdout.strip()
             subject = re.sub(r"\s*\[skip ci\]", "", subject)
             try:
