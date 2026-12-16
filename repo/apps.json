@@ -2,10 +2,24 @@
   "repo": "XQ55Page/my-app-store",
   "apps": [
     {
+      "packageName": "com.mystore.app",
+      "versionCode": 7,
+      "versionName": "1.0.7",
+      "name": "XQ55 Apps",
+      "minSdk": 26,
+      "assetId": 890292477,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/store-v1.0.7/my-store.apk",
+      "size": 1381613,
+      "changelog": "Store: full XQ55 names, Arabic and English, light and dark themes",
+      "updatedAt": "2026-12-16T12:06:53Z",
+      "release": "store-v1.0.7",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.mystore.app.png?v=dd2dd904c0"
+    },
+    {
       "packageName": "com.xq55.browser",
       "versionCode": 12,
       "versionName": "2.1",
-      "name": "XQ Browser",
+      "name": "XQ55 Browser",
       "minSdk": 30,
       "assetId": 890102303,
       "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-browser-v2.1-12/xq55-browser-2.1.apk",
@@ -19,7 +33,7 @@
       "packageName": "com.xq55.click",
       "versionCode": 22,
       "versionName": "3.1",
-      "name": "XQ Click",
+      "name": "XQ55 Click",
       "minSdk": 23,
       "assetId": 890101820,
       "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-click-v3.1-22/xq55-click-3.1.apk",
@@ -33,7 +47,7 @@
       "packageName": "com.xq55.docs",
       "versionCode": 31,
       "versionName": "4.0",
-      "name": "XQ Docs",
+      "name": "XQ55 Docs",
       "minSdk": 30,
       "assetId": 890103033,
       "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-docs-v4.0-31/xq55-docs-4.0.apk",
@@ -47,7 +61,7 @@
       "packageName": "com.xq55.keyboard",
       "versionCode": 7,
       "versionName": "0.3.2",
-      "name": "XQ Keyboard",
+      "name": "XQ55 Keyboard",
       "minSdk": 26,
       "assetId": 890116963,
       "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.3.2-7/xq55-keyboard-0.3.2.apk",
@@ -61,7 +75,7 @@
       "packageName": "com.xq55.home",
       "versionCode": 59,
       "versionName": "6.8",
-      "name": "XQ Launcher",
+      "name": "XQ55 Launcher",
       "minSdk": 31,
       "assetId": 890107183,
       "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-home-v6.8-59/xq55-home-6.8.apk",
@@ -75,7 +89,7 @@
       "packageName": "com.xq55.app",
       "versionCode": 17,
       "versionName": "2.2.2",
-      "name": "XQ Website",
+      "name": "XQ55.com",
       "minSdk": 23,
       "assetId": 890103625,
       "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-app-v2.2.2-17/xq55-app-2.2.2.apk",
@@ -84,21 +98,7 @@
       "updatedAt": "2026-12-16T11:17:32Z",
       "release": "xq55-app-v2.2.2-17",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
-    },
-    {
-      "packageName": "com.mystore.app",
-      "versionCode": 6,
-      "versionName": "1.0.6",
-      "name": "XQ55 Apps",
-      "minSdk": 26,
-      "assetId": 890234998,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/store-v1.0.6/my-store.apk",
-      "size": 1372481,
-      "changelog": "Rename the store app to XQ55 Apps",
-      "updatedAt": "2026-12-16T11:51:57Z",
-      "release": "store-v1.0.6",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.mystore.app.png?v=dd2dd904c0"
     }
   ],
-  "generatedAt": "2026-12-16T11:52:11Z"
+  "generatedAt": "2026-12-16T12:07:06Z"
 }
