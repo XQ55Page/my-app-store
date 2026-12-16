@@ -22,6 +22,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "repo", "sources-state.json")
 INDEX = os.path.join(ROOT, "repo", "apps.json")
 NAMES = os.path.join(ROOT, "repo", "names.json")
+# Version of the store's build code (scripts/ and builders/), to retry failed builds after a fix.
+STORE_REV = subprocess.run(["git", "log", "-1", "--format=%H", "--", "scripts", "builders", "sources.json"],
+                           cwd=ROOT, capture_output=True, text=True).stdout.strip()
 DRY = "--dry-run" in sys.argv
 OUT_DIR = os.environ.get("SYNC_OUT_DIR")  # keep built APKs here (for testing)
 
@@ -140,7 +143,9 @@ def main():
             failures.append(repo)
             continue
         prev = state.get(repo, {})
-        if not DRY and sha in (prev.get("sha"), prev.get("failedSha")):
+        # A failed build is retried when the app or the store's build code changes.
+        failed_same = prev.get("failedSha") == sha and prev.get("failedStoreRev") == STORE_REV
+        if not DRY and (sha == prev.get("sha") or failed_same):
             print(f"{repo}: no new commits")
             continue
         print(f"== {repo} @ {sha[:7]}", flush=True)
@@ -160,7 +165,7 @@ def main():
             except Exception as e:
                 print(f"::error::{repo} failed to build:\n{e}")
                 failures.append(repo)
-                state[repo] = {**prev, "failedSha": sha}
+                state[repo] = {**prev, "failedSha": sha, "failedStoreRev": STORE_REV}
                 continue
             print(f"{repo}: {pkg} {vname} ({code}), store has {published.get(pkg)}")
             # Draw the launcher icon from the app's own source, as the phone shows it.
