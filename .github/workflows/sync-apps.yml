@@ -44,7 +44,7 @@ jobs:
           STORE_KEY_ALIAS: ${{ secrets.STORE_KEY_ALIAS }}
           STORE_KEY_PASSWORD: ${{ secrets.STORE_KEY_PASSWORD }}
         run: |
-          if [ -z "$APPS_TOKEN" ]; then echo "::error::Add the APPS_READ_TOKEN secret"; exit 1; fi
+          if [ -z "$APPS_TOKEN" ]; then echo "::warning::APPS_READ_TOKEN secret is missing: skipping"; exit 0; fi
           export STORE_KEYSTORE_FILE="$RUNNER_TEMP/store.jks"
           echo "$STORE_KEYSTORE_BASE64" | base64 -d > "$STORE_KEYSTORE_FILE"
           python3 scripts/sync_apps.py
