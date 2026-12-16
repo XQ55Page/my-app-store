@@ -31,16 +31,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 5,
-      "versionName": "1.1.0",
+      "versionCode": 6,
+      "versionName": "1.1.1",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 891608646,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.1.0-5/xq55-calendar-1.1.0.apk",
+      "assetId": 891648564,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-calendar-v1.1.1-6/xq55-calendar-1.1.1.apk",
       "size": 6092463,
-      "changelog": "Six colour themes (gold, blue, green, maroon, purple, teal) for the app and widgets (1.1.0)",
-      "updatedAt": "2026-12-16T17:28:41Z",
-      "release": "xq55-calendar-v1.1.0-5",
+      "changelog": "Calendar shows and saves only Google Calendar; events open in the Google Calendar app (1.1.1)",
+      "updatedAt": "2026-12-16T17:38:25Z",
+      "release": "xq55-calendar-v1.1.1-6",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T17:28:49Z"
+  "generatedAt": "2026-12-16T17:38:34Z"
 }
