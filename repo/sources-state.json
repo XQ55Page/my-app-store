@@ -25,9 +25,8 @@
     "versionCode": 59
   },
   "XQ55Page/xq55-keyboard": {
-    "sha": "5c1be6702725f7420f6444e989712472f3b901c2",
+    "sha": "1450bc3e6e9719d03ce9966f01c6811c2345b006",
     "package": "com.xq55.keyboard",
-    "versionCode": 7,
-    "failedSha": "1450bc3e6e9719d03ce9966f01c6811c2345b006"
+    "versionCode": 17
   }
 }
