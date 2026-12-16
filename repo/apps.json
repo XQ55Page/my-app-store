@@ -73,16 +73,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 24,
-      "versionName": "0.7.0",
+      "versionCode": 27,
+      "versionName": "0.7.3",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 891803228,
-      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.7.0-24/xq55-keyboard-0.7.0.apk",
-      "size": 34600445,
-      "changelog": "0.7.0: swipe typing for Arabic and English",
-      "updatedAt": "2026-12-16T18:17:42Z",
-      "release": "xq55-keyboard-v0.7.0-24",
+      "assetId": 891993644,
+      "apkUrl": "https://github.com/XQ55Page/my-app-store/releases/download/xq55-keyboard-v0.7.3-27/xq55-keyboard-0.7.3.apk",
+      "size": 34600501,
+      "changelog": "0.7.3: no double space after a suggestion; trim translation",
+      "updatedAt": "2026-12-16T19:06:28Z",
+      "release": "xq55-keyboard-v0.7.3-27",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/my-app-store/main/repo/icons/com.xq55.app.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T18:26:03Z"
+  "generatedAt": "2026-12-16T19:06:38Z"
 }
