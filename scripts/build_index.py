@@ -165,9 +165,11 @@ def main():
     with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
         store_title = next((l.lstrip("#").strip() for l in f if l.startswith("#")), None)
     if store_title:
-        names["com.mystore.app"] = store_title
+        names["com.xq55.appstore"] = store_title
 
     apps = []
+    # The store used to be com.mystore.app; it moved to com.xq55.appstore.
+    best.pop("com.mystore.app", None)
     for e in best.values():
         e["name"] = names.get(e["packageName"], e["name"])
         e.pop("_iconPath", None)

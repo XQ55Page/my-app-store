@@ -4,20 +4,20 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// The GitHub repository that hosts the store, e.g. "username/my-app-store".
+// The GitHub repository that hosts the store, e.g. "username/xq55-app-store".
 // GitHub Actions sets GITHUB_REPOSITORY automatically; set STORE_REPO to override.
 val storeRepo: String = System.getenv("STORE_REPO")
     ?: System.getenv("GITHUB_REPOSITORY")
-    ?: "OWNER/my-app-store"
+    ?: "OWNER/xq55-app-store"
 val storeBranch: String = System.getenv("STORE_BRANCH") ?: "main"
 val buildNumber: Int = (System.getenv("STORE_VERSION_CODE") ?: "1").toInt()
 
 android {
-    namespace = "com.mystore.app"
+    namespace = "com.xq55.appstore"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.mystore.app"
+        applicationId = "com.xq55.appstore"
         minSdk = 26
         targetSdk = 35
         versionCode = buildNumber

@@ -1,4 +1,4 @@
-package com.mystore.app
+package com.xq55.appstore
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
