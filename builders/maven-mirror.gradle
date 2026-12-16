@@ -1,0 +1,16 @@
+// Maven Central often answers 429 to shared CI runners; use Google's mirror of it.
+def mirror = "https://maven-central.storage-download.googleapis.com/maven2/"
+def fix = { repos ->
+  repos.withType(MavenArtifactRepository).all { r ->
+    def u = r.url.toString()
+    if (u.contains("repo.maven.apache.org") || u.contains("repo1.maven.org")) r.url = mirror
+  }
+}
+beforeSettings { s ->
+  fix(s.pluginManagement.repositories)
+  fix(s.dependencyResolutionManagement.repositories)
+}
+allprojects {
+  fix(buildscript.repositories)
+  fix(repositories)
+}
