@@ -14,10 +14,14 @@ adb("shell", "settings", "put", "global", "verifier_verify_adb_installs", "1")
 adb("shell", "settings", "put", "global", "package_verifier_user_consent", "1")
 time.sleep(5)
 verbose = False
+failed = []
 os.makedirs("apks", exist_ok=True)
 for i, url in enumerate(sys.argv[1:]):
     path = f"apks/c{i}.apk"
-    urllib.request.urlretrieve(url, path)
+    if url.startswith("http"):
+        urllib.request.urlretrieve(url, path)
+    else:
+        import shutil; shutil.copy(url, path)
     badging = sh("aapt2", "dump", "badging", path).stdout
     pkg = re.search(r"package: name='([^']+)'", badging).group(1)
     adb("uninstall", pkg)
@@ -49,7 +53,9 @@ for i, url in enumerate(sys.argv[1:]):
     for l in hits[-25:] if verbose else []:
         print("    " + l[:220])
     verdict = "BLOCKED" if any("Harmful app blocked" in d or "harmful" in " ".join(d).lower() for d in dialogs) else ("OK" if installed else "NOT INSTALLED")
-    print(f"RESULT {url.rsplit('/', 2)[-2]}: {verdict}")
+    print(f"RESULT {url.rsplit('/', 2)[-2] if url.startswith('http') else url}: {verdict}")
+    if verdict != "OK":
+        failed.append(url)
     for _ in range(3):
         ui = adb("exec-out", "uiautomator", "dump", "/dev/tty").stdout
         m = re.search(r'text="(Got it|OK|Cancel|Don.t install)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', ui)
@@ -59,3 +65,4 @@ for i, url in enumerate(sys.argv[1:]):
         adb("shell", "input", "tap", str(x), str(y)); time.sleep(2)
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     adb("uninstall", pkg)
+sys.exit(1 if failed else 0)
