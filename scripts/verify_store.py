@@ -135,6 +135,7 @@ if installed_code(store) is not None:
     for p in others:
         adb("uninstall", p, check=False)
     adb("shell", "appops", "set", store, "REQUEST_INSTALL_PACKAGES", "allow", check=False)
+    print("appops:", adb("shell", "appops", "get", store, "REQUEST_INSTALL_PACKAGES", check=False).strip())
     adb("shell", "pm", "grant", store, "android.permission.POST_NOTIFICATIONS", check=False)
     adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
     time.sleep(8)
@@ -150,6 +151,11 @@ if installed_code(store) is not None:
         if not left:
             break
         xml = ui()
+        step = int(time.time() - start)
+        if step < 120:
+            pk = sorted(set(re.findall(r'package="([^"]+)"', xml)))
+            tx = [t for t in re.findall(r'text="([^"]+)"', xml)][:24]
+            print(f"[{step}s] screen={pk} texts={tx}", flush=True)
         if "packageinstaller" in xml:
             confirms += tap_texts(xml, {"Install", "Update", "INSTALL", "UPDATE"})
         elif store in xml:
