@@ -13,11 +13,11 @@ val storeBranch: String = System.getenv("STORE_BRANCH") ?: "main"
 val buildNumber: Int = (System.getenv("STORE_VERSION_CODE") ?: "1").toInt()
 
 android {
-    namespace = "com.xq55.appstore"
+    namespace = "com.xq55.mybox"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.xq55.appstore"
+        applicationId = "com.xq55.mybox"
         minSdk = 26
         targetSdk = 35
         versionCode = buildNumber

@@ -165,17 +165,17 @@ def main():
     with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
         store_title = next((l.lstrip("#").strip() for l in f if l.startswith("#")), None)
     if store_title:
-        names["com.xq55.appstore"] = store_title
+        names["com.xq55.mybox"] = store_title
 
     apps = []
     # List only packages the store still builds: an app that changed its package name
-    # (com.mystore.app -> com.xq55.appstore, com.xq55.home -> com.xq55.launcher, ...)
+    # (com.mystore.app -> com.xq55.mybox, com.xq55.home -> com.xq55.launcher, ...)
     # keeps its old releases, but those are no longer offered.
     state_file = os.path.join(ROOT, "repo", "sources-state.json")
     if os.path.exists(state_file):
         with open(state_file, encoding="utf-8") as f:
             current = {v["package"] for v in json.load(f).values() if v.get("package")}
-        current.add("com.xq55.appstore")
+        current.add("com.xq55.mybox")
         for pkg in [p for p in best if p not in current]:
             print(f"Dropping {pkg}: no source builds it any more")
             del best[pkg]

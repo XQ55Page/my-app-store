@@ -26,7 +26,7 @@ jobs:
       - name: Draw the store icon
         run: |
           pip install --quiet cairosvg
-          python3 scripts/render_icon.py store-app repo/icons/com.xq55.appstore.png 192
+          python3 scripts/render_icon.py store-app repo/icons/com.xq55.mybox.png 192
 
       - name: Build apps.json from releases
         env:
