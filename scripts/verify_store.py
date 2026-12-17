@@ -178,7 +178,8 @@ if installed_code(store) is not None:
         if step < 60:
             pk = sorted(set(re.findall(r'package="([^"]+)"', xml)))
             tx = [t for t in re.findall(r'text="([^"]+)"', xml)][:24]
-            print(f"[{step}s] screen={pk} texts={tx}", flush=True)
+            focus = re.findall(r"mCurrentFocus=.*|ResumedActivity: .*", adb("shell", "dumpsys", "window", "windows", check=False) + adb("shell", "dumpsys", "activity", "activities", check=False))
+            print(f"[{step}s] screen={pk} texts={tx} focus={[f.strip()[:120] for f in focus[:3]]}", flush=True)
         if "packageinstaller" in xml:
             confirms += tap_texts(xml, {"Install", "Update", "INSTALL", "UPDATE"})
         elif store in xml:
