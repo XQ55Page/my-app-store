@@ -46,7 +46,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Without a configured key, fall back to the debug key so the build still works.
             signingConfig = signingConfigs.getByName(if (hasKeystore) "release" else "debug")
         }
