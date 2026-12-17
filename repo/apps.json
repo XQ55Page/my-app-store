@@ -87,16 +87,16 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 17,
-      "versionName": "1.0.17",
+      "versionCode": 18,
+      "versionName": "1.0.18",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 894753956,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/store-v1.0.17/xq55-mybox.apk",
-      "size": 1403293,
-      "changelog": "Store is now XQ55 My Box (com.xq55.mybox)",
-      "updatedAt": "2026-12-17T08:13:59Z",
-      "release": "store-v1.0.17",
+      "assetId": 895127171,
+      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/store-v1.0.18/xq55-mybox.apk",
+      "size": 1485472,
+      "changelog": "Store: publish only builds Play Protect lets people install, and don't obfuscate",
+      "updatedAt": "2026-12-17T09:49:57Z",
+      "release": "store-v1.0.18",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.mybox.png?v=dd2dd904c0"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-17T08:14:30Z"
+  "generatedAt": "2026-12-17T09:50:25Z"
 }
