@@ -75,22 +75,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 28,
-      "versionName": "0.7.4",
+      "versionCode": 29,
+      "versionName": "0.8.0",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 892008809,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.7.4-28/xq55-keyboard-0.7.4.apk",
-      "size": 34600501,
-      "changelog": "0.7.4: thin caret against the text in the translate box",
-      "updatedAt": "2026-12-16T19:10:21Z",
-      "release": "xq55-keyboard-v0.7.4-28",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef",
+      "assetId": 896255675,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.8.0-29/xq55-keyboard-0.8.0.apk",
+      "size": 34625335,
+      "changelog": "0.8.0: autofill chips (SMS codes, saved passwords) and a copied-code chip",
+      "updatedAt": "2026-12-17T14:39:48Z",
+      "release": "xq55-keyboard-v0.8.0-29",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
       },
-      "available": false
+      "available": false,
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
       "packageName": "com.xq55.launcher",
@@ -147,5 +147,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-17T11:29:32Z"
+  "generatedAt": "2026-12-17T14:40:08Z"
 }
