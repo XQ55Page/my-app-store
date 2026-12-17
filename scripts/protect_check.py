@@ -21,8 +21,22 @@ for i, url in enumerate(sys.argv[1:]):
     pkg = re.search(r"package: name='([^']+)'", badging).group(1)
     adb("uninstall", pkg)
     adb("logcat", "-c")
-    r = adb("install", path, timeout=240)
-    time.sleep(8)
+    proc = subprocess.Popen(["adb", "install", path], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    dialogs = []
+    for _ in range(12):
+        time.sleep(10)
+        ui = adb("exec-out", "uiautomator", "dump", "/dev/tty").stdout
+        texts = [t for t in re.findall(r'text="([^"]{2,})"', ui)]
+        if texts and texts not in dialogs:
+            dialogs.append(texts)
+        if proc.poll() is not None:
+            break
+    if proc.poll() is None:
+        proc.kill()
+    class R: pass
+    r = R(); r.stdout = (proc.stdout.read() if proc.stdout else ""); r.stderr = ""
+    for d in dialogs:
+        print(f"    dialog on screen: {d[:20]}")
     log = adb("logcat", "-d", "-v", "brief").stdout
     hits = [l for l in log.splitlines() if re.search(
         r"Finsky|PackageVerif|Verifier|PlayProtect|harmful|VerifyApps|Phonesky|potentially", l, re.I)]
