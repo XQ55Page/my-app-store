@@ -4,11 +4,11 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// The GitHub repository that hosts the store, e.g. "username/xq55-app-store".
+// The GitHub repository that hosts the store, e.g. "username/xq55-mybox".
 // GitHub Actions sets GITHUB_REPOSITORY automatically; set STORE_REPO to override.
 val storeRepo: String = System.getenv("STORE_REPO")
     ?: System.getenv("GITHUB_REPOSITORY")
-    ?: "OWNER/xq55-app-store"
+    ?: "OWNER/xq55-mybox"
 val storeBranch: String = System.getenv("STORE_BRANCH") ?: "main"
 val buildNumber: Int = (System.getenv("STORE_VERSION_CODE") ?: "1").toInt()
 
