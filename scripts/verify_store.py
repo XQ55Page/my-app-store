@@ -158,7 +158,14 @@ if installed_code(store) is not None:
     w, h = map(int, re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size")).groups())
     tapped = 0
     for _ in range(4):
-        tapped += tap_texts(ui(), {"Install"})
+        xml = ui()
+        if store not in xml or "packageinstaller" in xml:
+            break  # a confirmation is opening: don't swipe it away
+        tapped += tap_texts(xml, {"Install"})
+        time.sleep(1)
+        xml = ui()
+        if store not in xml or "packageinstaller" in xml:
+            break
         adb("shell", "input", "swipe", str(w // 2), str(h * 4 // 5), str(w // 2), str(h // 4), "600", check=False)
         time.sleep(1)
     start, confirms, retaps = time.time(), 0, 0
