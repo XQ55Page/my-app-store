@@ -40,7 +40,7 @@ jobs:
         working-directory: store-app
         env:
           STORE_VERSION_CODE: ${{ github.run_number }}
-          STORE_REPO: XQ55Page/xq55-app-store
+          STORE_REPO: XQ55Page/xq55-mybox
           STORE_KEYSTORE_PASSWORD: ${{ secrets.STORE_KEYSTORE_PASSWORD }}
           STORE_KEY_ALIAS: ${{ secrets.STORE_KEY_ALIAS }}
           STORE_KEY_PASSWORD: ${{ secrets.STORE_KEY_PASSWORD }}
