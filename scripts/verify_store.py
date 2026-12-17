@@ -90,7 +90,7 @@ for app in index:
             raise RuntimeError("not running after opening it")
         with open(os.path.join(OUT, f"{pkg}.png"), "wb") as f:
             f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
-        if pkg == "com.xq55.appstore":
+        if pkg == "com.xq55.mybox":
             time.sleep(6)
             ui = ""
             for _ in range(4):  # read the list, scrolling down between reads
@@ -129,7 +129,7 @@ def tap_texts(xml, texts):
             time.sleep(0.3)
     return n
 
-store = "com.xq55.appstore"
+store = "com.xq55.mybox"
 others = [a["packageName"] for a in index if a["packageName"] != store]
 if installed_code(store) is not None:
     for p in others:

@@ -1,4 +1,4 @@
-package com.xq55.appstore
+package com.xq55.mybox
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver

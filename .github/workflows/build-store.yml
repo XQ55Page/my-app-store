@@ -47,14 +47,14 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/xq55-app-store.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/xq55-mybox.apk"
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "store-v1.0.${{ github.run_number }}" "$RUNNER_TEMP/xq55-app-store.apk" \
-            --title "XQ55 App Store 1.0.${{ github.run_number }}" \
+          gh release create "store-v1.0.${{ github.run_number }}" "$RUNNER_TEMP/xq55-mybox.apk" \
+            --title "XQ55 My Box 1.0.${{ github.run_number }}" \
             --notes "$(git log -1 --pretty=%s)"
 
   index:
