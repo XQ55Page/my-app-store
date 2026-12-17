@@ -179,8 +179,23 @@ def main():
         for pkg in [p for p in best if p not in current]:
             print(f"Dropping {pkg}: no source builds it any more")
             del best[pkg]
+    # A half-line description in Arabic and English, and apps that are not ready yet.
+    def load(name, default):
+        path = os.path.join(ROOT, "repo", name)
+        if not os.path.exists(path):
+            return default
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    about = load("about.json", {})
+    soon = set(load("coming-soon.json", []))
     for e in best.values():
         e["name"] = names.get(e["packageName"], e["name"])
+        a = about.get(e["packageName"], {})
+        e["about"] = {"ar": a.get("ar", ""), "en": a.get("en", "")}
+        if e["packageName"] in soon:
+            e["available"] = False
+        else:
+            e.pop("available", None)
         e.pop("_iconPath", None)
         # A committed icon in repo/icons wins; the version in the URL refreshes phone caches.
         icon = os.path.join(ICONS, e["packageName"] + ".png")

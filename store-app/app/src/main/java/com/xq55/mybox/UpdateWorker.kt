@@ -92,20 +92,24 @@ object Settings {
     fun autoUpdate(ctx: Context) = prefs(ctx).getBoolean("auto_update", true)
     fun setAutoUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("auto_update", v).apply()
 
-    /** App language: "system" (follow the phone), "ar" or "en". */
+    /** App language: "ar" or "en". Starts as the phone's language when it is Arabic, else English. */
     private var language: MutableStateFlow<String>? = null
 
+    private fun phoneLanguage() = if (Locale.getDefault().language == "ar") "ar" else "en"
+
     fun language(ctx: Context): StateFlow<String> =
-        language ?: MutableStateFlow(prefs(ctx).getString("language", "system") ?: "system").also { language = it }
+        language ?: MutableStateFlow(
+            prefs(ctx).getString("language", null)?.takeIf { it == "ar" || it == "en" } ?: phoneLanguage()
+        ).also { language = it }
 
     fun setLanguage(ctx: Context, v: String) {
+        if (v != "ar" && v != "en") return
         prefs(ctx).edit().putString("language", v).apply()
         (language(ctx) as MutableStateFlow).value = v
     }
 
     /** [ctx] with its resources in the chosen language (Activity features still work through it). */
     fun localized(ctx: Context, lang: String = language(ctx).value): Context {
-        if (lang == "system") return ctx
         val locale = Locale(lang)
         val conf = Configuration(ctx.resources.configuration).apply {
             setLocale(locale)

@@ -25,13 +25,16 @@ class ScreensTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
 
     private val apps = listOf(
-        StoreApp("com.xq55.browser", "XQ55 Browser", 12, "2.1", "", null, "", 130_000, "", 26),
-        StoreApp("com.xq55.keyboard", "XQ55 Keyboard", 7, "0.3.2", "", null, "", 34_000_000, "", 26),
-        StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "", 230_000, "", 26),
+        StoreApp("com.xq55.browser", "XQ55 Browser", 12, "2.1", "", null, "", 130_000, "", 26,
+            mapOf("ar" to "متصفح للمشاهدة فقط، لا يجمع أي معلومات", "en" to "View-only browser that collects nothing")),
+        StoreApp("com.xq55.keyboard", "XQ55 Keyboard", 7, "0.3.2", "", null, "", 34_000_000, "", 26,
+            mapOf("ar" to "لوحة مفاتيح عربية وإنجليزية", "en" to "Arabic and English keyboard"), available = false),
+        StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "", 230_000, "", 26,
+            mapOf("ar" to "كل مستنداتك في مكان واحد", "en" to "All your documents in one place")),
     )
 
-    private fun shot(name: String, appLanguage: String = "system", menu: Boolean = false) {
-        Settings.setLanguage(rule.activity, appLanguage)
+    private fun shot(name: String, appLanguage: String? = null, menu: Boolean = false) {
+        Settings.setLanguage(rule.activity, appLanguage ?: rule.activity.resources.configuration.locales[0].language)
         rule.setContent {
             AppLanguage {
                 XQ55Theme {
