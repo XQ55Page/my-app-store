@@ -137,6 +137,7 @@ if installed_code(store) is not None:
     adb("shell", "appops", "set", store, "REQUEST_INSTALL_PACKAGES", "allow", check=False)
     print("appops:", adb("shell", "appops", "get", store, "REQUEST_INSTALL_PACKAGES", check=False).strip())
     adb("shell", "pm", "grant", store, "android.permission.POST_NOTIFICATIONS", check=False)
+    adb("logcat", "-c", check=False)
     adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
     time.sleep(8)
     w, h = map(int, re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size")).groups())
@@ -146,7 +147,7 @@ if installed_code(store) is not None:
         adb("shell", "input", "swipe", str(w // 2), str(h * 4 // 5), str(w // 2), str(h // 4), "600", check=False)
         time.sleep(1)
     start, confirms, retaps = time.time(), 0, 0
-    while time.time() - start < 420:
+    while time.time() - start < 150:
         left = [p for p in others if installed_code(p) is None]
         if not left:
             break
@@ -164,6 +165,10 @@ if installed_code(store) is not None:
         else:
             adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
         time.sleep(2)
+    log = adb("logcat", "-d", "-v", "brief", check=False)
+    keep = [l for l in log.splitlines() if re.search(
+        r"PackageInstaller|InstallStart|ActivityTaskManager|BackgroundActivityStart|Background activity|xq55|AndroidRuntime|confirm", l, re.I)]
+    print("---- logcat ----\n" + "\n".join(keep[-120:]) + "\n---- end ----", flush=True)
     left = [p for p in others if installed_code(p) is None]
     with open(os.path.join(OUT, "store-after-install-all.png"), "wb") as f:
         f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
