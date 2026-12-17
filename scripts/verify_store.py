@@ -111,6 +111,63 @@ for app in index:
         bad += 1
         rows.append((name, app["versionName"], "FAIL", f"{'; '.join(notes)} {e}"))
 
+# Second check, as a person does it: open the store, tap Install on every app at once,
+# answer each confirmation, and wait until all of them are installed.
+def ui():
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
+    return adb("shell", "cat", "/sdcard/ui.xml", check=False)
+
+def tap_texts(xml, texts):
+    n = 0
+    for node in re.findall(r"<node [^>]*>", xml):
+        t = re.search(r'text="([^"]*)"', node)
+        b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node)
+        if t and b and t.group(1) in texts:
+            x1, y1, x2, y2 = map(int, b.groups())
+            adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2), check=False)
+            n += 1
+            time.sleep(0.3)
+    return n
+
+store = "com.xq55.appstore"
+others = [a["packageName"] for a in index if a["packageName"] != store]
+if installed_code(store) is not None:
+    for p in others:
+        adb("uninstall", p, check=False)
+    adb("shell", "appops", "set", store, "REQUEST_INSTALL_PACKAGES", "allow", check=False)
+    adb("shell", "pm", "grant", store, "android.permission.POST_NOTIFICATIONS", check=False)
+    adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
+    time.sleep(8)
+    w, h = map(int, re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size")).groups())
+    tapped = 0
+    for _ in range(4):
+        tapped += tap_texts(ui(), {"Install"})
+        adb("shell", "input", "swipe", str(w // 2), str(h * 4 // 5), str(w // 2), str(h // 4), "600", check=False)
+        time.sleep(1)
+    start, confirms, retaps = time.time(), 0, 0
+    while time.time() - start < 420:
+        left = [p for p in others if installed_code(p) is None]
+        if not left:
+            break
+        xml = ui()
+        if "packageinstaller" in xml:
+            confirms += tap_texts(xml, {"Install", "Update", "INSTALL", "UPDATE"})
+        elif store in xml:
+            retaps += tap_texts(xml, {"Install"})
+            adb("shell", "input", "swipe", str(w // 2), str(h * 4 // 5), str(w // 2), str(h // 4), "600", check=False)
+        else:
+            adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
+        time.sleep(2)
+    left = [p for p in others if installed_code(p) is None]
+    with open(os.path.join(OUT, "store-after-install-all.png"), "wb") as f:
+        f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+    res = "OK" if not left else "FAIL"
+    bad += bool(left)
+    rows.append(("Install all from the store", "", res,
+                 f"tapped {tapped}, confirmed {confirms}, tapped again {retaps}, "
+                 f"{len(others) - len(left)}/{len(others)} installed in {int(time.time() - start)}s"
+                 + (f"; missing: {', '.join(left)}" if left else "")))
+
 summary = ["| App | Version | Result | Notes |", "|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows]
 print("\n".join(summary))
 if os.environ.get("GITHUB_STEP_SUMMARY"):
