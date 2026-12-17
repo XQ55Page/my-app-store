@@ -6,10 +6,18 @@ def fix = { repos ->
     if (u.contains("repo.maven.apache.org") || u.contains("repo1.maven.org")) r.url = mirror
   }
 }
+def mirrorFirst = { repos ->
+  def r = repos.maven { url = mirror; name = "centralMirror" }
+  repos.remove(r)
+  repos.addFirst(r)
+}
 beforeSettings { s ->
   fix(s.pluginManagement.repositories)
   fix(s.dependencyResolutionManagement.repositories)
 }
+// The Gradle plugin portal sends Maven Central artifacts on to Maven Central itself,
+// so ask the mirror first for plugins too.
+settingsEvaluated { s -> mirrorFirst(s.pluginManagement.repositories) }
 allprojects {
   fix(buildscript.repositories)
   fix(repositories)
