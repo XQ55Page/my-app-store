@@ -13,6 +13,7 @@ adb("shell", "settings", "put", "global", "package_verifier_enable", "1")
 adb("shell", "settings", "put", "global", "verifier_verify_adb_installs", "1")
 adb("shell", "settings", "put", "global", "package_verifier_user_consent", "1")
 time.sleep(5)
+verbose = False
 os.makedirs("apks", exist_ok=True)
 for i, url in enumerate(sys.argv[1:]):
     path = f"apks/c{i}.apk"
@@ -27,7 +28,7 @@ for i, url in enumerate(sys.argv[1:]):
         time.sleep(10)
         ui = adb("exec-out", "uiautomator", "dump", "/dev/tty").stdout
         texts = [t for t in re.findall(r'text="([^"]{2,})"', ui)]
-        if texts and texts not in dialogs:
+        if any("Protect" in t or "harmful" in t.lower() for t in texts) and texts not in dialogs:
             dialogs.append(texts)
         if proc.poll() is not None:
             break
@@ -45,6 +46,16 @@ for i, url in enumerate(sys.argv[1:]):
     installed = pkg in adb("shell", "pm", "list", "packages", pkg).stdout
     print(f"=== {url.rsplit('/', 2)[-2]} {pkg}: adb={r.stdout.strip()[-120:]} {r.stderr.strip()[-200:]} installed={installed}")
     print(f"    screen: {shown}")
-    for l in hits[-25:]:
+    for l in hits[-25:] if verbose else []:
         print("    " + l[:220])
-    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    verdict = "BLOCKED" if any("Harmful app blocked" in d or "harmful" in " ".join(d).lower() for d in dialogs) else ("OK" if installed else "NOT INSTALLED")
+    print(f"RESULT {url.rsplit('/', 2)[-2]}: {verdict}")
+    for _ in range(3):
+        ui = adb("exec-out", "uiautomator", "dump", "/dev/tty").stdout
+        m = re.search(r'text="(Got it|OK|Cancel|Don.t install)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', ui)
+        if not m:
+            break
+        x = (int(m.group(2)) + int(m.group(4))) // 2; y = (int(m.group(3)) + int(m.group(5))) // 2
+        adb("shell", "input", "tap", str(x), str(y)); time.sleep(2)
+    adb("shell", "input", "keyevent", "KEYCODE_HOME")
+    adb("uninstall", pkg)
