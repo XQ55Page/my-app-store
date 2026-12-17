@@ -164,7 +164,9 @@ if installed_code(store) is not None:
             confirms += tap_texts(xml, {"Install", "Update", "INSTALL", "UPDATE"})
         elif store in xml:
             retaps += tap_texts(xml, {"Install"})
-            adb("shell", "input", "swipe", str(w // 2), str(h * 4 // 5), str(w // 2), str(h // 4), "600", check=False)
+            down = int(time.time()) // 6 % 2  # look up and down the list in turn
+            y1, y2 = (h * 4 // 5, h // 4) if down else (h // 4, h * 4 // 5)
+            adb("shell", "input", "swipe", str(w // 2), str(y1), str(w // 2), str(y2), "600", check=False)
         else:
             adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
         time.sleep(2)
