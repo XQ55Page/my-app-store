@@ -1,5 +1,5 @@
 {
-  "repo": "XQ55Page/xq55-app-store",
+  "repo": "XQ55Page/xq55-mybox",
   "apps": [
     {
       "packageName": "com.xq55.browser",
@@ -8,12 +8,12 @@
       "name": "XQ55 Browser",
       "minSdk": 30,
       "assetId": 892002692,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-browser-v2.2-13/xq55-browser-2.2.apk",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v2.2-13/xq55-browser-2.2.apk",
       "size": 129550,
       "changelog": "XQ55 Browser 2.2: menus fit short screens, safe recovery when the page engine stops, clear message without WebView, same page after theme or language change",
       "updatedAt": "2026-12-16T19:08:47Z",
       "release": "xq55-browser-v2.2-13",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.browser.png?v=37417115c9"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.browser.png?v=37417115c9"
     },
     {
       "packageName": "com.xq55.calendar",
@@ -22,12 +22,12 @@
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "assetId": 892993964,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-calendar-v1.5.2-13/xq55-calendar-1.5.2.apk",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.5.2-13/xq55-calendar-1.5.2.apk",
       "size": 5511046,
       "changelog": "Widget draws as soon as it is added",
       "updatedAt": "2026-12-16T23:34:39Z",
       "release": "xq55-calendar-v1.5.2-13",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
     },
     {
       "packageName": "com.xq55.click",
@@ -36,12 +36,12 @@
       "name": "XQ55 Click",
       "minSdk": 23,
       "assetId": 892002268,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-click-v3.2-23/xq55-click-3.2.apk",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v3.2-23/xq55-click-3.2.apk",
       "size": 59041,
       "changelog": "3.2: accept a pasted number that carries its country code",
       "updatedAt": "2026-12-16T19:08:40Z",
       "release": "xq55-click-v3.2-23",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.click.png?v=76b9971059"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.click.png?v=76b9971059"
     },
     {
       "packageName": "com.xq55.docs",
@@ -50,12 +50,12 @@
       "name": "XQ55 Docs",
       "minSdk": 30,
       "assetId": 892956402,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-docs-v4.1-32/xq55-docs-4.1.apk",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v4.1-32/xq55-docs-4.1.apk",
       "size": 232961,
       "changelog": "4.1: dialogs and menus scroll when tall, long labels and names wrap on narrow screens",
       "updatedAt": "2026-12-16T23:23:04Z",
       "release": "xq55-docs-v4.1-32",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.docs.png?v=4289792d37"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.docs.png?v=4289792d37"
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -64,12 +64,12 @@
       "name": "XQ55 Keyboard",
       "minSdk": 26,
       "assetId": 892008809,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-keyboard-v0.7.4-28/xq55-keyboard-0.7.4.apk",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.7.4-28/xq55-keyboard-0.7.4.apk",
       "size": 34600501,
       "changelog": "0.7.4: thin caret against the text in the translate box",
       "updatedAt": "2026-12-16T19:10:21Z",
       "release": "xq55-keyboard-v0.7.4-28",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
       "packageName": "com.xq55.launcher",
@@ -78,26 +78,26 @@
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "assetId": 894625017,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-home-v7.4-65/xq55-home-7.4.apk",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-home-v7.4-65/xq55-home-7.4.apk",
       "size": 162233,
       "changelog": "7.4: top space setting",
       "updatedAt": "2026-12-17T07:37:45Z",
       "release": "xq55-home-v7.4-65",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc"
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 18,
-      "versionName": "1.0.18",
+      "versionCode": 19,
+      "versionName": "1.0.19",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 895127171,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/store-v1.0.18/xq55-mybox.apk",
+      "assetId": 895222463,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.19/xq55-mybox.apk",
       "size": 1485472,
-      "changelog": "Store: publish only builds Play Protect lets people install, and don't obfuscate",
-      "updatedAt": "2026-12-17T09:49:57Z",
-      "release": "store-v1.0.18",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.mybox.png?v=dd2dd904c0"
+      "changelog": "Store repository is now XQ55Page/xq55-mybox",
+      "updatedAt": "2026-12-17T10:13:58Z",
+      "release": "store-v1.0.19",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.mybox.png?v=dd2dd904c0"
     },
     {
       "packageName": "com.xq55.website",
@@ -106,13 +106,13 @@
       "name": "XQ55 Website",
       "minSdk": 23,
       "assetId": 892956848,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-website-v2.2.4-19/xq55-website-2.2.4.apk",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.2.4-19/xq55-website-2.2.4.apk",
       "size": 406504,
       "changelog": "2.2.4: package name com.xq55.website",
       "updatedAt": "2026-12-16T23:23:12Z",
       "release": "xq55-website-v2.2.4-19",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.website.png?v=c432c874de"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-17T09:50:25Z"
+  "generatedAt": "2026-12-17T10:14:26Z"
 }
