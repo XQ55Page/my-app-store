@@ -135,7 +135,10 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
         if (preview != null) { apps = preview; loading = false } else reload()
     }
     // Re-read installed versions when returning to the app or after an install.
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refreshTick++ }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        refreshTick++
+        if (preview == null) scope.launch { Installer.onStoreResumed(context.applicationContext) }
+    }
     val entries = remember(apps, refreshTick, installEvents) { StoreRepository.withStatus(context, apps) }
     val updates = entries.filter { it.status == AppStatus.UPDATE_AVAILABLE }
 
@@ -210,7 +213,7 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                 is TaskState.Downloading -> LinearProgressIndicator(
                     progress = { task.progress }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
                 )
-                is TaskState.Installing -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 10.dp))
+                TaskState.Waiting, TaskState.Installing -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 10.dp))
                 is TaskState.Failed -> Text(task.message, color = MaterialTheme.colorScheme.error, fontSize = 12.sp,
                     modifier = Modifier.padding(top = 8.dp))
                 null -> Unit
@@ -221,7 +224,7 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
 
 @Composable
 private fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onOpen: () -> Unit) {
-    val busy = task is TaskState.Downloading || task is TaskState.Installing
+    val busy = task is TaskState.Downloading || task == TaskState.Waiting || task == TaskState.Installing
     when {
         busy -> OutlinedButton(onClick = {}, enabled = false) { Text(stringResource(R.string.working)) }
         entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false) { Text(stringResource(R.string.incompatible)) }
