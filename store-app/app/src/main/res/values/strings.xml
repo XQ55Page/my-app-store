@@ -23,6 +23,6 @@
     <string name="notif_available">Updates available (%d)</string>
     <string name="list_separator">, </string>
     <string name="language">Language</string>
-    <string name="language_auto">Auto</string>
+    <string name="coming_soon">Soon</string>
     <string name="more_options">More options</string>
 </resources>

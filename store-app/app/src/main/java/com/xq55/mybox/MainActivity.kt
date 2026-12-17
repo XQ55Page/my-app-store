@@ -40,6 +40,21 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.lifecycleScope
 import coil.compose.AsyncImage
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -73,6 +88,8 @@ class MainActivity : ComponentActivity() {
 private val Bar = Color(0xFF141414)
 private val Gold = Color(0xFFE8CB82)
 private val DeepGold = Color(0xFF8A6A1F)
+private val SiteBlack = Color(0xFF0B0B0D)
+private val GoldMid = Color(0xFFD4AF5A)
 private val LightColors = lightColorScheme(
     primary = DeepGold, onPrimary = Color.White, secondary = DeepGold,
     primaryContainer = Gold, onPrimaryContainer = Bar,
@@ -145,24 +162,18 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.store_title), fontWeight = FontWeight.Bold) },
-                actions = {
-                    IconButton(onClick = { reload() }) { Icon(Icons.Default.Refresh, stringResource(R.string.refresh)) }
-                    var menu by remember { mutableStateOf(false) }
-                    Box {
-                        IconButton(onClick = { menu = true }) {
-                            Icon(Icons.Default.MoreVert, stringResource(R.string.more_options))
-                        }
-                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            SettingsMenuItems()
-                        }
+            XQ55Header(title = stringResource(R.string.store_title)) {
+                IconButton(onClick = { reload() }) { Icon(Icons.Default.Refresh, stringResource(R.string.refresh), tint = Gold) }
+                var menu by remember { mutableStateOf(false) }
+                Box {
+                    IconButton(onClick = { menu = true }) {
+                        Icon(Icons.Default.MoreVert, stringResource(R.string.more_options), tint = Gold)
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Bar, titleContentColor = Gold, actionIconContentColor = Gold
-                ),
-            )
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        SettingsMenuItems()
+                    }
+                }
+            }
         },
     ) { pad ->
         PullToRefreshBox(isRefreshing = loading, onRefresh = { reload() }, modifier = Modifier.padding(pad)) {
@@ -203,7 +214,11 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                     val version = stringResource(R.string.version, app.versionName)
                     val size = stringResource(R.string.size_mb, String.format(java.util.Locale.ROOT, "%.1f", app.size / 1_048_576.0))
                     val sub = if (app.size > 0) "$version • $size" else version
-                    Text(sub, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    val about = app.about[Settings.language(context).collectAsState().value].orEmpty()
+                    if (about.isNotBlank()) {
+                        Text(about, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    Text(sub, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Spacer(Modifier.width(8.dp))
                 ActionButton(entry, task, onInstall, onOpen = {
@@ -228,6 +243,7 @@ private fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreA
     val busy = task is TaskState.Downloading || task == TaskState.Waiting || task == TaskState.Installing
     when {
         busy -> OutlinedButton(onClick = {}, enabled = false) { Text(stringResource(R.string.working)) }
+        entry.status == AppStatus.COMING_SOON -> OutlinedButton(onClick = {}, enabled = false) { Text(stringResource(R.string.coming_soon)) }
         entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false) { Text(stringResource(R.string.incompatible)) }
         entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }) { Text(stringResource(R.string.install)) }
         entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }) { Text(stringResource(R.string.update)) }
@@ -243,6 +259,75 @@ private fun AppIcon(app: StoreApp) {
     } else {
         Box(mod.background(Gold), contentAlignment = Alignment.Center) {
             Text(app.name.take(1), color = Bar, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+/**
+ * The site's black-and-gold header, as in XQ55 Website: near-black with a soft top glow,
+ * the XQ55 logo as a faint gold watermark rising to the top edge, a gold thread underneath,
+ * and the logo in its gold badge beside the name. Reaches up behind the status bar.
+ */
+@Composable
+fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
+    val logo = ImageBitmap.imageResource(R.drawable.xq55_logo)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .drawBehind {
+                drawRect(SiteBlack)
+                drawRect(
+                    Brush.radialGradient(
+                        0f to Color(0xFF1C1C21), 0.65f to SiteBlack,
+                        center = Offset(size.width / 2f, 0f), radius = size.width * 0.6f,
+                    )
+                )
+                val w = 180.dp.toPx()
+                val h = w * logo.height / logo.width
+                clipRect {
+                    drawImage(
+                        logo,
+                        dstOffset = IntOffset(((size.width - w) / 2f).toInt(), 4.dp.toPx().toInt()),
+                        dstSize = IntSize(w.toInt(), h.toInt()),
+                        alpha = 0.05f,
+                        colorFilter = ColorFilter.tint(GoldMid, BlendMode.SrcIn),
+                    )
+                }
+                val line = 2.dp.toPx()
+                drawRect(
+                    Brush.horizontalGradient(
+                        0f to Color(0x009A7424), 0.15f to Color(0xFF9A7424), 0.5f to Color(0xFFF1D894),
+                        0.85f to Color(0xFF9A7424), 1f to Color(0x009A7424),
+                    ),
+                    topLeft = Offset(0f, size.height - line), size = Size(size.width, line),
+                )
+            }
+            .statusBarsPadding()
+            .heightIn(min = 66.dp)
+            .padding(start = 10.dp, end = 4.dp, bottom = 2.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
+                    .background(Brush.linearGradient(listOf(Color(0xFFF1D894), Color(0xFFD4AF5A), Color(0xFF9A7424))))
+                    .padding(7.dp),
+            ) { Image(logo, contentDescription = null, modifier = Modifier.fillMaxSize()) }
+            Spacer(Modifier.width(10.dp))
+            Text(
+                buildAnnotatedString {
+                    // XQ<b>55</b> as in the site name: white with a gold 55.
+                    val i = title.indexOf("55")
+                    if (i < 0) append(title) else {
+                        append(title.substring(0, i))
+                        withStyle(SpanStyle(color = GoldMid)) { append("55") }
+                        append(title.substring(i + 2))
+                    }
+                },
+                color = Color.White, fontWeight = FontWeight.Bold, fontSize = 21.sp, maxLines = 1,
+                overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+            )
+            actions()
         }
     }
 }
@@ -268,7 +353,7 @@ fun SettingsMenuItems() {
         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
     )
     // Language names are written in their own language, so each is readable whatever is chosen.
-    listOf("system" to stringResource(R.string.language_auto), "ar" to "العربية", "en" to "English").forEach { (code, label) ->
+    listOf("ar" to "العربية", "en" to "English").forEach { (code, label) ->
         DropdownMenuItem(
             text = { Text(label) },
             onClick = { Settings.setLanguage(context, code) },

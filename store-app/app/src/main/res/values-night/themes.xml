@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.XQ55Apps" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">#FF141414</item>
+        <item name="android:statusBarColor">#FF0B0B0D</item>
         <item name="android:navigationBarColor">#FF0E0E0E</item>
     </style>
 </resources>

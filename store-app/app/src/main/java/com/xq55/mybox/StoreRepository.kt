@@ -21,9 +21,13 @@ data class StoreApp(
     val size: Long,
     val updatedAt: String,
     val minSdk: Int,
+    /** Half-line description by language: "ar" and "en". */
+    val about: Map<String, String> = emptyMap(),
+    /** False for an app that is listed but not ready to download yet. */
+    val available: Boolean = true,
 )
 
-enum class AppStatus { NOT_INSTALLED, UPDATE_AVAILABLE, UP_TO_DATE, INCOMPATIBLE }
+enum class AppStatus { NOT_INSTALLED, UPDATE_AVAILABLE, UP_TO_DATE, INCOMPATIBLE, COMING_SOON }
 
 data class StoreEntry(val app: StoreApp, val installedVersion: Long?, val status: AppStatus)
 
@@ -61,6 +65,8 @@ object StoreRepository {
                 size = o.optLong("size", 0),
                 updatedAt = o.optString("updatedAt", ""),
                 minSdk = o.optInt("minSdk", 1),
+                about = o.optJSONObject("about")?.let { a -> mapOf("ar" to a.optString("ar"), "en" to a.optString("en")) } ?: emptyMap(),
+                available = o.optBoolean("available", true),
             )
         }
     }
@@ -76,6 +82,7 @@ object StoreRepository {
         val installed = installedVersion(context, app.packageName)
         val status = when {
             Build.VERSION.SDK_INT < app.minSdk -> AppStatus.INCOMPATIBLE
+            !app.available -> if (installed == null) AppStatus.COMING_SOON else AppStatus.UP_TO_DATE
             installed == null -> AppStatus.NOT_INSTALLED
             installed < app.versionCode -> AppStatus.UPDATE_AVAILABLE
             else -> AppStatus.UP_TO_DATE

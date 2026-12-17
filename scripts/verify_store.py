@@ -130,9 +130,11 @@ def tap_texts(xml, texts):
     return n
 
 store = "com.xq55.mybox"
-others = [a["packageName"] for a in index if a["packageName"] != store]
+others = [a["packageName"] for a in index if a["packageName"] != store and a.get("available", True)]
+# Apps marked "coming soon" must show Soon and must not get installed from the store.
+soon = [a["packageName"] for a in index if not a.get("available", True)]
 if installed_code(store) is not None:
-    for p in others:
+    for p in others + soon:
         adb("uninstall", p, check=False)
     adb("shell", "appops", "set", store, "REQUEST_INSTALL_PACKAGES", "allow", check=False)
     print("appops:", adb("shell", "appops", "get", store, "REQUEST_INSTALL_PACKAGES", check=False).strip())
@@ -192,6 +194,11 @@ if installed_code(store) is not None:
     left = [p for p in others if installed_code(p) is None]
     if still_install and not left:
         left = [f"store still shows Install {still_install} time(s)"]
+    for p in soon:
+        if installed_code(p) is not None:
+            left.append(f"{p} is coming soon but got installed")
+    if soon and 'text="Soon"' not in seen:
+        left.append("no Soon button for the coming-soon apps")
     with open(os.path.join(OUT, "store-after-install-all.png"), "wb") as f:
         f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
     res = "OK" if not left else "FAIL"
