@@ -113,9 +113,19 @@ for app in index:
 
 # Second check, as a person does it: open the store, tap Install on every app at once,
 # answer each confirmation, and wait until all of them are installed.
+dump_errors = 0
 def ui():
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
-    return adb("shell", "cat", "/sdcard/ui.xml", check=False)
+    # Never read an old dump: a failed dump would show a screen that is no longer there.
+    global dump_errors
+    adb("shell", "rm", "-f", "/sdcard/ui.xml", check=False)
+    out = adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
+    xml = adb("shell", "cat", "/sdcard/ui.xml", check=False)
+    if "<hierarchy" not in xml:
+        dump_errors += 1
+        if dump_errors <= 5:
+            print("screen dump failed:", out.strip()[-200:], flush=True)
+        return ""
+    return xml
 
 def tap_texts(xml, texts):
     n = 0
