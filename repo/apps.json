@@ -3,16 +3,16 @@
   "apps": [
     {
       "packageName": "com.xq55.appstore",
-      "versionCode": 11,
-      "versionName": "1.0.11",
+      "versionCode": 12,
+      "versionName": "1.0.12",
       "name": "XQ55 App Store",
       "minSdk": 26,
-      "assetId": 892963591,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/store-v1.0.11/xq55-app-store.apk",
-      "size": 1403253,
-      "changelog": "Store is now XQ55 App Store (com.xq55.appstore)",
-      "updatedAt": "2026-12-16T23:25:08Z",
-      "release": "store-v1.0.11",
+      "assetId": 893261534,
+      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/store-v1.0.12/xq55-app-store.apk",
+      "size": 1403249,
+      "changelog": "Store: install one app at a time and recover lost confirmations",
+      "updatedAt": "2026-12-17T00:54:25Z",
+      "release": "store-v1.0.12",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.appstore.png?v=dd2dd904c0"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-16T23:36:31Z"
+  "generatedAt": "2026-12-17T00:54:49Z"
 }
