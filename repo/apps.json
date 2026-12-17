@@ -3,16 +3,16 @@
   "apps": [
     {
       "packageName": "com.xq55.appstore",
-      "versionCode": 15,
-      "versionName": "1.0.15",
+      "versionCode": 16,
+      "versionName": "1.0.16",
       "name": "XQ55 App Store",
       "minSdk": 26,
-      "assetId": 893419328,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/store-v1.0.15/xq55-app-store.apk",
-      "size": 1403249,
-      "changelog": "Store: don't drop a confirmation that is still on screen",
-      "updatedAt": "2026-12-17T01:40:56Z",
-      "release": "store-v1.0.15",
+      "assetId": 893741480,
+      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/store-v1.0.16/xq55-app-store.apk",
+      "size": 1403297,
+      "changelog": "Store: see only apps with an icon instead of every installed package",
+      "updatedAt": "2026-12-17T03:13:39Z",
+      "release": "store-v1.0.16",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.appstore.png?v=dd2dd904c0"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-17T01:41:37Z"
+  "generatedAt": "2026-12-17T03:14:15Z"
 }
