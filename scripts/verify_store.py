@@ -179,7 +179,19 @@ if installed_code(store) is not None:
         r"PackageInstaller|InstallStart|Background activity|Abort background|xq55|confirm|FATAL", l, re.I)]
     mine = [l for l in log.splitlines() if "XQ55Store" in l]
     print("---- store log ----\n" + "\n".join(mine[-80:]) + "\n---- end ----", flush=True)
+    # The store must see what it installed: every app should now offer Open, none Install.
+    adb("shell", "am", "force-stop", store, check=False)
+    adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
+    time.sleep(10)
+    seen = ""
+    for _ in range(3):
+        seen += ui()
+        adb("shell", "input", "swipe", str(w // 2), str(h * 4 // 5), str(w // 2), str(h // 4), "600", check=False)
+        time.sleep(2)
+    still_install = len(re.findall(r'text="Install"', seen))
     left = [p for p in others if installed_code(p) is None]
+    if still_install and not left:
+        left = [f"store still shows Install {still_install} time(s)"]
     with open(os.path.join(OUT, "store-after-install-all.png"), "wb") as f:
         f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
     res = "OK" if not left else "FAIL"
