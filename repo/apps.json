@@ -87,16 +87,16 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 64,
-      "versionName": "7.3",
+      "versionCode": 65,
+      "versionName": "7.4",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 892958435,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-home-v7.3-64/xq55-home-7.3.apk",
-      "size": 162177,
-      "changelog": "7.3: short name XQ Launcher under the icon",
-      "updatedAt": "2026-12-16T23:23:38Z",
-      "release": "xq55-home-v7.3-64",
+      "assetId": 894625017,
+      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/xq55-home-v7.4-65/xq55-home-7.4.apk",
+      "size": 162233,
+      "changelog": "7.4: top space setting",
+      "updatedAt": "2026-12-17T07:37:45Z",
+      "release": "xq55-home-v7.4-65",
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc"
     },
     {
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-17T03:14:15Z"
+  "generatedAt": "2026-12-17T07:38:07Z"
 }
