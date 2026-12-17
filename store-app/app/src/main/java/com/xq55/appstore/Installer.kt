@@ -1,23 +1,32 @@
 package com.xq55.appstore
 
+import android.app.ActivityManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.os.Build
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.ConcurrentHashMap
 
 /** Download progress (0..1) or installing state, keyed by package name. */
 sealed interface TaskState {
     data class Downloading(val progress: Float) : TaskState
+    /** Downloaded; waits for the install in front of it to finish. */
+    data object Waiting : TaskState
     data object Installing : TaskState
     data class Failed(val message: String) : TaskState
 }
@@ -33,14 +42,71 @@ object Installer {
         if (state == null) it - pkg else it + (pkg to state)
     }
 
+    // One install at a time: the phone shows one confirmation at a time, and a
+    // confirmation started while another is showing is lost.
+    private val installLock = Mutex()
+    private val finished = ConcurrentHashMap<String, CompletableDeferred<Unit>>()
+    private val sessions = ConcurrentHashMap<String, Int>()
+    private val targets = ConcurrentHashMap<String, Long>()
+    private val awaitingUser = ConcurrentHashMap.newKeySet<String>()
+
     suspend fun downloadAndInstall(context: Context, app: StoreApp) {
+        val pkg = app.packageName
+        when (_tasks.value[pkg]) {
+            is TaskState.Downloading, TaskState.Waiting, TaskState.Installing -> return
+            else -> Unit
+        }
         try {
             val apk = download(context, app)
-            set(app.packageName, TaskState.Installing)
-            install(context, apk, app.packageName)
+            set(pkg, TaskState.Waiting)
+            installLock.withLock {
+                set(pkg, TaskState.Installing)
+                targets[pkg] = app.versionCode
+                val done = CompletableDeferred<Unit>().also { finished[pkg] = it }
+                install(context, apk, pkg)
+                // A confirmation can close without ever reporting back; don't hold the queue for it.
+                if (withTimeoutOrNull(5 * 60_000L) { done.await() } == null) release(context, pkg)
+                finished.remove(pkg)
+            }
         } catch (e: Exception) {
-            set(app.packageName, TaskState.Failed(e.message ?: e.javaClass.simpleName))
+            set(pkg, TaskState.Failed(e.message ?: e.javaClass.simpleName))
+            finished.remove(pkg)?.complete(Unit)
         }
+    }
+
+    /**
+     * The store is in front again. An app that is now installed is done even if no result
+     * came; a confirmation that closed without an answer gets its Install button back.
+     */
+    suspend fun onStoreResumed(context: Context) {
+        settleInstalled(context)
+        if (awaitingUser.isEmpty()) return
+        delay(10_000)
+        settleInstalled(context)
+        for (pkg in awaitingUser.toList()) if (_tasks.value[pkg] == TaskState.Installing) release(context, pkg)
+    }
+
+    private fun settleInstalled(context: Context) {
+        for ((pkg, code) in targets) {
+            val have = StoreRepository.installedVersion(context, pkg) ?: continue
+            if (have >= code && _tasks.value[pkg] == TaskState.Installing) {
+                onResult(context, pkg, null, PackageInstaller.STATUS_SUCCESS, null)
+            }
+        }
+    }
+
+    /** Stop waiting for [pkg]: drop its session and show its Install or Update button again. */
+    private fun release(context: Context, pkg: String) {
+        sessions.remove(pkg)?.let { runCatching { context.packageManager.packageInstaller.abandonSession(it) } }
+        awaitingUser.remove(pkg)
+        set(pkg, null)
+        finished[pkg]?.complete(Unit)
+    }
+
+    internal fun storeInFront(): Boolean {
+        val info = ActivityManager.RunningAppProcessInfo()
+        ActivityManager.getMyMemoryState(info)
+        return info.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_VISIBLE
     }
 
     private suspend fun download(context: Context, app: StoreApp): File = withContext(Dispatchers.IO) {
@@ -97,7 +163,9 @@ object Installer {
                 setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
             }
         }
+        sessions.remove(pkg)?.let { runCatching { installer.abandonSession(it) } }
         val sessionId = installer.createSession(params)
+        sessions[pkg] = sessionId
         installer.openSession(sessionId).use { session ->
             session.openWrite("base.apk", 0, apk.length()).use { out ->
                 apk.inputStream().use { it.copyTo(out) }
@@ -114,22 +182,23 @@ object Installer {
     }
 
     internal fun onResult(context: Context, pkg: String, apkPath: String?, status: Int, message: String?) {
+        if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            awaitingUser += pkg // the confirmation is showing
+            return
+        }
+        awaitingUser.remove(pkg)
+        sessions.remove(pkg)
+        targets.remove(pkg)
+        apkPath?.let { File(it).delete() }
         when (status) {
-            PackageInstaller.STATUS_PENDING_USER_ACTION -> Unit // confirmation dialog is showing
             PackageInstaller.STATUS_SUCCESS -> {
                 set(pkg, null)
-                apkPath?.let { File(it).delete() }
                 installEvents.update { it + 1 }
             }
-            PackageInstaller.STATUS_FAILURE_ABORTED -> {
-                set(pkg, null)
-                apkPath?.let { File(it).delete() }
-            }
-            else -> {
-                set(pkg, TaskState.Failed(message ?: Settings.localized(context).getString(R.string.install_failed, status)))
-                apkPath?.let { File(it).delete() }
-            }
+            PackageInstaller.STATUS_FAILURE_ABORTED -> set(pkg, null)
+            else -> set(pkg, TaskState.Failed(message ?: Settings.localized(context).getString(R.string.install_failed, status)))
         }
+        finished[pkg]?.complete(Unit)
     }
 }
 
@@ -140,7 +209,14 @@ class InstallReceiver : BroadcastReceiver() {
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             @Suppress("DEPRECATION")
             val confirm = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
-            confirm?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)?.let { context.startActivity(it) }
+            if (confirm == null || !Installer.storeInFront()) {
+                // In the background (automatic updates) the phone can't show the confirmation:
+                // leave the app with its Update button and the update notification instead.
+                Installer.onResult(context, pkg, intent.getStringExtra(EXTRA_APK),
+                    PackageInstaller.STATUS_FAILURE_ABORTED, null)
+                return
+            }
+            context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
         Installer.onResult(
             context, pkg, intent.getStringExtra(EXTRA_APK), status,
