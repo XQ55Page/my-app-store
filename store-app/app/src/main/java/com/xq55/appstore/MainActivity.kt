@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
             )
             return
         }
-        lifecycleScope.launch { Installer.downloadAndInstall(applicationContext, app) }
+        lifecycleScope.launch { Installer.downloadAndInstall(applicationContext, app, byUser = true) }
     }
 }
 

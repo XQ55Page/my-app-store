@@ -1,12 +1,12 @@
 package com.xq55.appstore
 
-import android.app.ActivityManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.os.Build
+import android.util.Log
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -50,7 +50,8 @@ object Installer {
     private val targets = ConcurrentHashMap<String, Long>()
     private val awaitingUser = ConcurrentHashMap.newKeySet<String>()
 
-    suspend fun downloadAndInstall(context: Context, app: StoreApp) {
+    /** [byUser]: the person tapped Install or Update, so a confirmation may be shown. */
+    suspend fun downloadAndInstall(context: Context, app: StoreApp, byUser: Boolean = false) {
         val pkg = app.packageName
         when (_tasks.value[pkg]) {
             is TaskState.Downloading, TaskState.Waiting, TaskState.Installing -> return
@@ -63,7 +64,7 @@ object Installer {
                 set(pkg, TaskState.Installing)
                 targets[pkg] = app.versionCode
                 val done = CompletableDeferred<Unit>().also { finished[pkg] = it }
-                install(context, apk, pkg)
+                install(context, apk, pkg, byUser)
                 // A confirmation can close without ever reporting back; don't hold the queue for it.
                 if (withTimeoutOrNull(5 * 60_000L) { done.await() } == null) release(context, pkg)
                 finished.remove(pkg)
@@ -101,12 +102,6 @@ object Installer {
         awaitingUser.remove(pkg)
         set(pkg, null)
         finished[pkg]?.complete(Unit)
-    }
-
-    internal fun storeInFront(): Boolean {
-        val info = ActivityManager.RunningAppProcessInfo()
-        ActivityManager.getMyMemoryState(info)
-        return info.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_VISIBLE
     }
 
     private suspend fun download(context: Context, app: StoreApp): File = withContext(Dispatchers.IO) {
@@ -154,7 +149,7 @@ object Installer {
         out
     }
 
-    private suspend fun install(context: Context, apk: File, pkg: String) = withContext(Dispatchers.IO) {
+    private suspend fun install(context: Context, apk: File, pkg: String, byUser: Boolean) = withContext(Dispatchers.IO) {
         val installer = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(pkg)
@@ -174,6 +169,7 @@ object Installer {
             val intent = Intent(context, InstallReceiver::class.java)
                 .putExtra(InstallReceiver.EXTRA_PKG, pkg)
                 .putExtra(InstallReceiver.EXTRA_APK, apk.absolutePath)
+                .putExtra(InstallReceiver.EXTRA_BY_USER, byUser)
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or
                 (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
             val pi = PendingIntent.getBroadcast(context, sessionId, intent, flags)
@@ -209,14 +205,24 @@ class InstallReceiver : BroadcastReceiver() {
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             @Suppress("DEPRECATION")
             val confirm = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
-            if (confirm == null || !Installer.storeInFront()) {
-                // In the background (automatic updates) the phone can't show the confirmation:
-                // leave the app with its Update button and the update notification instead.
+            Log.i(TAG, "$pkg needs confirmation, byUser=${intent.getBooleanExtra(EXTRA_BY_USER, false)}")
+            if (confirm == null || !intent.getBooleanExtra(EXTRA_BY_USER, false)) {
+                // An automatic update can't show a confirmation: leave the app with its
+                // Update button and the update notification instead.
                 Installer.onResult(context, pkg, intent.getStringExtra(EXTRA_APK),
                     PackageInstaller.STATUS_FAILURE_ABORTED, null)
                 return
             }
-            context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            try {
+                context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            } catch (e: Exception) {
+                Log.w(TAG, "$pkg: confirmation not shown", e)
+                Installer.onResult(context, pkg, intent.getStringExtra(EXTRA_APK),
+                    PackageInstaller.STATUS_FAILURE_ABORTED, null)
+                return
+            }
+        } else {
+            Log.i(TAG, "$pkg: install status $status ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
         }
         Installer.onResult(
             context, pkg, intent.getStringExtra(EXTRA_APK), status,
@@ -227,5 +233,7 @@ class InstallReceiver : BroadcastReceiver() {
     companion object {
         const val EXTRA_PKG = "pkg"
         const val EXTRA_APK = "apk"
+        const val EXTRA_BY_USER = "byUser"
+        private const val TAG = "XQ55Store"
     }
 }
