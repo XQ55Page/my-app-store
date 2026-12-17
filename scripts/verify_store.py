@@ -186,7 +186,8 @@ if installed_code(store) is not None:
     bad += bool(left)
     rows.append(("Install all from the store", "", res,
                  f"tapped {tapped}, confirmed {confirms}, tapped again {retaps}, "
-                 f"{len(others) - len(left)}/{len(others)} installed in {int(time.time() - start)}s"
+                 f"{len(others) - len(left)}/{len(others)} installed in {int(time.time() - start)}s, "
+                 f"{sum('Session was abandoned' in l for l in mine)} confirmation(s) dropped by the store"
                  + (f"; missing: {', '.join(left)}" if left else "")))
 
 summary = ["| App | Version | Result | Notes |", "|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows]

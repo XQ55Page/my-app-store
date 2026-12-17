@@ -80,12 +80,21 @@ object Installer {
      * came; a confirmation that closed without an answer gets its Install button back.
      */
     suspend fun onStoreResumed(context: Context) {
+        val visit = ++visits
         settleInstalled(context)
-        if (awaitingUser.isEmpty()) return
+        // Only confirmations that were open when the store came back can have closed unanswered.
+        val closed = awaitingUser.toList()
+        if (closed.isEmpty()) return
         delay(10_000)
         settleInstalled(context)
-        for (pkg in awaitingUser.toList()) if (_tasks.value[pkg] == TaskState.Installing) release(context, pkg)
+        if (visit != visits) return // the store went to the back since: a confirmation is showing
+        for (pkg in closed) if (_tasks.value[pkg] == TaskState.Installing) release(context, pkg)
     }
+
+    /** The store went to the back, usually because a confirmation opened over it. */
+    fun onStorePaused() { visits++ }
+
+    @Volatile private var visits = 0
 
     private fun settleInstalled(context: Context) {
         for ((pkg, code) in targets) {

@@ -139,6 +139,7 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
         refreshTick++
         if (preview == null) scope.launch { Installer.onStoreResumed(context.applicationContext) }
     }
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { Installer.onStorePaused() }
     val entries = remember(apps, refreshTick, installEvents) { StoreRepository.withStatus(context, apps) }
     val updates = entries.filter { it.status == AppStatus.UPDATE_AVAILABLE }
 
