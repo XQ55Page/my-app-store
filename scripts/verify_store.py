@@ -163,17 +163,22 @@ if installed_code(store) is not None:
         if "packageinstaller" in xml:
             confirms += tap_texts(xml, {"Install", "Update", "INSTALL", "UPDATE"})
         elif store in xml:
-            retaps += tap_texts(xml, {"Install"})
-            down = int(time.time()) // 6 % 2  # look up and down the list in turn
-            y1, y2 = (h * 4 // 5, h // 4) if down else (h // 4, h * 4 // 5)
-            adb("shell", "input", "swipe", str(w // 2), str(y1), str(w // 2), str(y2), "600", check=False)
+            if "Working" in xml:
+                pass  # an install is under way: leave the screen alone, as a person would
+            elif tap_texts(xml, {"Install"}):
+                retaps += 1
+            else:
+                down = int(time.time()) // 6 % 2  # look up and down the list in turn
+                y1, y2 = (h * 4 // 5, h // 4) if down else (h // 4, h * 4 // 5)
+                adb("shell", "input", "swipe", str(w // 2), str(y1), str(w // 2), str(y2), "600", check=False)
         else:
             adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
         time.sleep(2)
     log = adb("logcat", "-d", "-v", "brief", "-b", "main,system,crash", check=False)
     keep = [l for l in log.splitlines() if "AndroidRuntime" not in l and re.search(
         r"PackageInstaller|InstallStart|Background activity|Abort background|xq55|confirm|FATAL", l, re.I)]
-    print("---- logcat ----\n" + "\n".join(keep[-120:]) + "\n---- end ----", flush=True)
+    mine = [l for l in log.splitlines() if "XQ55Store" in l]
+    print("---- store log ----\n" + "\n".join(mine[-80:]) + "\n---- end ----", flush=True)
     left = [p for p in others if installed_code(p) is None]
     with open(os.path.join(OUT, "store-after-install-all.png"), "wb") as f:
         f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
