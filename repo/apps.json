@@ -2,20 +2,6 @@
   "repo": "XQ55Page/xq55-app-store",
   "apps": [
     {
-      "packageName": "com.xq55.appstore",
-      "versionCode": 16,
-      "versionName": "1.0.16",
-      "name": "XQ55 App Store",
-      "minSdk": 26,
-      "assetId": 893741480,
-      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/store-v1.0.16/xq55-app-store.apk",
-      "size": 1403297,
-      "changelog": "Store: see only apps with an icon instead of every installed package",
-      "updatedAt": "2026-12-17T03:13:39Z",
-      "release": "store-v1.0.16",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.appstore.png?v=dd2dd904c0"
-    },
-    {
       "packageName": "com.xq55.browser",
       "versionCode": 13,
       "versionName": "2.2",
@@ -100,6 +86,20 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc"
     },
     {
+      "packageName": "com.xq55.mybox",
+      "versionCode": 17,
+      "versionName": "1.0.17",
+      "name": "XQ55 My Box",
+      "minSdk": 26,
+      "assetId": 894753956,
+      "apkUrl": "https://github.com/XQ55Page/xq55-app-store/releases/download/store-v1.0.17/xq55-mybox.apk",
+      "size": 1403293,
+      "changelog": "Store is now XQ55 My Box (com.xq55.mybox)",
+      "updatedAt": "2026-12-17T08:13:59Z",
+      "release": "store-v1.0.17",
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.mybox.png?v=dd2dd904c0"
+    },
+    {
       "packageName": "com.xq55.website",
       "versionCode": 19,
       "versionName": "2.2.4",
@@ -114,5 +114,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-app-store/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-17T07:38:07Z"
+  "generatedAt": "2026-12-17T08:14:30Z"
 }
