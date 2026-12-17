@@ -13,7 +13,11 @@
       "changelog": "XQ55 Browser 2.2: menus fit short screens, safe recovery when the page engine stops, clear message without WebView, same page after theme or language change",
       "updatedAt": "2026-12-16T19:08:47Z",
       "release": "xq55-browser-v2.2-13",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.browser.png?v=37417115c9"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.browser.png?v=37417115c9",
+      "about": {
+        "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
+        "en": "View-only browser that collects nothing"
+      }
     },
     {
       "packageName": "com.xq55.calendar",
@@ -27,7 +31,11 @@
       "changelog": "Widget draws as soon as it is added",
       "updatedAt": "2026-12-16T23:34:39Z",
       "release": "xq55-calendar-v1.5.2-13",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5",
+      "about": {
+        "ar": "تقويم شهري متزامن مع تقويم قوقل",
+        "en": "Monthly calendar synced with Google Calendar"
+      }
     },
     {
       "packageName": "com.xq55.click",
@@ -41,7 +49,11 @@
       "changelog": "3.2: accept a pasted number that carries its country code",
       "updatedAt": "2026-12-16T19:08:40Z",
       "release": "xq55-click-v3.2-23",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.click.png?v=76b9971059"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.click.png?v=76b9971059",
+      "about": {
+        "ar": "راسل رقماً غير محفوظ عبر واتساب",
+        "en": "Message an unsaved number on WhatsApp"
+      }
     },
     {
       "packageName": "com.xq55.docs",
@@ -55,7 +67,11 @@
       "changelog": "4.1: dialogs and menus scroll when tall, long labels and names wrap on narrow screens",
       "updatedAt": "2026-12-16T23:23:04Z",
       "release": "xq55-docs-v4.1-32",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.docs.png?v=4289792d37"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.docs.png?v=4289792d37",
+      "about": {
+        "ar": "كل مستنداتك في مكان واحد",
+        "en": "All your documents in one place"
+      }
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -69,7 +85,12 @@
       "changelog": "0.7.4: thin caret against the text in the translate box",
       "updatedAt": "2026-12-16T19:10:21Z",
       "release": "xq55-keyboard-v0.7.4-28",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef",
+      "about": {
+        "ar": "لوحة مفاتيح عربية وإنجليزية",
+        "en": "Arabic and English keyboard"
+      },
+      "available": false
     },
     {
       "packageName": "com.xq55.launcher",
@@ -83,20 +104,28 @@
       "changelog": "7.4: top space setting",
       "updatedAt": "2026-12-17T07:37:45Z",
       "release": "xq55-home-v7.4-65",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc",
+      "about": {
+        "ar": "لانشر لأندرويد بلا درج تطبيقات",
+        "en": "Android launcher without an app drawer"
+      }
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 19,
-      "versionName": "1.0.19",
+      "versionCode": 20,
+      "versionName": "1.0.20",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 895222463,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.19/xq55-mybox.apk",
-      "size": 1485472,
-      "changelog": "Store repository is now XQ55Page/xq55-mybox",
-      "updatedAt": "2026-12-17T10:13:58Z",
-      "release": "store-v1.0.19",
+      "assetId": 895512662,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.20/xq55-mybox.apk",
+      "size": 1511516,
+      "changelog": "Store: site header, a half-line about each app, Arabic or English only, keyboard coming soon",
+      "updatedAt": "2026-12-17T11:28:51Z",
+      "release": "store-v1.0.20",
+      "about": {
+        "ar": "متجر تطبيقات XQ55 وتحديثاتها",
+        "en": "Get and update XQ55 apps"
+      },
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.mybox.png?v=dd2dd904c0"
     },
     {
@@ -111,8 +140,12 @@
       "changelog": "2.2.4: package name com.xq55.website",
       "updatedAt": "2026-12-16T23:23:12Z",
       "release": "xq55-website-v2.2.4-19",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.website.png?v=c432c874de"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.website.png?v=c432c874de",
+      "about": {
+        "ar": "تطبيق موقع XQ55.com",
+        "en": "The XQ55.com website app"
+      }
     }
   ],
-  "generatedAt": "2026-12-17T10:14:26Z"
+  "generatedAt": "2026-12-17T11:29:32Z"
 }
