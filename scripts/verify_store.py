@@ -180,6 +180,8 @@ if installed_code(store) is not None:
     keep = [l for l in log.splitlines() if "AndroidRuntime" not in l and re.search(
         r"PackageInstaller|InstallStart|Background activity|Abort background|xq55|confirm|FATAL", l, re.I)]
     mine = [l for l in log.splitlines() if "XQ55Store" in l]
+    sysl = [l for l in keep if "XQ55Store" not in l]
+    print("---- system log (first 60) ----\n" + "\n".join(sysl[:60]) + "\n---- end ----", flush=True)
     print("---- store log ----\n" + "\n".join(mine[-80:]) + "\n---- end ----", flush=True)
     # The store must see what it installed: every app should now offer Open, none Install.
     adb("shell", "am", "force-stop", store, check=False)
