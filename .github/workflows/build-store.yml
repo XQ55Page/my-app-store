@@ -22,6 +22,9 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Maven mirror
+        run: mkdir -p ~/.gradle/init.d && cp builders/maven-mirror.gradle ~/.gradle/init.d/
+
       - name: Restore signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.STORE_KEYSTORE_BASE64 }}
