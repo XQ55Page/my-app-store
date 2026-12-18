@@ -94,16 +94,16 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 71,
-      "versionName": "8.0",
+      "versionCode": 76,
+      "versionName": "8.5",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 901384646,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.0-71/xq55-launcher-8.0.apk",
-      "size": 178561,
-      "changelog": "8.0: new app icon, the XQ55 head under a roof",
-      "updatedAt": "2026-12-18T14:06:35Z",
-      "release": "xq55-launcher-v8.0-71",
+      "assetId": 903142621,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.5-76/xq55-launcher-8.5.apk",
+      "size": 178617,
+      "changelog": "8.5: no shake when Back is pressed on the home screen",
+      "updatedAt": "2026-12-18T21:41:51Z",
+      "release": "xq55-launcher-v8.5-76",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -147,5 +147,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-18T14:33:26Z"
+  "generatedAt": "2026-12-18T21:42:17Z"
 }
