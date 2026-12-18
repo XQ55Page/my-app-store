@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 21,
-      "versionName": "1.8.4",
+      "versionCode": 22,
+      "versionName": "1.8.5",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 899400665,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.4-21/xq55-calendar-1.8.4.apk",
-      "size": 5545438,
-      "changelog": "1.8.4: no location permission",
-      "updatedAt": "2026-12-18T04:48:56Z",
-      "release": "xq55-calendar-v1.8.4-21",
+      "assetId": 900766015,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.5-22/xq55-calendar-1.8.5.apk",
+      "size": 5545550,
+      "changelog": "1.8.5: month and back arrows point the right way in Arabic",
+      "updatedAt": "2026-12-18T11:25:15Z",
+      "release": "xq55-calendar-v1.8.5-22",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -112,16 +112,16 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 24,
-      "versionName": "1.0.24",
+      "versionCode": 25,
+      "versionName": "1.0.25",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 899449466,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.24/xq55-mybox.apk",
+      "assetId": 900762667,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.25/xq55-mybox.apk",
       "size": 1532540,
-      "changelog": "Store: target Android 17 so it no longer gets Nearby devices",
-      "updatedAt": "2026-12-18T05:04:43Z",
-      "release": "store-v1.0.24",
+      "changelog": "Sync apps",
+      "updatedAt": "2026-12-18T11:24:19Z",
+      "release": "store-v1.0.25",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -147,5 +147,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-18T07:28:58Z"
+  "generatedAt": "2026-12-18T11:25:44Z"
 }
