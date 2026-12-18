@@ -17,7 +17,7 @@
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
       },
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.browser.png?v=37417115c9"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.browser.png?v=37417115c9"
     },
     {
       "packageName": "com.xq55.calendar",
@@ -35,7 +35,7 @@
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
       },
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.calendar.png?v=31172b0ad5"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.calendar.png?v=31172b0ad5"
     },
     {
       "packageName": "com.xq55.click",
@@ -53,7 +53,7 @@
         "ar": "راسل رقماً غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
       },
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.click.png?v=76b9971059"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059"
     },
     {
       "packageName": "com.xq55.docs",
@@ -71,7 +71,7 @@
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
       },
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.docs.png?v=4289792d37"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.docs.png?v=4289792d37"
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -90,7 +90,7 @@
         "en": "Arabic and English keyboard"
       },
       "available": false,
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.keyboard.png?v=b1579ba7ef"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
       "packageName": "com.xq55.launcher",
@@ -108,25 +108,25 @@
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
       },
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.launcher.png?v=26921e2cca"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.launcher.png?v=26921e2cca"
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 25,
-      "versionName": "1.0.25",
+      "versionCode": 26,
+      "versionName": "1.0.26",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 900762667,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.25/xq55-mybox.apk",
+      "assetId": 901490269,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.26/xq55-mybox.apk",
       "size": 1532540,
-      "changelog": "Sync apps",
-      "updatedAt": "2026-12-18T11:24:19Z",
-      "release": "store-v1.0.25",
+      "changelog": "Store list: icons served from GitHub Pages",
+      "updatedAt": "2026-12-18T14:32:21Z",
+      "release": "store-v1.0.26",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
       },
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.mybox.png?v=dd2dd904c0"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.mybox.png?v=dd2dd904c0"
     },
     {
       "packageName": "com.xq55.website",
@@ -144,8 +144,8 @@
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
       },
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.website.png?v=c432c874de"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-18T14:07:17Z"
+  "generatedAt": "2026-12-18T14:33:26Z"
 }
