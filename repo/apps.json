@@ -3,16 +3,16 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 17,
-      "versionName": "2.6",
+      "versionCode": 18,
+      "versionName": "2.7",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 899200822,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v2.6-17/xq55-browser-2.6.apk",
+      "assetId": 903153962,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v2.7-18/xq55-browser-2.7.apk",
       "size": 137742,
-      "changelog": "XQ55 Browser 2.6: chosen language kept on Android 11 and 12, no dark flash at launch, old files deleted at once if they cannot be moved, reopening right after a full close no longer ends the app",
-      "updatedAt": "2026-12-18T03:46:02Z",
-      "release": "xq55-browser-v2.6-17",
+      "changelog": "XQ55 Browser 2.7: start page fits one screen without scrolling, side by side when the phone is sideways",
+      "updatedAt": "2026-12-18T21:44:51Z",
+      "release": "xq55-browser-v2.7-18",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -147,5 +147,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-18T21:42:17Z"
+  "generatedAt": "2026-12-18T21:45:24Z"
 }
