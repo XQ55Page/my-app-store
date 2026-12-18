@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 20,
-      "versionName": "1.8.3",
+      "versionCode": 21,
+      "versionName": "1.8.4",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 899209128,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.3-20/xq55-calendar-1.8.3.apk",
-      "size": 5549647,
-      "changelog": "1.8.3: WCAG AA contrast in both themes for all colour themes, paired semantic colors, charcoal dark theme with lighter elevated surfaces",
-      "updatedAt": "2026-12-18T03:48:41Z",
-      "release": "xq55-calendar-v1.8.3-20",
+      "assetId": 899400665,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.4-21/xq55-calendar-1.8.4.apk",
+      "size": 5545438,
+      "changelog": "1.8.4: no location permission",
+      "updatedAt": "2026-12-18T04:48:56Z",
+      "release": "xq55-calendar-v1.8.4-21",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -147,5 +147,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-18T03:49:13Z"
+  "generatedAt": "2026-12-18T04:49:35Z"
 }
