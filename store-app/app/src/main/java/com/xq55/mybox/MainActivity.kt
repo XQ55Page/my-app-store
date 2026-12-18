@@ -1,10 +1,12 @@
 package com.xq55.mybox
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.StrictMode
 import android.provider.Settings as SysSettings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -59,6 +61,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.launch
+import org.json.JSONException
+import java.io.IOException
 
 class MainActivity : ComponentActivity() {
 
@@ -67,6 +71,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (BuildConfig.DEBUG) {
+            // Debug builds only: report disk and network work on the main thread in logcat.
+            StrictMode.setThreadPolicy(
+                StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().detectNetwork().penaltyLog().build()
+            )
+        }
         UpdateWorker.schedule(this)
         if (Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         setContent {
@@ -78,9 +88,13 @@ class MainActivity : ComponentActivity() {
     private fun install(app: StoreApp) {
         if (!packageManager.canRequestPackageInstalls()) {
             // Ask the user (once) to allow this store to install apps.
-            startActivity(
-                Intent(SysSettings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))
-            )
+            try {
+                startActivity(
+                    Intent(SysSettings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))
+                )
+            } catch (e: ActivityNotFoundException) {
+                XLog.w("store: install permission screen missing on this phone", e)
+            }
             return
         }
         lifecycleScope.launch { Installer.downloadAndInstall(applicationContext, app, byUser = true) }
@@ -173,8 +187,8 @@ fun XQ55Theme(content: @Composable () -> Unit) {
 fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var apps by remember { mutableStateOf<List<StoreApp>>(emptyList()) }
-    var loading by remember { mutableStateOf(true) }
+    var apps by remember { mutableStateOf(preview ?: emptyList()) }
+    var loading by remember { mutableStateOf(preview == null) }
     var error by remember { mutableStateOf<String?>(null) }
     var refreshTick by remember { mutableIntStateOf(0) }
     val tasks by Installer.tasks.collectAsState()
@@ -185,14 +199,19 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
         error = null
         try {
             apps = StoreRepository.fetchIndex()
-        } catch (e: Exception) {
-            error = context.getString(R.string.load_error, e.message ?: "")
+        } catch (e: IOException) {
+            XLog.w("store: index not loaded, network", e)
+            error = context.getString(R.string.load_error, context.getString(R.string.load_reason_network))
+        } catch (e: JSONException) {
+            XLog.w("store: index not loaded, damaged", e)
+            error = context.getString(R.string.load_error, context.getString(R.string.load_reason_data))
+        } finally {
+            loading = false
         }
-        loading = false
     }
 
     LaunchedEffect(Unit) {
-        if (preview != null) { apps = preview; loading = false } else reload()
+        if (preview == null) reload()
     }
     // Re-read installed versions when returning to the app or after an install.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -200,7 +219,11 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
         if (preview == null) scope.launch { Installer.onStoreResumed(context.applicationContext) }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { Installer.onStorePaused() }
-    val entries = remember(apps, refreshTick, installEvents) { StoreRepository.withStatus(context, apps) }
+    // Installed versions come from the package manager, so they are read off the main thread.
+    val entries by produceState(
+        initialValue = if (preview != null) StoreRepository.withStatus(context, preview) else emptyList(),
+        apps, refreshTick, installEvents,
+    ) { value = StoreRepository.withStatusInBackground(context, apps) }
     val updates = entries.filter { it.status == AppStatus.UPDATE_AVAILABLE }
 
     Scaffold(
@@ -234,9 +257,17 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
                     }
                 }
                 error?.let { msg ->
-                    item { Text(msg, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(16.dp)) }
+                    item(key = "error") {
+                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                            Text(msg, color = MaterialTheme.colorScheme.error)
+                            Spacer(Modifier.height(8.dp))
+                            Button(onClick = { reload() }, modifier = Modifier.heightIn(min = 48.dp)) {
+                                ButtonLabel(stringResource(R.string.retry))
+                            }
+                        }
+                    }
                 }
-                if (!loading && error == null && entries.isEmpty()) {
+                if (!loading && error == null && apps.isEmpty()) {
                     item { Text(stringResource(R.string.no_apps), modifier = Modifier.padding(16.dp)) }
                 }
                 items(entries, key = { it.app.packageName }) { entry ->

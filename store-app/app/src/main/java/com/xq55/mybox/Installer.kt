@@ -1,26 +1,37 @@
 package com.xq55.mybox
 
 import android.app.PendingIntent
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
+import android.content.pm.PackageManager
 import android.os.Build
-import android.util.Log
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
+
+/** The downloaded file is not the app the index promised: it is deleted and never installed. */
+class VerificationException(reason: String) : Exception(reason)
 
 /** Download progress (0..1) or installing state, keyed by package name. */
 sealed interface TaskState {
@@ -32,6 +43,26 @@ sealed interface TaskState {
 }
 
 object Installer {
+    private const val CONNECT_TIMEOUT_MS = 20_000
+    private const val READ_TIMEOUT_MS = 60_000
+    private const val MAX_REDIRECTS = 5
+    private const val HTTP_OK = 200
+    private val HTTP_REDIRECT = 300..399
+    private const val BUFFER_BYTES = 64 * 1024
+    private const val PROGRESS_STEP_BYTES = 128 * 1024
+    private const val CONFIRM_TIMEOUT_MS = 5 * 60_000L
+    private const val RESUME_SETTLE_MS = 10_000L
+
+    /**
+     * SHA-256 of the store's signing certificate. Every app in the store is re-signed with
+     * this key (see sync_apps.py), so a download signed by anything else is refused.
+     * A public fingerprint, not a secret.
+     */
+    private const val STORE_CERT_SHA256 = "bcdc5b9fa9a10b821aa480b9fb9d62656975875b08846733cc189be0519c7503"
+
+    /** Small file clean-up that must not run on the main thread. */
+    private val io = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     private val _tasks = MutableStateFlow<Map<String, TaskState>>(emptyMap())
     val tasks = _tasks.asStateFlow()
 
@@ -66,13 +97,33 @@ object Installer {
                 val done = CompletableDeferred<Unit>().also { finished[pkg] = it }
                 install(context, apk, pkg, byUser)
                 // A confirmation can close without ever reporting back; don't hold the queue for it.
-                if (withTimeoutOrNull(5 * 60_000L) { done.await() } == null) release(context, pkg)
+                if (withTimeoutOrNull(CONFIRM_TIMEOUT_MS) { done.await() } == null) release(context, pkg)
                 finished.remove(pkg)
             }
-        } catch (e: Exception) {
-            set(pkg, TaskState.Failed(e.message ?: e.javaClass.simpleName))
+        } catch (e: CancellationException) {
+            // The screen that started it is gone: give the app its button back.
+            set(pkg, null)
             finished.remove(pkg)?.complete(Unit)
+            throw e
+        } catch (e: VerificationException) {
+            XLog.w("install: $pkg refused, ${e.message}")
+            fail(context, pkg, R.string.verify_failed)
+        } catch (e: IOException) {
+            XLog.w("install: $pkg download failed", e)
+            fail(context, pkg, R.string.download_failed)
+        } catch (e: SecurityException) {
+            XLog.w("install: $pkg session refused by the system", e)
+            fail(context, pkg, R.string.install_error)
+        } catch (e: RuntimeException) {
+            // Top-level boundary of one install: any other failure ends this install only.
+            XLog.w("install: $pkg failed (${e.javaClass.simpleName})", e)
+            fail(context, pkg, R.string.install_error)
         }
+    }
+
+    private fun fail(context: Context, pkg: String, message: Int) {
+        set(pkg, TaskState.Failed(Settings.localized(context).getString(message)))
+        finished.remove(pkg)?.complete(Unit)
     }
 
     /**
@@ -85,7 +136,7 @@ object Installer {
         // Only confirmations that were open when the store came back can have closed unanswered.
         val closed = awaitingUser.toList()
         if (closed.isEmpty()) return
-        delay(10_000)
+        delay(RESUME_SETTLE_MS)
         settleInstalled(context)
         if (visit != visits) return // the store went to the back since: a confirmation is showing
         for (pkg in closed) if (_tasks.value[pkg] == TaskState.Installing) release(context, pkg)
@@ -96,9 +147,9 @@ object Installer {
 
     @Volatile private var visits = 0
 
-    private fun settleInstalled(context: Context) {
+    private suspend fun settleInstalled(context: Context) {
         for ((pkg, code) in targets) {
-            val have = StoreRepository.installedVersion(context, pkg) ?: continue
+            val have = withContext(Dispatchers.IO) { StoreRepository.installedVersion(context, pkg) } ?: continue
             if (have >= code && _tasks.value[pkg] == TaskState.Installing) {
                 onResult(context, pkg, null, PackageInstaller.STATUS_SUCCESS, null)
             }
@@ -107,56 +158,127 @@ object Installer {
 
     /** Stop waiting for [pkg]: drop its session and show its Install or Update button again. */
     private fun release(context: Context, pkg: String) {
-        sessions.remove(pkg)?.let { runCatching { context.packageManager.packageInstaller.abandonSession(it) } }
+        sessions.remove(pkg)?.let { abandon(context.packageManager.packageInstaller, it) }
         awaitingUser.remove(pkg)
         set(pkg, null)
         finished[pkg]?.complete(Unit)
     }
 
+    /** Abandons [sessionId]; it may already be gone, which is fine: nothing is left to clean. */
+    private fun abandon(installer: PackageInstaller, sessionId: Int) {
+        try {
+            installer.abandonSession(sessionId)
+        } catch (e: SecurityException) {
+            XLog.d("install: session already closed (${e.javaClass.simpleName})")
+        }
+    }
+
+    /** Downloads and verifies the APK. The file is deleted if any check fails. */
     private suspend fun download(context: Context, app: StoreApp): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "apks").apply { mkdirs() }
         val out = File(dir, "${app.packageName}-${app.versionCode}.apk")
         set(app.packageName, TaskState.Downloading(0f))
-        var url = URL(app.apkUrl)
-        var conn: HttpURLConnection
-        // Follow redirects manually (GitHub release downloads redirect to another host).
+        try {
+            val sha256 = fetch(app, out)
+            verify(context, app, out, sha256)
+            out
+        } catch (e: Exception) {
+            out.delete()
+            throw e
+        }
+    }
+
+    /** Opens [address], following redirects (GitHub release downloads go to another host), https only. */
+    private fun connect(address: String): HttpURLConnection {
+        var url = URL(address)
         var hops = 0
         while (true) {
-            conn = (url.openConnection() as HttpURLConnection).apply {
+            if (url.protocol != "https") throw VerificationException("download address is not https")
+            val conn = (url.openConnection() as HttpURLConnection).apply {
                 instanceFollowRedirects = false
-                connectTimeout = 20_000
-                readTimeout = 60_000
+                connectTimeout = CONNECT_TIMEOUT_MS
+                readTimeout = READ_TIMEOUT_MS
             }
             val code = conn.responseCode
-            if (code in 300..399 && hops++ < 5) {
-                url = URL(url, conn.getHeaderField("Location"))
+            if (code in HTTP_REDIRECT && hops++ < MAX_REDIRECTS) {
+                val location = conn.getHeaderField("Location")
                 conn.disconnect()
+                if (location == null) throw IOException("redirect without a location")
+                url = URL(url, location)
                 continue
             }
-            if (code != 200) error("HTTP $code")
-            break
+            if (code != HTTP_OK) {
+                conn.disconnect()
+                throw IOException("HTTP $code")
+            }
+            return conn
         }
-        val total = conn.contentLengthLong.takeIf { it > 0 } ?: app.size
-        conn.inputStream.use { input ->
-            out.outputStream().use { output ->
-                val buf = ByteArray(64 * 1024)
-                var done = 0L
-                var lastReport = 0L
-                while (true) {
-                    val n = input.read(buf)
-                    if (n < 0) break
-                    output.write(buf, 0, n)
-                    done += n
-                    if (total > 0 && done - lastReport > 128 * 1024) {
-                        lastReport = done
-                        set(app.packageName, TaskState.Downloading(done.toFloat() / total))
+    }
+
+    /** Writes the APK to [out] and returns its SHA-256 in lowercase hex. */
+    private fun fetch(app: StoreApp, out: File): String {
+        val conn = connect(app.apkUrl)
+        val digest = MessageDigest.getInstance("SHA-256")
+        try {
+            val total = conn.contentLengthLong.takeIf { it > 0 } ?: app.size
+            conn.inputStream.use { input ->
+                out.outputStream().use { output ->
+                    val buf = ByteArray(BUFFER_BYTES)
+                    var done = 0L
+                    var lastReport = 0L
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        output.write(buf, 0, n)
+                        digest.update(buf, 0, n)
+                        done += n
+                        if (total > 0 && done - lastReport > PROGRESS_STEP_BYTES) {
+                            lastReport = done
+                            set(app.packageName, TaskState.Downloading(done.toFloat() / total))
+                        }
                     }
                 }
             }
+        } finally {
+            conn.disconnect()
         }
-        conn.disconnect()
-        out
+        return digest.digest().toHex()
     }
+
+    /** Size and SHA-256 as the index gives them, the package name, and the store's signing key. */
+    private fun verify(context: Context, app: StoreApp, apk: File, sha256: String) {
+        if (app.size > 0 && apk.length() != app.size) throw VerificationException("size differs from the index")
+        if (app.sha256 != null && app.sha256 != sha256) throw VerificationException("SHA-256 differs from the index")
+        val info = archiveInfo(context.packageManager, apk)
+            ?: throw VerificationException("not a readable APK")
+        if (info.packageName != app.packageName) throw VerificationException("package name differs from the index")
+        val certs = signingCertificates(info)
+        if (certs.isEmpty() || certs.any { it != STORE_CERT_SHA256 }) {
+            throw VerificationException("not signed with the store key")
+        }
+    }
+
+    private fun archiveInfo(pm: PackageManager, apk: File): PackageInfo? =
+        if (Build.VERSION.SDK_INT >= 28) {
+            pm.getPackageArchiveInfo(apk.absolutePath, PackageManager.GET_SIGNING_CERTIFICATES)
+        } else {
+            @Suppress("DEPRECATION")
+            pm.getPackageArchiveInfo(apk.absolutePath, PackageManager.GET_SIGNATURES)
+        }
+
+    /** SHA-256 of each certificate that signed the APK, lowercase hex. */
+    private fun signingCertificates(info: PackageInfo): List<String> {
+        val signatures = if (Build.VERSION.SDK_INT >= 28) {
+            val signing = info.signingInfo ?: return emptyList()
+            if (signing.hasMultipleSigners()) signing.apkContentsSigners else signing.signingCertificateHistory
+        } else {
+            @Suppress("DEPRECATION")
+            info.signatures
+        } ?: return emptyList()
+        return signatures.map { MessageDigest.getInstance("SHA-256").digest(it.toByteArray()).toHex() }
+    }
+
+    private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
 
     private suspend fun install(context: Context, apk: File, pkg: String, byUser: Boolean) = withContext(Dispatchers.IO) {
         val installer = context.packageManager.packageInstaller
@@ -167,7 +289,7 @@ object Installer {
                 setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
             }
         }
-        sessions.remove(pkg)?.let { runCatching { installer.abandonSession(it) } }
+        sessions.remove(pkg)?.let { abandon(installer, it) }
         val sessionId = installer.createSession(params)
         sessions[pkg] = sessionId
         installer.openSession(sessionId).use { session ->
@@ -194,7 +316,7 @@ object Installer {
         awaitingUser.remove(pkg)
         sessions.remove(pkg)
         targets.remove(pkg)
-        apkPath?.let { File(it).delete() }
+        apkPath?.let { path -> io.launch { File(path).delete() } }
         when (status) {
             PackageInstaller.STATUS_SUCCESS -> {
                 set(pkg, null)
@@ -214,7 +336,7 @@ class InstallReceiver : BroadcastReceiver() {
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             @Suppress("DEPRECATION")
             val confirm = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
-            Log.i(TAG, "$pkg needs confirmation, byUser=${intent.getBooleanExtra(EXTRA_BY_USER, false)}")
+            XLog.i("$pkg needs confirmation, byUser=${intent.getBooleanExtra(EXTRA_BY_USER, false)}")
             if (confirm == null || !intent.getBooleanExtra(EXTRA_BY_USER, false)) {
                 // An automatic update can't show a confirmation: leave the app with its
                 // Update button and the update notification instead.
@@ -222,16 +344,13 @@ class InstallReceiver : BroadcastReceiver() {
                     PackageInstaller.STATUS_FAILURE_ABORTED, null)
                 return
             }
-            try {
-                context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            } catch (e: Exception) {
-                Log.w(TAG, "$pkg: confirmation not shown", e)
+            if (!showConfirmation(context, confirm, pkg)) {
                 Installer.onResult(context, pkg, intent.getStringExtra(EXTRA_APK),
                     PackageInstaller.STATUS_FAILURE_ABORTED, null)
                 return
             }
         } else {
-            Log.i(TAG, "$pkg: install status $status ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
+            XLog.i("$pkg: install status $status ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
         }
         Installer.onResult(
             context, pkg, intent.getStringExtra(EXTRA_APK), status,
@@ -239,10 +358,21 @@ class InstallReceiver : BroadcastReceiver() {
         )
     }
 
+    /** Shows the system's install confirmation; false if the phone would not show it. */
+    private fun showConfirmation(context: Context, confirm: Intent, pkg: String): Boolean = try {
+        context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (e: ActivityNotFoundException) {
+        XLog.w("$pkg: confirmation not shown, no screen for it", e)
+        false
+    } catch (e: SecurityException) {
+        XLog.w("$pkg: confirmation not shown, blocked by the system", e)
+        false
+    }
+
     companion object {
         const val EXTRA_PKG = "pkg"
         const val EXTRA_APK = "apk"
         const val EXTRA_BY_USER = "byUser"
-        private const val TAG = "XQ55Store"
     }
 }

@@ -22,6 +22,8 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import org.json.JSONException
+import java.io.IOException
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
@@ -31,9 +33,13 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
     override suspend fun doWork(): Result {
         val ctx = Settings.localized(applicationContext)
         val updates = try {
-            StoreRepository.withStatus(ctx, StoreRepository.fetchIndex())
+            StoreRepository.withStatusInBackground(ctx, StoreRepository.fetchIndex())
                 .filter { it.status == AppStatus.UPDATE_AVAILABLE }
-        } catch (_: Exception) {
+        } catch (e: IOException) {
+            XLog.w("update check: index not reachable, will retry", e)
+            return Result.retry()
+        } catch (e: JSONException) {
+            XLog.w("update check: index damaged, will retry", e)
             return Result.retry()
         }
         if (updates.isEmpty()) return Result.success()
@@ -71,11 +77,12 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
-        NotificationManagerCompat.from(ctx).notify(1, n)
+        NotificationManagerCompat.from(ctx).notify(NOTIFICATION_ID, n)
     }
 
     companion object {
         private const val CHANNEL = "updates"
+        private const val NOTIFICATION_ID = 1
 
         fun schedule(context: Context) {
             val req = PeriodicWorkRequestBuilder<UpdateWorker>(6, TimeUnit.HOURS)

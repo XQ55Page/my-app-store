@@ -5,7 +5,9 @@ import android.content.pm.PackageManager
 import android.os.Build
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONException
 import org.json.JSONObject
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -25,6 +27,8 @@ data class StoreApp(
     val about: Map<String, String> = emptyMap(),
     /** False for an app that is listed but not ready to download yet. */
     val available: Boolean = true,
+    /** SHA-256 of the APK in lowercase hex, when the index gives one. */
+    val sha256: String? = null,
 )
 
 enum class AppStatus { NOT_INSTALLED, UPDATE_AVAILABLE, UP_TO_DATE, INCOMPATIBLE, COMING_SOON }
@@ -33,16 +37,34 @@ data class StoreEntry(val app: StoreApp, val installedVersion: Long?, val status
 
 object StoreRepository {
 
+    private const val CONNECT_TIMEOUT_MS = 15_000
+    private const val READ_TIMEOUT_MS = 20_000
+    private const val HTTP_OK = 200
+    private const val HTTPS = "https"
+
+    /** A package name as Android allows it: also keeps it safe to use in a file name. */
+    private val PACKAGE_NAME = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$")
+    private val SHA256_HEX = Regex("^[0-9a-f]{64}$")
+
+    /** True for an absolute https:// address; the store never downloads over plain http. */
+    fun isHttps(address: String): Boolean = try {
+        URL(address).protocol == HTTPS
+    } catch (e: java.net.MalformedURLException) {
+        false
+    }
+
+    /** Reads the store index. Throws [IOException] for network or HTTP errors, [JSONException] for a damaged index. */
     suspend fun fetchIndex(): List<StoreApp> = withContext(Dispatchers.IO) {
+        if (!isHttps(BuildConfig.INDEX_URL)) throw IOException("index address is not https")
         // A cache-busting query parameter makes sure we see a fresh index.
         val url = URL(BuildConfig.INDEX_URL + "?t=" + System.currentTimeMillis())
         val conn = (url.openConnection() as HttpURLConnection).apply {
-            connectTimeout = 15_000
-            readTimeout = 20_000
+            connectTimeout = CONNECT_TIMEOUT_MS
+            readTimeout = READ_TIMEOUT_MS
             useCaches = false
         }
         try {
-            if (conn.responseCode != 200) error("HTTP ${conn.responseCode}")
+            if (conn.responseCode != HTTP_OK) throw IOException("HTTP ${conn.responseCode}")
             val text = conn.inputStream.bufferedReader().use { it.readText() }
             parse(text)
         } finally {
@@ -50,25 +72,45 @@ object StoreRepository {
         }
     }
 
+    /** Parses the index. An entry that is damaged or unsafe is left out; the rest still show. */
     fun parse(json: String): List<StoreApp> {
         val arr = JSONObject(json).optJSONArray("apps") ?: return emptyList()
-        return (0 until arr.length()).map { i ->
-            val o = arr.getJSONObject(i)
-            StoreApp(
-                packageName = o.getString("packageName"),
-                name = o.optString("name", o.getString("packageName")),
-                versionCode = o.getLong("versionCode"),
-                versionName = o.optString("versionName", ""),
-                apkUrl = o.getString("apkUrl"),
-                iconUrl = o.optString("iconUrl").takeIf { it.isNotBlank() },
-                changelog = o.optString("changelog", ""),
-                size = o.optLong("size", 0),
-                updatedAt = o.optString("updatedAt", ""),
-                minSdk = o.optInt("minSdk", 1),
-                about = o.optJSONObject("about")?.let { a -> mapOf("ar" to a.optString("ar"), "en" to a.optString("en")) } ?: emptyMap(),
-                available = o.optBoolean("available", true),
-            )
+        return (0 until arr.length()).mapNotNull { i ->
+            try {
+                parseApp(arr.getJSONObject(i))
+            } catch (e: JSONException) {
+                XLog.w("index: entry $i skipped, missing or wrong field", e)
+                null
+            }
         }
+    }
+
+    private fun parseApp(o: JSONObject): StoreApp? {
+        val pkg = o.getString("packageName")
+        val apkUrl = o.getString("apkUrl")
+        if (!PACKAGE_NAME.matches(pkg)) {
+            XLog.w("index: entry skipped, invalid package name")
+            return null
+        }
+        if (!isHttps(apkUrl)) {
+            XLog.w("index: $pkg skipped, download address is not https")
+            return null
+        }
+        return StoreApp(
+            packageName = pkg,
+            name = o.optString("name", pkg),
+            versionCode = o.getLong("versionCode"),
+            versionName = o.optString("versionName", ""),
+            apkUrl = apkUrl,
+            iconUrl = o.optString("iconUrl").takeIf { it.isNotBlank() && isHttps(it) },
+            changelog = o.optString("changelog", ""),
+            size = o.optLong("size", 0),
+            updatedAt = o.optString("updatedAt", ""),
+            minSdk = o.optInt("minSdk", 1),
+            about = o.optJSONObject("about")?.let { a -> mapOf("ar" to a.optString("ar"), "en" to a.optString("en")) } ?: emptyMap(),
+            available = o.optBoolean("available", true),
+            sha256 = o.optString("sha256").lowercase().takeIf { SHA256_HEX.matches(it) },
+        )
     }
 
     fun installedVersion(context: Context, pkg: String): Long? = try {
@@ -77,6 +119,10 @@ object StoreRepository {
     } catch (_: PackageManager.NameNotFoundException) {
         null
     }
+
+    /** [withStatus] off the main thread: it asks the package manager about every app. */
+    suspend fun withStatusInBackground(context: Context, apps: List<StoreApp>): List<StoreEntry> =
+        withContext(Dispatchers.Default) { withStatus(context, apps) }
 
     fun withStatus(context: Context, apps: List<StoreApp>): List<StoreEntry> = apps.map { app ->
         val installed = installedVersion(context, app.packageName)

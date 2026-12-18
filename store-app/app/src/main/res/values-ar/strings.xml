@@ -20,4 +20,10 @@
     <string name="language">اللغة</string>
     <string name="coming_soon">قريباً</string>
     <string name="more_options">خيارات أخرى</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="load_reason_network">تحقّق من الاتصال بالإنترنت وأعد المحاولة.</string>
+    <string name="load_reason_data">تعذّرت قراءة قائمة التطبيقات.</string>
+    <string name="download_failed">فشل التنزيل. تحقّق من الاتصال وأعد المحاولة.</string>
+    <string name="verify_failed">لم يجتز الملف المنزَّل فحص الأمان، فلم يُثبَّت.</string>
+    <string name="install_error">تعذّر بدء التثبيت. أعد المحاولة.</string>
 </resources>
