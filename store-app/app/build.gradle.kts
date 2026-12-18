@@ -14,12 +14,12 @@ val buildNumber: Int = (System.getenv("STORE_VERSION_CODE") ?: "1").toInt()
 
 android {
     namespace = "com.xq55.mybox"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.xq55.mybox"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = buildNumber
         versionName = "1.0.$buildNumber"
         buildConfigField(
