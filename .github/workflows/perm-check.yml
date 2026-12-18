@@ -30,4 +30,6 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             adb install app.apk
-            adb shell dumpsys package com.xq55.mybox | grep -iE "targetSdk|permission|granted=" | grep -viE "^ *$" | head -60
+            adb shell getprop ro.build.version.release
+            adb shell dumpsys package com.xq55.mybox | grep -iE "targetSdk|permission|granted=|NEARBY|LOCAL_NETWORK"
+            adb shell pm list permissions -g -d 2>/dev/null | grep -iE -A8 "NEARBY" | head -20
