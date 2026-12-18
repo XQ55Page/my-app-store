@@ -19,7 +19,7 @@
     "package": "com.xq55.website",
     "versionCode": 23
   },
-  "XQ55Page/xq55-home": {
+  "XQ55Page/xq55-launcher": {
     "sha": "1801a721c7d0be05242a24eb1ec7e32f59ac9f93",
     "package": "com.xq55.launcher",
     "versionCode": 70
