@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 17,
-      "versionName": "1.8.0",
+      "versionCode": 18,
+      "versionName": "1.8.1",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 898893401,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.0-17/xq55-calendar-1.8.0.apk",
+      "assetId": 898943220,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.1-18/xq55-calendar-1.8.1.apk",
       "size": 5541455,
-      "changelog": "Prayer times widget (5x1)",
-      "updatedAt": "2026-12-18T02:06:02Z",
-      "release": "xq55-calendar-v1.8.0-17",
+      "changelog": "1.8.1: outline icons, light theme by default with one theme button, texts without brackets, README and changelog",
+      "updatedAt": "2026-12-18T02:22:55Z",
+      "release": "xq55-calendar-v1.8.1-18",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -147,5 +147,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-18T02:06:17Z"
+  "generatedAt": "2026-12-18T02:23:21Z"
 }
