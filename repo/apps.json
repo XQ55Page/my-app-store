@@ -94,21 +94,21 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 70,
-      "versionName": "7.9",
+      "versionCode": 71,
+      "versionName": "8.0",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 899203729,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-home-v7.9-70/xq55-home-7.9.apk",
+      "assetId": 901384646,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.0-71/xq55-launcher-8.0.apk",
       "size": 178561,
-      "changelog": "7.9: pinned shortcuts are kept when their icon cannot be saved, a move made just before closing is saved, plainer release notes",
-      "updatedAt": "2026-12-18T03:46:49Z",
-      "release": "xq55-home-v7.9-70",
+      "changelog": "8.0: new app icon, the XQ55 head under a roof",
+      "updatedAt": "2026-12-18T14:06:35Z",
+      "release": "xq55-launcher-v8.0-71",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
       },
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc"
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.launcher.png?v=26921e2cca"
     },
     {
       "packageName": "com.xq55.mybox",
@@ -147,5 +147,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-18T11:25:44Z"
+  "generatedAt": "2026-12-18T14:07:17Z"
 }
