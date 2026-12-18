@@ -2,7 +2,7 @@
 <resources>
     <string name="refresh">تحديث</string>
     <string name="auto_update">التحديث التلقائي</string>
-    <string name="update_all">تحديث الكل (%d)</string>
+    <string name="update_all">تحديث الكل: %d</string>
     <string name="load_error">تعذّر تحميل المتجر: %s</string>
     <string name="no_apps">لا توجد تطبيقات بعد.</string>
     <string name="version">الإصدار %s</string>
@@ -12,10 +12,10 @@
     <string name="install">تثبيت</string>
     <string name="update">تحديث</string>
     <string name="open">فتح</string>
-    <string name="install_failed">فشل التثبيت (%d)</string>
+    <string name="install_failed">فشل التثبيت، الرمز %d</string>
     <string name="channel_updates">التحديثات</string>
     <string name="notif_updating">جارٍ تحديث %d تطبيق</string>
-    <string name="notif_available">تحديثات متوفرة (%d)</string>
+    <string name="notif_available">تحديثات متوفرة: %d</string>
     <string name="list_separator">، </string>
     <string name="language">اللغة</string>
     <string name="coming_soon">قريباً</string>
