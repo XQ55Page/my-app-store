@@ -1,0 +1,64 @@
+# Serves the store list and icons from GitHub Pages, which is made for many
+# visitors and caches files, instead of raw.githubusercontent.com.
+name: Publish store list to Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["repo/**"]
+  workflow_run:
+    workflows: ["Update store index", "Build store app", "Sync apps"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Gather the files
+        run: |
+          mkdir -p site/icons
+          cp repo/apps.json site/apps.json
+          cp repo/icons/*.png site/icons/ 2>/dev/null || true
+          touch site/.nojekyll
+          ls -la site site/icons
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Check the published list
+        run: |
+          url="${{ steps.deploy.outputs.page_url }}apps.json"
+          echo "List address: $url"
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL "$url" -o got.json && cmp -s got.json site/apps.json; then
+              echo "RESULT OK"
+              curl -sI "$url" | grep -iE "^(HTTP|cache-control|age|location)"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "RESULT the published list does not match"
+          exit 1
