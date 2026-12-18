@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 18,
-      "versionName": "1.8.1",
+      "versionCode": 19,
+      "versionName": "1.8.2",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 898943220,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.1-18/xq55-calendar-1.8.1.apk",
+      "assetId": 899016459,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.2-19/xq55-calendar-1.8.2.apk",
       "size": 5541455,
-      "changelog": "1.8.1: outline icons, light theme by default with one theme button, texts without brackets, README and changelog",
-      "updatedAt": "2026-12-18T02:22:55Z",
-      "release": "xq55-calendar-v1.8.1-18",
+      "changelog": "1.8.2: WCAG 2.2 AA contrast, paired colour names, dark theme without pure black or white",
+      "updatedAt": "2026-12-18T02:45:53Z",
+      "release": "xq55-calendar-v1.8.2-19",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -94,21 +94,21 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 65,
-      "versionName": "7.4",
+      "versionCode": 66,
+      "versionName": "7.5",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 894625017,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-home-v7.4-65/xq55-home-7.4.apk",
+      "assetId": 899011946,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-home-v7.5-66/xq55-home-7.5.apk",
       "size": 162233,
-      "changelog": "7.4: top space setting",
-      "updatedAt": "2026-12-17T07:37:45Z",
-      "release": "xq55-home-v7.4-65",
-      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc",
+      "changelog": "7.5: clearer wording for the automatic icon shape",
+      "updatedAt": "2026-12-18T02:44:28Z",
+      "release": "xq55-home-v7.5-66",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
-      }
+      },
+      "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.launcher.png?v=1795b0b5cc"
     },
     {
       "packageName": "com.xq55.mybox",
@@ -147,5 +147,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-18T02:38:08Z"
+  "generatedAt": "2026-12-18T02:46:24Z"
 }
