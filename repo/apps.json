@@ -112,16 +112,16 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 21,
-      "versionName": "1.0.21",
+      "versionCode": 22,
+      "versionName": "1.0.22",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 898953506,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.21/xq55-mybox.apk",
+      "assetId": 898989997,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.22/xq55-mybox.apk",
       "size": 1511528,
-      "changelog": "Follow the XQ55 rules: no instructions file, no brackets in texts, README template, XQ55 as author",
-      "updatedAt": "2026-12-18T02:25:44Z",
-      "release": "store-v1.0.21",
+      "changelog": "Update store index",
+      "updatedAt": "2026-12-18T02:37:22Z",
+      "release": "store-v1.0.22",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -147,5 +147,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-18T02:26:38Z"
+  "generatedAt": "2026-12-18T02:38:08Z"
 }
