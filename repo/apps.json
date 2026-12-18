@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 15,
-      "versionName": "1.6.1",
+      "versionCode": 16,
+      "versionName": "1.7.0",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 898862468,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.6.1-15/xq55-calendar-1.6.1.apk",
-      "size": 5528719,
-      "changelog": "More space around day numbers",
-      "updatedAt": "2026-12-18T01:55:51Z",
-      "release": "xq55-calendar-v1.6.1-15",
+      "assetId": 898881402,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.7.0-16/xq55-calendar-1.7.0.apk",
+      "size": 5533039,
+      "changelog": "Menu icons and fixed header in prayer tables",
+      "updatedAt": "2026-12-18T02:01:40Z",
+      "release": "xq55-calendar-v1.7.0-16",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -147,5 +147,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-18T01:56:08Z"
+  "generatedAt": "2026-12-18T02:02:06Z"
 }
