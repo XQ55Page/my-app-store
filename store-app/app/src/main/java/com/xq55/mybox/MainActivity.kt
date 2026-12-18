@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -84,26 +85,54 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// XQ55 colours: black bar, gold accents.
-private val Bar = Color(0xFF141414)
-private val Gold = Color(0xFFE8CB82)
-private val DeepGold = Color(0xFF8A6A1F)
-private val SiteBlack = Color(0xFF0B0B0D)
-private val GoldMid = Color(0xFFD4AF5A)
-private val LightColors = lightColorScheme(
-    primary = DeepGold, onPrimary = Color.White, secondary = DeepGold,
-    primaryContainer = Gold, onPrimaryContainer = Bar,
-    secondaryContainer = Gold, onSecondaryContainer = Bar,
-    background = Color.White, surface = Color.White,
-    surfaceContainerHighest = Color(0xFFF3F0E9), surfaceVariant = Color(0xFFF3F0E9),
+// XQ55 colours come from res/values/colors.xml (light) and res/values-night/colors.xml (dark),
+// where each background has its own text colour.
+
+/** The header's colours, the same in both themes. */
+data class HeaderColors(
+    val background: Color, val text: Color, val accent: Color, val glow: Color,
+    val goldLight: Color, val goldMid: Color, val goldDark: Color,
 )
-private val DarkColors = darkColorScheme(
-    primary = Gold, onPrimary = Bar, secondary = Gold,
-    primaryContainer = DeepGold, onPrimaryContainer = Color.White,
-    secondaryContainer = DeepGold, onSecondaryContainer = Color.White,
-    background = Color(0xFF0E0E0E), surface = Color(0xFF0E0E0E),
-    surfaceContainerHighest = Color(0xFF232323), surfaceVariant = Color(0xFF232323),
-)
+
+private val LocalHeaderColors = staticCompositionLocalOf<HeaderColors> { error("XQ55Theme missing") }
+
+@Composable
+private fun xq55ColorScheme(dark: Boolean): ColorScheme {
+    val surface = colorResource(R.color.bg_surface)
+    val onSurface = colorResource(R.color.text_on_surface)
+    val onSurfaceVariant = colorResource(R.color.text_on_surface_variant)
+    val muted = colorResource(R.color.bg_muted)
+    val elevated = colorResource(R.color.bg_elevated)
+    val primary = colorResource(R.color.bg_primary)
+    val onPrimary = colorResource(R.color.text_on_primary)
+    val secondary = colorResource(R.color.bg_secondary)
+    val onSecondary = colorResource(R.color.text_on_secondary)
+    val danger = colorResource(R.color.bg_danger)
+    val onDanger = colorResource(R.color.text_on_danger)
+    val outline = colorResource(R.color.outline)
+    val outlineVariant = colorResource(R.color.outline_variant)
+    val base = if (dark) darkColorScheme() else lightColorScheme()
+    return base.copy(
+        primary = primary, onPrimary = onPrimary,
+        primaryContainer = secondary, onPrimaryContainer = onSecondary,
+        secondary = primary, onSecondary = onPrimary,
+        secondaryContainer = secondary, onSecondaryContainer = onSecondary,
+        tertiary = primary, onTertiary = onPrimary,
+        tertiaryContainer = secondary, onTertiaryContainer = onSecondary,
+        background = surface, onBackground = onSurface,
+        surface = surface, onSurface = onSurface,
+        surfaceVariant = muted, onSurfaceVariant = onSurfaceVariant,
+        surfaceTint = primary, inverseSurface = onSurface, inverseOnSurface = surface,
+        inversePrimary = secondary,
+        error = danger, onError = onDanger, errorContainer = danger, onErrorContainer = onDanger,
+        outline = outline, outlineVariant = outlineVariant,
+        surfaceBright = elevated, surfaceDim = surface,
+        surfaceContainerLowest = surface, surfaceContainerLow = elevated,
+        surfaceContainer = elevated, surfaceContainerHigh = elevated,
+        surfaceContainerHighest = muted,
+        scrim = colorResource(R.color.bg_header),
+    )
+}
 
 /** Shows [content] in the language chosen in the app (or the phone's), with its reading direction. */
 @Composable
@@ -122,8 +151,20 @@ fun AppLanguage(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun XQ55Theme(content: @Composable () -> Unit) =
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors, content = content)
+fun XQ55Theme(content: @Composable () -> Unit) {
+    val header = HeaderColors(
+        background = colorResource(R.color.bg_header),
+        text = colorResource(R.color.text_on_header),
+        accent = colorResource(R.color.accent_on_header),
+        glow = colorResource(R.color.header_glow),
+        goldLight = colorResource(R.color.brand_gold_light),
+        goldMid = colorResource(R.color.brand_gold_mid),
+        goldDark = colorResource(R.color.brand_gold_dark),
+    )
+    CompositionLocalProvider(LocalHeaderColors provides header) {
+        MaterialTheme(colorScheme = xq55ColorScheme(isSystemInDarkTheme()), content = content)
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -163,13 +204,16 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
     Scaffold(
         topBar = {
             XQ55Header(title = stringResource(R.string.store_title)) {
-                IconButton(onClick = { reload() }) { Icon(Icons.Default.Refresh, stringResource(R.string.refresh), tint = Gold) }
+                IconButton(onClick = { reload() }) { Icon(Icons.Default.Refresh, stringResource(R.string.refresh), tint = LocalHeaderColors.current.accent) }
                 var menu by remember { mutableStateOf(false) }
                 Box {
                     IconButton(onClick = { menu = true }) {
-                        Icon(Icons.Default.MoreVert, stringResource(R.string.more_options), tint = Gold)
+                        Icon(Icons.Default.MoreVert, stringResource(R.string.more_options), tint = LocalHeaderColors.current.accent)
                     }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenu(
+                        expanded = menu, onDismissRequest = { menu = false },
+                        containerColor = colorResource(R.color.bg_elevated),
+                    ) {
                         SettingsMenuItems()
                     }
                 }
@@ -204,7 +248,13 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
 fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) {
     val context = LocalContext.current
     val app = entry.app
-    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = colorResource(R.color.bg_muted),
+            contentColor = colorResource(R.color.text_on_muted),
+        ),
+    ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(app)
@@ -257,8 +307,8 @@ private fun AppIcon(app: StoreApp) {
     if (app.iconUrl != null) {
         AsyncImage(model = app.iconUrl, contentDescription = null, modifier = mod)
     } else {
-        Box(mod.background(Gold), contentAlignment = Alignment.Center) {
-            Text(app.name.take(1), color = Bar, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Box(mod.background(colorResource(R.color.bg_secondary)), contentAlignment = Alignment.Center) {
+            Text(app.name.take(1), color = colorResource(R.color.text_on_secondary), fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -271,14 +321,15 @@ private fun AppIcon(app: StoreApp) {
 @Composable
 fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
     val logo = ImageBitmap.imageResource(R.drawable.xq55_logo)
+    val c = LocalHeaderColors.current
     Box(
         Modifier
             .fillMaxWidth()
             .drawBehind {
-                drawRect(SiteBlack)
+                drawRect(c.background)
                 drawRect(
                     Brush.radialGradient(
-                        0f to Color(0xFF1C1C21), 0.65f to SiteBlack,
+                        0f to c.glow, 0.65f to c.background,
                         center = Offset(size.width / 2f, 0f), radius = size.width * 0.6f,
                     )
                 )
@@ -290,14 +341,14 @@ fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
                         dstOffset = IntOffset(((size.width - w) / 2f).toInt(), 4.dp.toPx().toInt()),
                         dstSize = IntSize(w.toInt(), h.toInt()),
                         alpha = 0.05f,
-                        colorFilter = ColorFilter.tint(GoldMid, BlendMode.SrcIn),
+                        colorFilter = ColorFilter.tint(c.goldMid, BlendMode.SrcIn),
                     )
                 }
                 val line = 2.dp.toPx()
                 drawRect(
                     Brush.horizontalGradient(
-                        0f to Color(0x009A7424), 0.15f to Color(0xFF9A7424), 0.5f to Color(0xFFF1D894),
-                        0.85f to Color(0xFF9A7424), 1f to Color(0x009A7424),
+                        0f to c.goldDark.copy(alpha = 0f), 0.15f to c.goldDark, 0.5f to c.goldLight,
+                        0.85f to c.goldDark, 1f to c.goldDark.copy(alpha = 0f),
                     ),
                     topLeft = Offset(0f, size.height - line), size = Size(size.width, line),
                 )
@@ -310,21 +361,21 @@ fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
-                    .background(Brush.linearGradient(listOf(Color(0xFFF1D894), Color(0xFFD4AF5A), Color(0xFF9A7424))))
+                    .background(Brush.linearGradient(listOf(c.goldLight, c.goldMid, c.goldDark)))
                     .padding(7.dp),
             ) { Image(logo, contentDescription = null, modifier = Modifier.fillMaxSize()) }
             Spacer(Modifier.width(10.dp))
             Text(
                 buildAnnotatedString {
-                    // XQ<b>55</b> as in the site name: white with a gold 55.
+                    // XQ<b>55</b> as in the site name: off-white with a gold 55.
                     val i = title.indexOf("55")
                     if (i < 0) append(title) else {
                         append(title.substring(0, i))
-                        withStyle(SpanStyle(color = GoldMid)) { append("55") }
+                        withStyle(SpanStyle(color = c.goldMid)) { append("55") }
                         append(title.substring(i + 2))
                     }
                 },
-                color = Color.White, fontWeight = FontWeight.Bold, fontSize = 21.sp, maxLines = 1,
+                color = c.text, fontWeight = FontWeight.Bold, fontSize = 21.sp, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
             )
             actions()
