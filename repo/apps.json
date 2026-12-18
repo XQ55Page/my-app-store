@@ -130,16 +130,16 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 23,
-      "versionName": "2.2.8",
+      "versionCode": 24,
+      "versionName": "2.2.9",
       "name": "XQ55 Website",
       "minSdk": 23,
-      "assetId": 899201890,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.2.8-23/xq55-website-2.2.8.apk",
+      "assetId": 899912244,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.2.9-24/xq55-website-2.2.9.apk",
       "size": 418792,
-      "changelog": "2.2.8: unexpected errors in background loading no longer close the app, web page error box clears on back or a new page, separate lock for the reader cache, contrast check blends semi-transparent text, fixed light window colors, image viewer retry reloads, no diacritics",
-      "updatedAt": "2026-12-18T03:46:20Z",
-      "release": "xq55-website-v2.2.8-23",
+      "changelog": "Screenshot workflow commits as XQ55",
+      "updatedAt": "2026-12-18T07:28:24Z",
+      "release": "xq55-website-v2.2.9-24",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -147,5 +147,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-18T05:05:28Z"
+  "generatedAt": "2026-12-18T07:28:58Z"
 }
