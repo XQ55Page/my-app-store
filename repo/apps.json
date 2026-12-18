@@ -112,16 +112,16 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 23,
-      "versionName": "1.0.23",
+      "versionCode": 24,
+      "versionName": "1.0.24",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 899416310,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.23/xq55-mybox.apk",
+      "assetId": 899449466,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.24/xq55-mybox.apk",
       "size": 1532540,
-      "changelog": "Permission check: show every permission and the Nearby devices group",
-      "updatedAt": "2026-12-18T04:54:07Z",
-      "release": "store-v1.0.23",
+      "changelog": "Store: target Android 17 so it no longer gets Nearby devices",
+      "updatedAt": "2026-12-18T05:04:43Z",
+      "release": "store-v1.0.24",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -147,5 +147,5 @@
       "iconUrl": "https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-18T04:54:40Z"
+  "generatedAt": "2026-12-18T05:05:28Z"
 }
