@@ -90,8 +90,10 @@ def extract_icon(apk, inner, dest):
         return False
 
 
-def raw_url(path):
-    return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{path}"
+def icon_url(package):
+    """Icons are served from GitHub Pages, which caches them; pages.yml copies repo/icons there."""
+    owner, name = REPO.split("/")
+    return f"https://{owner.lower()}.github.io/{name}/icons/{package}.png"
 
 
 def main():
@@ -149,9 +151,9 @@ def main():
                 icon_file = os.path.join(ICONS, entry["packageName"] + ".png")
                 if pngs:
                     download(pngs[0]["url"], icon_file)
-                    entry["iconUrl"] = raw_url(f"repo/icons/{entry['packageName']}.png")
+                    entry["iconUrl"] = icon_url(entry['packageName'])
                 elif apk and entry.get("_iconPath") and extract_icon(apk, entry["_iconPath"], icon_file):
-                    entry["iconUrl"] = raw_url(f"repo/icons/{entry['packageName']}.png")
+                    entry["iconUrl"] = icon_url(entry['packageName'])
                 elif not os.path.exists(icon_file):
                     entry.pop("iconUrl", None)
                 best[entry["packageName"]] = entry
@@ -202,7 +204,7 @@ def main():
         if os.path.exists(icon):
             import hashlib
             v = hashlib.sha256(open(icon, "rb").read()).hexdigest()[:10]
-            e["iconUrl"] = raw_url(f"repo/icons/{e['packageName']}.png") + f"?v={v}"
+            e["iconUrl"] = icon_url(e['packageName']) + f"?v={v}"
         apps.append(e)
     apps.sort(key=lambda a: a["name"].lower())
 
