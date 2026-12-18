@@ -10,6 +10,10 @@ val storeRepo: String = System.getenv("STORE_REPO")
     ?: System.getenv("GITHUB_REPOSITORY")
     ?: "OWNER/xq55-mybox"
 val storeBranch: String = System.getenv("STORE_BRANCH") ?: "main"
+// GitHub Pages address of the store repository, e.g. https://username.github.io/xq55-mybox/
+val storePages: String = storeRepo.split("/").let { (owner, name) ->
+    "https://${owner.lowercase()}.github.io/$name/"
+}
 val buildNumber: Int = (System.getenv("STORE_VERSION_CODE") ?: "1").toInt()
 
 android {
@@ -22,8 +26,11 @@ android {
         targetSdk = 37
         versionCode = buildNumber
         versionName = "1.0.$buildNumber"
+        // The list is read from GitHub Pages, which caches it and is made for many visitors.
+        // raw.githubusercontent.com is only the fallback when Pages cannot be reached.
+        buildConfigField("String", "INDEX_URL", "\"${storePages}apps.json\"")
         buildConfigField(
-            "String", "INDEX_URL",
+            "String", "FALLBACK_INDEX_URL",
             "\"https://raw.githubusercontent.com/$storeRepo/$storeBranch/repo/apps.json\""
         )
     }

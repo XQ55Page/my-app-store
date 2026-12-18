@@ -53,20 +53,30 @@ object StoreRepository {
         false
     }
 
-    /** Reads the store index. Throws [IOException] for network or HTTP errors, [JSONException] for a damaged index. */
+    /**
+     * Reads the store index from GitHub Pages, or from the fallback address when Pages fails.
+     * Throws [IOException] for network or HTTP errors, [JSONException] for a damaged index.
+     */
     suspend fun fetchIndex(): List<StoreApp> = withContext(Dispatchers.IO) {
-        if (!isHttps(BuildConfig.INDEX_URL)) throw IOException("index address is not https")
-        // A cache-busting query parameter makes sure we see a fresh index.
-        val url = URL(BuildConfig.INDEX_URL + "?t=" + System.currentTimeMillis())
-        val conn = (url.openConnection() as HttpURLConnection).apply {
+        try {
+            parse(download(BuildConfig.INDEX_URL))
+        } catch (e: IOException) {
+            parse(download(BuildConfig.FALLBACK_INDEX_URL))
+        } catch (e: JSONException) {
+            parse(download(BuildConfig.FALLBACK_INDEX_URL))
+        }
+    }
+
+    /** Downloads the text at [address]. The server's short cache is kept so many visitors stay cheap. */
+    private fun download(address: String): String {
+        if (!isHttps(address)) throw IOException("index address is not https")
+        val conn = (URL(address).openConnection() as HttpURLConnection).apply {
             connectTimeout = CONNECT_TIMEOUT_MS
             readTimeout = READ_TIMEOUT_MS
-            useCaches = false
         }
         try {
             if (conn.responseCode != HTTP_OK) throw IOException("HTTP ${conn.responseCode}")
-            val text = conn.inputStream.bufferedReader().use { it.readText() }
-            parse(text)
+            return conn.inputStream.bufferedReader().use { it.readText() }
         } finally {
             conn.disconnect()
         }
