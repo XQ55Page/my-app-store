@@ -42,6 +42,8 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.lifecycleScope
 import coil.compose.AsyncImage
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -205,6 +207,7 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
         topBar = {
             XQ55Header(title = stringResource(R.string.store_title)) {
                 IconButton(onClick = { reload() }) { Icon(Icons.Default.Refresh, stringResource(R.string.refresh), tint = LocalHeaderColors.current.accent) }
+                Spacer(Modifier.width(8.dp))
                 var menu by remember { mutableStateOf(false) }
                 Box {
                     IconButton(onClick = { menu = true }) {
@@ -227,7 +230,7 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
                         Button(
                             onClick = { updates.forEach { onInstall(it.app) } },
                             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
-                        ) { Text(stringResource(R.string.update_all, updates.size)) }
+                        ) { ButtonLabel(stringResource(R.string.update_all, updates.size)) }
                     }
                 }
                 error?.let { msg ->
@@ -249,13 +252,13 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
     val context = LocalContext.current
     val app = entry.app
     Card(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
         colors = CardDefaults.cardColors(
             containerColor = colorResource(R.color.bg_muted),
             contentColor = colorResource(R.color.text_on_muted),
         ),
     ) {
-        Column(Modifier.padding(14.dp)) {
+        Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(app)
                 Spacer(Modifier.width(12.dp))
@@ -268,7 +271,9 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                     if (about.isNotBlank()) {
                         Text(about, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    Text(sub, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // Version and size stay on one line: numbers never break.
+                    Text(sub, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
                 }
                 Spacer(Modifier.width(8.dp))
                 ActionButton(entry, task, onInstall, onOpen = {
@@ -277,9 +282,9 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
             }
             when (task) {
                 is TaskState.Downloading -> LinearProgressIndicator(
-                    progress = { task.progress }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
+                    progress = { task.progress }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                 )
-                TaskState.Waiting, TaskState.Installing -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 10.dp))
+                TaskState.Waiting, TaskState.Installing -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp))
                 is TaskState.Failed -> Text(task.message, color = MaterialTheme.colorScheme.error, fontSize = 12.sp,
                     modifier = Modifier.padding(top = 8.dp))
                 null -> Unit
@@ -292,13 +297,23 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
 private fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onOpen: () -> Unit) {
     val busy = task is TaskState.Downloading || task == TaskState.Waiting || task == TaskState.Installing
     when {
-        busy -> OutlinedButton(onClick = {}, enabled = false) { Text(stringResource(R.string.working)) }
-        entry.status == AppStatus.COMING_SOON -> OutlinedButton(onClick = {}, enabled = false) { Text(stringResource(R.string.coming_soon)) }
-        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false) { Text(stringResource(R.string.incompatible)) }
-        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }) { Text(stringResource(R.string.install)) }
-        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }) { Text(stringResource(R.string.update)) }
-        else -> OutlinedButton(onClick = onOpen) { Text(stringResource(R.string.open)) }
+        busy -> OutlinedButton(onClick = {}, enabled = false) { ButtonLabel(stringResource(R.string.working)) }
+        entry.status == AppStatus.COMING_SOON -> OutlinedButton(onClick = {}, enabled = false) { ButtonLabel(stringResource(R.string.coming_soon)) }
+        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false) { ButtonLabel(stringResource(R.string.incompatible)) }
+        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }) { ButtonLabel(stringResource(R.string.install)) }
+        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }) { ButtonLabel(stringResource(R.string.update)) }
+        else -> OutlinedButton(onClick = onOpen) { ButtonLabel(stringResource(R.string.open)) }
     }
+}
+
+/** A button's label: always one line, and it shrinks to fit instead of breaking or being cut. */
+@Composable
+private fun ButtonLabel(text: String) {
+    val style = LocalTextStyle.current
+    BasicText(
+        text, style = style.copy(color = LocalContentColor.current), maxLines = 1, softWrap = false,
+        autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize),
+    )
 }
 
 @Composable
@@ -355,7 +370,7 @@ fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
             }
             .statusBarsPadding()
             .heightIn(min = 66.dp)
-            .padding(start = 10.dp, end = 4.dp, bottom = 2.dp),
+            .padding(start = 8.dp, end = 4.dp, bottom = 2.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -364,7 +379,7 @@ fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
                     .background(Brush.linearGradient(listOf(c.goldLight, c.goldMid, c.goldDark)))
                     .padding(7.dp),
             ) { Image(logo, contentDescription = null, modifier = Modifier.fillMaxSize()) }
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(12.dp))
             Text(
                 buildAnnotatedString {
                     // XQ<b>55</b> as in the site name: off-white with a gold 55.
@@ -401,7 +416,7 @@ fun SettingsMenuItems() {
         stringResource(R.string.language),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
     )
     // Language names are written in their own language, so each is readable whatever is chosen.
     listOf("ar" to "العربية", "en" to "English").forEach { (code, label) ->
