@@ -60,6 +60,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.json.JSONException
 import java.io.IOException
@@ -204,6 +205,11 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
             error = context.getString(R.string.load_error, context.getString(R.string.load_reason_network))
         } catch (e: JSONException) {
             XLog.w("store: index not loaded, damaged", e)
+            error = context.getString(R.string.load_error, context.getString(R.string.load_reason_data))
+        } catch (e: CancellationException) {
+            throw e // the screen is gone: not an error
+        } catch (e: RuntimeException) {
+            XLog.w("store: index not loaded, unexpected ${e.javaClass.simpleName}", e)
             error = context.getString(R.string.load_error, context.getString(R.string.load_reason_data))
         } finally {
             loading = false

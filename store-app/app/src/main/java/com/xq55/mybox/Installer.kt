@@ -247,10 +247,19 @@ object Installer {
 
     /** Size and SHA-256 as the index gives them, the package name, and the store's signing key. */
     private fun verify(context: Context, app: StoreApp, apk: File, sha256: String) {
-        if (app.size > 0 && apk.length() != app.size) throw VerificationException("size differs from the index")
+        checkFile(app, apk.length(), sha256)
+        checkArchive(app, archiveInfo(context.packageManager, apk))
+    }
+
+    /** The downloaded file's size and SHA-256 against the index. */
+    internal fun checkFile(app: StoreApp, length: Long, sha256: String) {
+        if (app.size > 0 && length != app.size) throw VerificationException("size differs from the index")
         if (app.sha256 != null && app.sha256 != sha256) throw VerificationException("SHA-256 differs from the index")
-        val info = archiveInfo(context.packageManager, apk)
-            ?: throw VerificationException("not a readable APK")
+    }
+
+    /** What the APK says about itself: the package name of the index, signed with the store key. */
+    internal fun checkArchive(app: StoreApp, info: PackageInfo?) {
+        if (info == null) throw VerificationException("not a readable APK")
         if (info.packageName != app.packageName) throw VerificationException("package name differs from the index")
         val certs = signingCertificates(info)
         if (certs.isEmpty() || certs.any { it != STORE_CERT_SHA256 }) {

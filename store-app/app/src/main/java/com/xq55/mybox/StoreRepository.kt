@@ -96,6 +96,12 @@ object StoreRepository {
             XLog.w("index: $pkg skipped, download address is not https")
             return null
         }
+        // A checksum that is given but damaged must not turn the check off: leave the app out.
+        val sha256 = if (o.isNull("sha256")) null else o.optString("sha256").trim().lowercase().takeIf { it.isNotEmpty() }
+        if (sha256 != null && !SHA256_HEX.matches(sha256)) {
+            XLog.w("index: $pkg skipped, invalid SHA-256")
+            return null
+        }
         return StoreApp(
             packageName = pkg,
             name = o.optString("name", pkg),
@@ -109,7 +115,7 @@ object StoreRepository {
             minSdk = o.optInt("minSdk", 1),
             about = o.optJSONObject("about")?.let { a -> mapOf("ar" to a.optString("ar"), "en" to a.optString("en")) } ?: emptyMap(),
             available = o.optBoolean("available", true),
-            sha256 = o.optString("sha256").lowercase().takeIf { SHA256_HEX.matches(it) },
+            sha256 = sha256,
         )
     }
 
