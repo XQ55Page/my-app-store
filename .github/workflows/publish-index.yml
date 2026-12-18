@@ -35,8 +35,8 @@ jobs:
 
       - name: Commit index
         run: |
-          git config user.name "store-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "XQ55"
+          git config user.email "xq55page@users.noreply.github.com"
           git add repo
           if git diff --cached --quiet; then
             echo "Nothing to commit"
