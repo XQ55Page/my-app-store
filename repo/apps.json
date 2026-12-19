@@ -3,16 +3,16 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 20,
-      "versionName": "2.9",
+      "versionCode": 21,
+      "versionName": "3.0",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 904535201,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v2.9-20/xq55-browser-2.9.apk",
-      "size": 133503,
-      "changelog": "2.9: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
-      "updatedAt": "2026-12-19T05:19:34Z",
-      "release": "xq55-browser-v2.9-20",
+      "assetId": 905363681,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.0-21/xq55-browser-3.0.apk",
+      "size": 137599,
+      "changelog": "XQ55 Browser 3.0: secure window blocks mirroring, casting, recording and screenshots; page covered while another screen is connected; page dialogs in secure windows",
+      "updatedAt": "2026-12-19T09:50:50Z",
+      "release": "xq55-browser-v3.0-21",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 10,
-      "versionName": "1.9",
+      "versionCode": 11,
+      "versionName": "1.10",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 904541852,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.9-10/xq55-guard-1.9.apk",
-      "size": 2384668,
-      "changelog": "Background scanning, airplane mode and spyware check, version 1.9",
-      "updatedAt": "2026-12-19T05:21:51Z",
-      "release": "xq55-guard-v1.9-10",
+      "assetId": 905369792,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.10-11/xq55-guard-1.10.apk",
+      "size": 2397181,
+      "changelog": "App bar with name and logo, block mirroring and casting, version 1.10",
+      "updatedAt": "2026-12-19T09:52:47Z",
+      "release": "xq55-guard-v1.10-11",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -112,16 +112,16 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 78,
-      "versionName": "8.7",
+      "versionCode": 79,
+      "versionName": "8.8",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 904538026,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.7-78/xq55-launcher-8.7.apk",
-      "size": 182713,
-      "changelog": "8.7: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
-      "updatedAt": "2026-12-19T05:20:28Z",
-      "release": "xq55-launcher-v8.7-78",
+      "assetId": 905365692,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.8-79/xq55-launcher-8.8.apk",
+      "size": 186809,
+      "changelog": "8.8: ready folders on a fresh layout",
+      "updatedAt": "2026-12-19T09:51:26Z",
+      "release": "xq55-launcher-v8.8-79",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -130,16 +130,16 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 28,
-      "versionName": "1.0.28",
+      "versionCode": 29,
+      "versionName": "1.0.29",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 904414656,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.28/xq55-mybox.apk",
-      "size": 1532740,
-      "changelog": "Store: a confirmation left behind the store is shown again instead of dropped, so the next one is not lost",
-      "updatedAt": "2026-12-19T04:35:41Z",
-      "release": "store-v1.0.28",
+      "assetId": 905366781,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.29/xq55-mybox.apk",
+      "size": 1549968,
+      "changelog": "Store header: the store's own icon beside the name instead of the site logo",
+      "updatedAt": "2026-12-19T09:51:46Z",
+      "release": "store-v1.0.29",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T07:01:39Z"
+  "generatedAt": "2026-12-19T09:53:36Z"
 }
