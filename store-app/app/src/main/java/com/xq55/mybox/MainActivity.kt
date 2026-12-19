@@ -167,6 +167,14 @@ fun AppLanguage(content: @Composable () -> Unit) {
     )
 }
 
+/** XQ55 corner rule: lightly rounded, 12dp for cards, boxes and dialogs, 8dp for buttons, fields and menus. */
+val CardShape = RoundedCornerShape(12.dp)
+val ControlShape = RoundedCornerShape(8.dp)
+val XQ55Shapes = Shapes(
+    extraSmall = ControlShape, small = ControlShape,
+    medium = CardShape, large = CardShape, extraLarge = CardShape,
+)
+
 @Composable
 fun XQ55Theme(content: @Composable () -> Unit) {
     val header = HeaderColors(
@@ -179,7 +187,7 @@ fun XQ55Theme(content: @Composable () -> Unit) {
         goldDark = colorResource(R.color.brand_gold_dark),
     )
     CompositionLocalProvider(LocalHeaderColors provides header) {
-        MaterialTheme(colorScheme = xq55ColorScheme(isSystemInDarkTheme()), content = content)
+        MaterialTheme(colorScheme = xq55ColorScheme(isSystemInDarkTheme()), shapes = XQ55Shapes, content = content)
     }
 }
 
@@ -261,7 +269,7 @@ fun StoreScreen(
                 if (updates.size > 1) {
                     item {
                         Button(
-                            onClick = { onInstallAll(updates.map { it.app }) },
+                            onClick = { onInstallAll(updates.map { it.app }) }, shape = ControlShape,
                             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
                         ) { ButtonLabel(stringResource(R.string.update_all, updates.size)) }
                     }
@@ -271,7 +279,7 @@ fun StoreScreen(
                         Column(Modifier.fillMaxWidth().padding(16.dp)) {
                             Text(msg, color = MaterialTheme.colorScheme.error)
                             Spacer(Modifier.height(8.dp))
-                            Button(onClick = { reload() }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Button(onClick = { reload() }, shape = ControlShape, modifier = Modifier.heightIn(min = 48.dp)) {
                                 ButtonLabel(stringResource(R.string.retry))
                             }
                         }
@@ -294,6 +302,7 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
     val app = entry.app
     Card(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        shape = CardShape,
         colors = CardDefaults.cardColors(
             containerColor = colorResource(R.color.bg_muted),
             contentColor = colorResource(R.color.text_on_muted),
@@ -338,12 +347,12 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
 private fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onOpen: () -> Unit) {
     val busy = task is TaskState.Downloading || task == TaskState.Waiting || task == TaskState.Installing
     when {
-        busy -> OutlinedButton(onClick = {}, enabled = false) { ButtonLabel(stringResource(R.string.working)) }
-        entry.status == AppStatus.COMING_SOON -> OutlinedButton(onClick = {}, enabled = false) { ButtonLabel(stringResource(R.string.coming_soon)) }
-        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false) { ButtonLabel(stringResource(R.string.incompatible)) }
-        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }) { ButtonLabel(stringResource(R.string.install)) }
-        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }) { ButtonLabel(stringResource(R.string.update)) }
-        else -> OutlinedButton(onClick = onOpen) { ButtonLabel(stringResource(R.string.open)) }
+        busy -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.working)) }
+        entry.status == AppStatus.COMING_SOON -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.coming_soon)) }
+        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.incompatible)) }
+        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.install)) }
+        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.update)) }
+        else -> OutlinedButton(onClick = onOpen, shape = ControlShape) { ButtonLabel(stringResource(R.string.open)) }
     }
 }
 
@@ -359,7 +368,7 @@ private fun ButtonLabel(text: String) {
 
 @Composable
 private fun AppIcon(app: StoreApp) {
-    val mod = Modifier.size(52.dp).clip(RoundedCornerShape(12.dp))
+    val mod = Modifier.size(52.dp).clip(CardShape)
     if (app.iconUrl != null) {
         AsyncImage(model = app.iconUrl, contentDescription = null, modifier = mod)
     } else {
@@ -416,7 +425,7 @@ fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
+                Modifier.size(44.dp).clip(CardShape)
                     .background(Brush.linearGradient(listOf(c.goldLight, c.goldMid, c.goldDark)))
                     .padding(7.dp),
             ) { Image(logo, contentDescription = null, modifier = Modifier.fillMaxSize()) }
