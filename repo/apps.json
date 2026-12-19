@@ -112,16 +112,16 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 79,
-      "versionName": "8.8",
+      "versionCode": 80,
+      "versionName": "8.9",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 905365692,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.8-79/xq55-launcher-8.8.apk",
+      "assetId": 905529157,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.9-80/xq55-launcher-8.9.apk",
       "size": 186809,
-      "changelog": "8.8: ready folders on a fresh layout",
-      "updatedAt": "2026-12-19T09:51:26Z",
-      "release": "xq55-launcher-v8.8-79",
+      "changelog": "8.9: shape previews in Icon shape and Folder shape",
+      "updatedAt": "2026-12-19T10:39:14Z",
+      "release": "xq55-launcher-v8.9-80",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T09:53:36Z"
+  "generatedAt": "2026-12-19T10:39:56Z"
 }
