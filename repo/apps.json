@@ -57,16 +57,16 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 38,
-      "versionName": "4.7",
+      "versionCode": 39,
+      "versionName": "4.8",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 904535812,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v4.7-38/xq55-docs-4.7.apk",
+      "assetId": 905860860,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v4.8-39/xq55-docs-4.8.apk",
       "size": 249345,
-      "changelog": "4.7: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
-      "updatedAt": "2026-12-19T05:19:43Z",
-      "release": "xq55-docs-v4.7-38",
+      "changelog": "4.8: main header shows XQ55 Docs with the app icon beside it",
+      "updatedAt": "2026-12-19T12:19:35Z",
+      "release": "xq55-docs-v4.8-39",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 12,
-      "versionName": "1.11",
+      "versionCode": 13,
+      "versionName": "1.12",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 905543716,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.11-12/xq55-guard-1.11.apk",
+      "assetId": 905866860,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.12-13/xq55-guard-1.12.apk",
       "size": 2487857,
-      "changelog": "Arrange connections, full app name, picture guide, green service button, version 1.11",
-      "updatedAt": "2026-12-19T10:44:17Z",
-      "release": "xq55-guard-v1.11-12",
+      "changelog": "Arrange every item of the connections card, version 1.12",
+      "updatedAt": "2026-12-19T12:21:25Z",
+      "release": "xq55-guard-v1.12-13",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T10:44:53Z"
+  "generatedAt": "2026-12-19T12:22:17Z"
 }
