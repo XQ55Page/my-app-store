@@ -3,16 +3,16 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 19,
-      "versionName": "2.8",
+      "versionCode": 20,
+      "versionName": "2.9",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 904303254,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v2.8-19/xq55-browser-2.8.apk",
+      "assetId": 904535201,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v2.9-20/xq55-browser-2.9.apk",
       "size": 133503,
-      "changelog": "XQ55 Browser 2.8: full close always finishes, Arabic texts without diacritics, decorative logo hidden from screen readers, unused icons removed",
-      "updatedAt": "2026-12-19T03:55:29Z",
-      "release": "xq55-browser-v2.8-19",
+      "changelog": "2.9: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
+      "updatedAt": "2026-12-19T05:19:34Z",
+      "release": "xq55-browser-v2.9-20",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -57,16 +57,16 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 37,
-      "versionName": "4.6",
+      "versionCode": 38,
+      "versionName": "4.7",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 904471049,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v4.6-37/xq55-docs-4.6.apk",
+      "assetId": 904535812,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v4.7-38/xq55-docs-4.7.apk",
       "size": 249345,
-      "changelog": "4.6: full-height buttons again, grid thumbnails after preview, safer share, delete and purge",
-      "updatedAt": "2026-12-19T04:56:15Z",
-      "release": "xq55-docs-v4.6-37",
+      "changelog": "4.7: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
+      "updatedAt": "2026-12-19T05:19:43Z",
+      "release": "xq55-docs-v4.7-38",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 9,
-      "versionName": "1.8",
+      "versionCode": 10,
+      "versionName": "1.9",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 904507118,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.8-9/xq55-guard-1.8.apk",
-      "size": 2359923,
-      "changelog": "Mobile data control, network generation and MMS guides, version 1.8",
-      "updatedAt": "2026-12-19T05:09:09Z",
-      "release": "xq55-guard-v1.8-9",
+      "assetId": 904541852,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.9-10/xq55-guard-1.9.apk",
+      "size": 2384668,
+      "changelog": "Background scanning, airplane mode and spyware check, version 1.9",
+      "updatedAt": "2026-12-19T05:21:51Z",
+      "release": "xq55-guard-v1.9-10",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -112,16 +112,16 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 77,
-      "versionName": "8.6",
+      "versionCode": 78,
+      "versionName": "8.7",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 904324971,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.6-77/xq55-launcher-8.6.apk",
+      "assetId": 904538026,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.7-78/xq55-launcher-8.7.apk",
       "size": 182713,
-      "changelog": "8.6: audit fixes: unread message badges, page snap, widget long press, dead widgets, shortcut icons, safer backup import",
-      "updatedAt": "2026-12-19T04:03:38Z",
-      "release": "xq55-launcher-v8.6-77",
+      "changelog": "8.7: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
+      "updatedAt": "2026-12-19T05:20:28Z",
+      "release": "xq55-launcher-v8.7-78",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -148,16 +148,16 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 26,
-      "versionName": "2.3.1",
+      "versionCode": 27,
+      "versionName": "2.3.2",
       "name": "XQ55 Website",
       "minSdk": 23,
-      "assetId": 904323268,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.3.1-26/xq55-website-2.3.1.apk",
+      "assetId": 904536219,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.3.2-27/xq55-website-2.3.2.apk",
       "size": 418792,
-      "changelog": "2.3.1: audit fixes: downloads and frames in full pages, no duplicate posts, pages open by id, safer site links, whole saved style, image streams closed, notification ask",
-      "updatedAt": "2026-12-19T04:02:58Z",
-      "release": "xq55-website-v2.3.1-26",
+      "changelog": "2.3.2: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
+      "updatedAt": "2026-12-19T05:19:52Z",
+      "release": "xq55-website-v2.3.2-27",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T05:09:40Z"
+  "generatedAt": "2026-12-19T05:22:36Z"
 }
