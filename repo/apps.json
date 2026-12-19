@@ -130,16 +130,16 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 27,
-      "versionName": "1.0.27",
+      "versionCode": 28,
+      "versionName": "1.0.28",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 904324923,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.27/xq55-mybox.apk",
+      "assetId": 904414656,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.28/xq55-mybox.apk",
       "size": 1532740,
-      "changelog": "Store: installs survive turning the phone, Update all asks for the install permission once, the update notification tells what really happened, Android 8.0 navigation buttons visible, Arabic size unit in full",
-      "updatedAt": "2026-12-19T04:03:37Z",
-      "release": "store-v1.0.27",
+      "changelog": "Store: a confirmation left behind the store is shown again instead of dropped, so the next one is not lost",
+      "updatedAt": "2026-12-19T04:35:41Z",
+      "release": "store-v1.0.28",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T04:34:45Z"
+  "generatedAt": "2026-12-19T04:36:36Z"
 }
