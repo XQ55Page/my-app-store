@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 2,
-      "versionName": "1.1",
+      "versionCode": 3,
+      "versionName": "1.2",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 903766905,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.1-2/xq55-guard-1.1.apk",
-      "size": 9905414,
-      "changelog": "XQ55 Guard 1.1: English and dark theme option",
-      "updatedAt": "2026-12-19T00:48:02Z",
-      "release": "xq55-guard-v1.1-2",
+      "assetId": 903908955,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.2-3/xq55-guard-1.2.apk",
+      "size": 9922640,
+      "changelog": "XQ55 Guard 1.2: language choice, setting icons, button text fix",
+      "updatedAt": "2026-12-19T01:32:48Z",
+      "release": "xq55-guard-v1.2-3",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T00:48:36Z"
+  "generatedAt": "2026-12-19T01:33:21Z"
 }
