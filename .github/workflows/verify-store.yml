@@ -2,6 +2,10 @@ name: Verify store on a phone
 
 on:
   workflow_dispatch:
+    inputs:
+      api:
+        description: Android version of the test phone, e.g. 34, 36 or 37.0
+        default: "34"
 
 jobs:
   verify:
@@ -25,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STORE_CERT_SHA256: bcdc5b9fa9a10b821aa480b9fb9d62656975875b08846733cc189be0519c7503
         with:
-          api-level: 34
+          api-level: ${{ inputs.api || '34' }}
           arch: x86_64
           target: google_apis
           disable-animations: true
