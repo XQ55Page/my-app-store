@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 5,
-      "versionName": "1.4",
+      "versionCode": 6,
+      "versionName": "1.5",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 904280597,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.4-5/xq55-guard-1.4.apk",
-      "size": 9955688,
-      "changelog": "Add Wi-Fi, Bluetooth, NFC controls and a USB card, version 1.4",
-      "updatedAt": "2026-12-19T03:46:50Z",
-      "release": "xq55-guard-v1.4-5",
+      "assetId": 904332299,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.5-6/xq55-guard-1.5.apk",
+      "size": 9963992,
+      "changelog": "Connections card in one order, hotspot control, Arabic NFC name, version 1.5",
+      "updatedAt": "2026-12-19T04:06:25Z",
+      "release": "xq55-guard-v1.5-6",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -93,16 +93,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 33,
-      "versionName": "0.8.4",
+      "versionCode": 34,
+      "versionName": "0.8.5",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 899206657,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.8.4-33/xq55-keyboard-0.8.4.apk",
+      "assetId": 904328902,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.8.5-34/xq55-keyboard-0.8.5.apk",
       "size": 34645927,
-      "changelog": "0.8.4: release build stops when the signing key has no password, encrypted storage tests, plain learned-word leftovers removed, learned words load retried, clipboard clear kept while loading, voice start errors shown",
-      "updatedAt": "2026-12-18T03:47:49Z",
-      "release": "xq55-keyboard-v0.8.4-33",
+      "changelog": "0.8.5: audit fixes — keystore errors keep data, clipboard load/retry, translate crash and wrong-field result, digits by field, no TTS of passwords, no-suggestion fields, emoji backspace, Arabic texts",
+      "updatedAt": "2026-12-19T04:05:12Z",
+      "release": "xq55-keyboard-v0.8.5-34",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -112,16 +112,16 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 76,
-      "versionName": "8.5",
+      "versionCode": 77,
+      "versionName": "8.6",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 903142621,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.5-76/xq55-launcher-8.5.apk",
-      "size": 178617,
-      "changelog": "8.5: no shake when Back is pressed on the home screen",
-      "updatedAt": "2026-12-18T21:41:51Z",
-      "release": "xq55-launcher-v8.5-76",
+      "assetId": 904324971,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v8.6-77/xq55-launcher-8.6.apk",
+      "size": 182713,
+      "changelog": "8.6: audit fixes: unread message badges, page snap, widget long press, dead widgets, shortcut icons, safer backup import",
+      "updatedAt": "2026-12-19T04:03:38Z",
+      "release": "xq55-launcher-v8.6-77",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -130,16 +130,16 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 26,
-      "versionName": "1.0.26",
+      "versionCode": 27,
+      "versionName": "1.0.27",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 901490269,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.26/xq55-mybox.apk",
-      "size": 1532540,
-      "changelog": "Store list: icons served from GitHub Pages",
-      "updatedAt": "2026-12-18T14:32:21Z",
-      "release": "store-v1.0.26",
+      "assetId": 904324923,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.27/xq55-mybox.apk",
+      "size": 1532740,
+      "changelog": "Store: installs survive turning the phone, Update all asks for the install permission once, the update notification tells what really happened, Android 8.0 navigation buttons visible, Arabic size unit in full",
+      "updatedAt": "2026-12-19T04:03:37Z",
+      "release": "store-v1.0.27",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -148,16 +148,16 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 25,
-      "versionName": "2.3.0",
+      "versionCode": 26,
+      "versionName": "2.3.1",
       "name": "XQ55 Website",
       "minSdk": 23,
-      "assetId": 903330214,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.3.0-25/xq55-website-2.3.0.apk",
+      "assetId": 904323268,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.3.1-26/xq55-website-2.3.1.apk",
       "size": 418792,
-      "changelog": "2.3.0: site pages section in Sections, comparison pages open in full",
-      "updatedAt": "2026-12-18T22:32:35Z",
-      "release": "xq55-website-v2.3.0-25",
+      "changelog": "2.3.1: audit fixes: downloads and frames in full pages, no duplicate posts, pages open by id, safer site links, whole saved style, image streams closed, notification ask",
+      "updatedAt": "2026-12-19T04:02:58Z",
+      "release": "xq55-website-v2.3.1-26",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T03:57:39Z"
+  "generatedAt": "2026-12-19T04:06:58Z"
 }
