@@ -88,6 +88,10 @@ object Installer {
     private val sessions = ConcurrentHashMap<String, Int>()
     private val targets = ConcurrentHashMap<String, Long>()
     private val awaitingUser = ConcurrentHashMap.newKeySet<String>()
+    /** The system's confirmation for each app waiting on the person, to show it again if it went behind. */
+    private val confirmations = ConcurrentHashMap<String, Intent>()
+    /** Apps whose confirmation was already shown again once. */
+    private val reshown = ConcurrentHashMap.newKeySet<String>()
 
     /** [byUser]: the person tapped Install or Update, so a confirmation may be shown. */
     suspend fun downloadAndInstall(context: Context, app: StoreApp, byUser: Boolean = false) {
@@ -136,7 +140,10 @@ object Installer {
 
     /**
      * The store is in front again. An app that is now installed is done even if no result
-     * came; a confirmation that closed without an answer gets its Install button back.
+     * came. A confirmation still waiting is shown again once, since it may only have gone
+     * behind the store; left unanswered a second time, the app gets its Install button back.
+     * Dropping it at once would also leave its screen open, and the next confirmation would
+     * open in that stale screen and be lost.
      */
     suspend fun onStoreResumed(context: Context) {
         val visit = ++visits
@@ -147,7 +154,12 @@ object Installer {
         delay(RESUME_SETTLE_MS)
         settleInstalled(context)
         if (visit != visits) return // the store went to the back since: a confirmation is showing
-        for (pkg in closed) if (_tasks.value[pkg] == TaskState.Installing) release(context, pkg)
+        for (pkg in closed) {
+            if (_tasks.value[pkg] != TaskState.Installing) continue
+            val confirm = confirmations[pkg]
+            if (confirm != null && reshown.add(pkg) && showConfirmation(context, confirm, pkg)) continue
+            release(context, pkg)
+        }
     }
 
     /** The store went to the back, usually because a confirmation opened over it. */
@@ -167,7 +179,7 @@ object Installer {
     /** Stop waiting for [pkg]: drop its session and show its Install or Update button again. */
     private fun release(context: Context, pkg: String) {
         sessions.remove(pkg)?.let { abandon(context.packageManager.packageInstaller, it) }
-        awaitingUser.remove(pkg)
+        forget(pkg)
         set(pkg, null)
         finished[pkg]?.complete(Unit)
     }
@@ -327,12 +339,36 @@ object Installer {
         }
     }
 
+    /** Shows the system's install confirmation; false if the phone would not show it. */
+    internal fun showConfirmation(context: Context, confirm: Intent, pkg: String): Boolean = try {
+        context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (e: ActivityNotFoundException) {
+        XLog.w("$pkg: confirmation not shown, no screen for it", e)
+        false
+    } catch (e: SecurityException) {
+        XLog.w("$pkg: confirmation not shown, blocked by the system", e)
+        false
+    }
+
+    /** The confirmation for [pkg] is showing. */
+    internal fun onConfirmationShown(pkg: String, confirm: Intent) {
+        confirmations[pkg] = confirm
+        reshown.remove(pkg)
+    }
+
+    private fun forget(pkg: String) {
+        awaitingUser.remove(pkg)
+        confirmations.remove(pkg)
+        reshown.remove(pkg)
+    }
+
     internal fun onResult(context: Context, pkg: String, apkPath: String?, status: Int, message: String?) {
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             awaitingUser += pkg // the confirmation is showing
             return
         }
-        awaitingUser.remove(pkg)
+        forget(pkg)
         sessions.remove(pkg)
         targets.remove(pkg)
         apkPath?.let { path -> io.launch { File(path).delete() } }
@@ -363,11 +399,12 @@ class InstallReceiver : BroadcastReceiver() {
                     PackageInstaller.STATUS_FAILURE_ABORTED, null)
                 return
             }
-            if (!showConfirmation(context, confirm, pkg)) {
+            if (!Installer.showConfirmation(context, confirm, pkg)) {
                 Installer.onResult(context, pkg, intent.getStringExtra(EXTRA_APK),
                     PackageInstaller.STATUS_FAILURE_ABORTED, null)
                 return
             }
+            Installer.onConfirmationShown(pkg, confirm)
         } else {
             XLog.i("$pkg: install status $status ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
         }
@@ -375,18 +412,6 @@ class InstallReceiver : BroadcastReceiver() {
             context, pkg, intent.getStringExtra(EXTRA_APK), status,
             intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE),
         )
-    }
-
-    /** Shows the system's install confirmation; false if the phone would not show it. */
-    private fun showConfirmation(context: Context, confirm: Intent, pkg: String): Boolean = try {
-        context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        true
-    } catch (e: ActivityNotFoundException) {
-        XLog.w("$pkg: confirmation not shown, no screen for it", e)
-        false
-    } catch (e: SecurityException) {
-        XLog.w("$pkg: confirmation not shown, blocked by the system", e)
-        false
     }
 
     companion object {
