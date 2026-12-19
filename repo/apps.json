@@ -148,16 +148,16 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 27,
-      "versionName": "2.3.2",
+      "versionCode": 28,
+      "versionName": "2.3.3",
       "name": "XQ55 Website",
       "minSdk": 23,
-      "assetId": 904536219,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.3.2-27/xq55-website-2.3.2.apk",
-      "size": 418792,
-      "changelog": "2.3.2: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
-      "updatedAt": "2026-12-19T05:19:52Z",
-      "release": "xq55-website-v2.3.2-27",
+      "assetId": 906949268,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.3.3-28/xq55-website-2.3.3.apk",
+      "size": 423100,
+      "changelog": "2.3.3: pen, shield and table icons for the editorial, privacy and comparison table pages; About and Contact no longer repeated in More",
+      "updatedAt": "2026-12-19T17:24:33Z",
+      "release": "xq55-website-v2.3.3-28",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T14:59:19Z"
+  "generatedAt": "2026-12-19T17:25:40Z"
 }
