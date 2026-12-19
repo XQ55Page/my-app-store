@@ -3,16 +3,16 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 18,
-      "versionName": "2.7",
+      "versionCode": 19,
+      "versionName": "2.8",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 903153962,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v2.7-18/xq55-browser-2.7.apk",
-      "size": 137742,
-      "changelog": "XQ55 Browser 2.7: start page fits one screen without scrolling, side by side when the phone is sideways",
-      "updatedAt": "2026-12-18T21:44:51Z",
-      "release": "xq55-browser-v2.7-18",
+      "assetId": 904303254,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v2.8-19/xq55-browser-2.8.apk",
+      "size": 133503,
+      "changelog": "XQ55 Browser 2.8: full close always finishes, Arabic texts without diacritics, decorative logo hidden from screen readers, unused icons removed",
+      "updatedAt": "2026-12-19T03:55:29Z",
+      "release": "xq55-browser-v2.8-19",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 22,
-      "versionName": "1.8.5",
+      "versionCode": 23,
+      "versionName": "1.8.6",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 900766015,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.5-22/xq55-calendar-1.8.5.apk",
-      "size": 5545550,
-      "changelog": "1.8.5: month and back arrows point the right way in Arabic",
-      "updatedAt": "2026-12-18T11:25:15Z",
-      "release": "xq55-calendar-v1.8.5-22",
+      "assetId": 904307217,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.6-23/xq55-calendar-1.8.6.apk",
+      "size": 5553742,
+      "changelog": "1.8.6: audit fixes: no calendar reads on the main thread, error messages, coordinate checks, lint clean",
+      "updatedAt": "2026-12-19T03:56:57Z",
+      "release": "xq55-calendar-v1.8.6-23",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -39,16 +39,16 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 27,
-      "versionName": "3.6",
+      "versionCode": 28,
+      "versionName": "3.7",
       "name": "XQ55 Click",
       "minSdk": 23,
-      "assetId": 899200483,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v3.6-27/xq55-click-3.6.apk",
+      "assetId": 904303016,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v3.7-28/xq55-click-3.7.apk",
       "size": 63137,
-      "changelog": "3.6: Germany numbers capped at E.164 so typing and sending allow the same length",
-      "updatedAt": "2026-12-18T03:45:55Z",
-      "release": "xq55-click-v3.6-27",
+      "changelog": "3.7: no local number sent abroad when the country code is empty, clear message for a too-long number",
+      "updatedAt": "2026-12-19T03:55:22Z",
+      "release": "xq55-click-v3.7-28",
       "about": {
         "ar": "راسل رقماً غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T03:47:30Z"
+  "generatedAt": "2026-12-19T03:57:39Z"
 }
