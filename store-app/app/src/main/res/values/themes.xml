@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Android 8.0 cannot draw dark navigation buttons, so its navigation bar stays dark there.
+         Android 8.1 and later use values-v27, with a light bar and dark buttons. -->
     <style name="Theme.XQ55Apps" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@color/bar_status</item>
-        <item name="android:navigationBarColor">@color/bar_navigation</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarColor">@color/bar_status</item>
     </style>
 </resources>

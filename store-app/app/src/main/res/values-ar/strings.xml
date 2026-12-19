@@ -6,7 +6,7 @@
     <string name="load_error">تعذر تحميل المتجر: %s</string>
     <string name="no_apps">لا توجد تطبيقات بعد.</string>
     <string name="version">الإصدار %s</string>
-    <string name="size_mb">%s م.ب</string>
+    <string name="size_mb">%s ميغابايت</string>
     <string name="working">جار…</string>
     <string name="incompatible">غير متوافق</string>
     <string name="install">تثبيت</string>
@@ -14,7 +14,14 @@
     <string name="open">فتح</string>
     <string name="install_failed">فشل التثبيت، الرمز %d</string>
     <string name="channel_updates">التحديثات</string>
-    <string name="notif_updating">جار تحديث %d تطبيق</string>
+    <plurals name="notif_updated">
+        <item quantity="zero">لم يتم تحديث أي تطبيق</item>
+        <item quantity="one">تم تحديث تطبيق واحد</item>
+        <item quantity="two">تم تحديث تطبيقين</item>
+        <item quantity="few">تم تحديث %d تطبيقات</item>
+        <item quantity="many">تم تحديث %d تطبيقا</item>
+        <item quantity="other">تم تحديث %d تطبيق</item>
+    </plurals>
     <string name="notif_available">تحديثات متوفرة: %d</string>
     <string name="list_separator">، </string>
     <string name="language">اللغة</string>

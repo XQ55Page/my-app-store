@@ -44,21 +44,26 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         }
         if (updates.isEmpty()) return Result.success()
 
-        val silentlyUpdated = mutableListOf<String>()
-        if (Settings.autoUpdate(ctx) && Build.VERSION.SDK_INT >= 31 &&
+        val autoInstall = Settings.autoUpdate(ctx) && Build.VERSION.SDK_INT >= 31 &&
             ctx.packageManager.canRequestPackageInstalls()
-        ) {
-            // Install the store's own update last, since installing it restarts this process.
-            for (e in updates.sortedBy { it.app.packageName == ctx.packageName }) {
-                Installer.downloadAndInstall(ctx, e.app)
-                silentlyUpdated += e.app.name
-            }
+        val (own, others) = updates.partition { it.app.packageName == ctx.packageName }
+        if (autoInstall) {
+            for (e in others) Installer.downloadAndInstall(ctx, e.app)
         }
-        notify(ctx, updates.map { it.app.name }, silentlyUpdated.isNotEmpty())
+        // Tell what really happened: an update that needed a confirmation is still waiting.
+        val updated = others.filter { e ->
+            (StoreRepository.installedVersion(ctx, e.app.packageName) ?: 0) >= e.app.versionCode
+        }
+        val waiting = (others - updated.toSet()) + if (autoInstall) emptyList() else own
+        notify(ctx, updated.map { it.app.name }, waiting.map { it.app.name })
+        // The store's own update goes last: installing it restarts this process.
+        if (autoInstall) own.forEach { Installer.downloadAndInstall(ctx, it.app) }
         return Result.success()
     }
 
-    private fun notify(ctx: Context, names: List<String>, autoInstalled: Boolean) {
+    /** One notification: updates still waiting for the person first, else what was updated. */
+    private fun notify(ctx: Context, updated: List<String>, waiting: List<String>) {
+        if (updated.isEmpty() && waiting.isEmpty()) return
         if (Build.VERSION.SDK_INT >= 33 &&
             ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
@@ -69,7 +74,12 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         val open = PendingIntent.getActivity(
             ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
-        val title = ctx.getString(if (autoInstalled) R.string.notif_updating else R.string.notif_available, names.size)
+        val names = waiting.ifEmpty { updated }
+        val title = if (waiting.isNotEmpty()) {
+            ctx.getString(R.string.notif_available, waiting.size)
+        } else {
+            ctx.resources.getQuantityString(R.plurals.notif_updated, updated.size, updated.size)
+        }
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
             .setContentTitle(title)

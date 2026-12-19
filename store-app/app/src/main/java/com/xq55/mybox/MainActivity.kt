@@ -41,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import androidx.lifecycle.lifecycleScope
 import coil.compose.AsyncImage
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.text.BasicText
@@ -82,11 +81,12 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         setContent {
             // Follows the phone: Arabic or English (with its reading direction), light or dark.
-            AppLanguage { XQ55Theme { StoreScreen(onInstall = ::install) } }
+            AppLanguage { XQ55Theme { StoreScreen(onInstall = { install(listOf(it)) }, onInstallAll = ::install) } }
         }
     }
 
-    private fun install(app: StoreApp) {
+    /** Installs or updates [apps]. Without the install permission it opens its settings screen once. */
+    private fun install(apps: List<StoreApp>) {
         if (!packageManager.canRequestPackageInstalls()) {
             // Ask the user (once) to allow this store to install apps.
             try {
@@ -98,7 +98,7 @@ class MainActivity : ComponentActivity() {
             }
             return
         }
-        lifecycleScope.launch { Installer.downloadAndInstall(applicationContext, app, byUser = true) }
+        apps.forEach { Installer.start(applicationContext, it) }
     }
 }
 
@@ -185,7 +185,11 @@ fun XQ55Theme(content: @Composable () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) {
+fun StoreScreen(
+    onInstall: (StoreApp) -> Unit,
+    preview: List<StoreApp>? = null,
+    onInstallAll: (List<StoreApp>) -> Unit = { apps -> apps.forEach(onInstall) },
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var apps by remember { mutableStateOf(preview ?: emptyList()) }
@@ -257,7 +261,7 @@ fun StoreScreen(onInstall: (StoreApp) -> Unit, preview: List<StoreApp>? = null) 
                 if (updates.size > 1) {
                     item {
                         Button(
-                            onClick = { updates.forEach { onInstall(it.app) } },
+                            onClick = { onInstallAll(updates.map { it.app }) },
                             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
                         ) { ButtonLabel(stringResource(R.string.update_all, updates.size)) }
                     }

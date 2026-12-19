@@ -63,6 +63,14 @@ object Installer {
     /** Small file clean-up that must not run on the main thread. */
     private val io = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    /** Installs the person starts: they keep going when the screen is rebuilt, as on turning the phone. */
+    private val work = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /** Starts [downloadAndInstall] for an app the person tapped, independent of the screen's life. */
+    fun start(context: Context, app: StoreApp) {
+        work.launch { downloadAndInstall(context.applicationContext, app, byUser = true) }
+    }
+
     private val _tasks = MutableStateFlow<Map<String, TaskState>>(emptyMap())
     val tasks = _tasks.asStateFlow()
 
@@ -177,6 +185,8 @@ object Installer {
     private suspend fun download(context: Context, app: StoreApp): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "apks").apply { mkdirs() }
         val out = File(dir, "${app.packageName}-${app.versionCode}.apk")
+        // Earlier downloads of this app that were never installed, e.g. a confirmation left unanswered.
+        dir.listFiles { f -> f.name.startsWith("${app.packageName}-") }?.forEach { it.delete() }
         set(app.packageName, TaskState.Downloading(0f))
         try {
             val sha256 = fetch(app, out)

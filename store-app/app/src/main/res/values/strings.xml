@@ -2,9 +2,9 @@
 <resources>
     
     <!-- Launcher label: the short name (XQ, not XQ55) -->
-    <string name="app_name">XQ My Box</string>
+    <string name="app_name" translatable="false">XQ My Box</string>
     <!-- Full name, shown inside the app -->
-    <string name="store_title">XQ55 My Box</string>
+    <string name="store_title" translatable="false">XQ55 My Box</string>
     <string name="refresh">Refresh</string>
     <string name="auto_update">Auto-update</string>
     <string name="update_all">Update all: %d</string>
@@ -19,7 +19,10 @@
     <string name="open">Open</string>
     <string name="install_failed">Install failed, code %d</string>
     <string name="channel_updates">Updates</string>
-    <string name="notif_updating">Updating %d apps</string>
+    <plurals name="notif_updated">
+        <item quantity="one">Updated 1 app</item>
+        <item quantity="other">Updated %d apps</item>
+    </plurals>
     <string name="notif_available">Updates available: %d</string>
     <string name="list_separator">, </string>
     <string name="language">Language</string>
