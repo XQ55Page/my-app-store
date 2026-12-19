@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 23,
-      "versionName": "1.8.6",
+      "versionCode": 24,
+      "versionName": "1.8.7",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 904307217,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.6-23/xq55-calendar-1.8.6.apk",
-      "size": 5553742,
-      "changelog": "1.8.6: audit fixes: no calendar reads on the main thread, error messages, coordinate checks, lint clean",
-      "updatedAt": "2026-12-19T03:56:57Z",
-      "release": "xq55-calendar-v1.8.6-23",
+      "assetId": 904407333,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.7-24/xq55-calendar-1.8.7.apk",
+      "size": 5557838,
+      "changelog": "1.8.7: TalkBack reads each day of the month",
+      "updatedAt": "2026-12-19T04:32:57Z",
+      "release": "xq55-calendar-v1.8.7-24",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 6,
-      "versionName": "1.5",
+      "versionCode": 7,
+      "versionName": "1.6",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 904332299,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.5-6/xq55-guard-1.5.apk",
-      "size": 9963992,
-      "changelog": "Connections card in one order, hotspot control, Arabic NFC name, version 1.5",
-      "updatedAt": "2026-12-19T04:06:25Z",
-      "release": "xq55-guard-v1.5-6",
+      "assetId": 904410398,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.6-7/xq55-guard-1.6.apk",
+      "size": 2351563,
+      "changelog": "Shrink code and resources with R8, version 1.6",
+      "updatedAt": "2026-12-19T04:34:08Z",
+      "release": "xq55-guard-v1.6-7",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T04:06:58Z"
+  "generatedAt": "2026-12-19T04:34:45Z"
 }
