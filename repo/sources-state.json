@@ -33,5 +33,10 @@
     "sha": "9748f90967015d5b3b13f4a457b823757fa38baf",
     "package": "com.xq55.calendar",
     "versionCode": 22
+  },
+  "XQ55Page/xq55-guard": {
+    "sha": "f415e9e7c3f5303eb3578d7d77a1331a59c47523",
+    "package": "com.xq55.guard",
+    "versionCode": 2
   }
 }
