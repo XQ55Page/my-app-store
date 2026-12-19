@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 14,
-      "versionName": "1.13",
+      "versionCode": 15,
+      "versionName": "1.14",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 905929029,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.13-14/xq55-guard-1.13.apk",
-      "size": 2487745,
-      "changelog": "Language and theme in the three dots menu, version 1.13",
-      "updatedAt": "2026-12-19T12:39:45Z",
-      "release": "xq55-guard-v1.13-14",
+      "assetId": 905995853,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.14-15/xq55-guard-1.14.apk",
+      "size": 2492291,
+      "changelog": "Own three dots menu with icons and right aligned Arabic, icons on every dialog button, version 1.14",
+      "updatedAt": "2026-12-19T12:58:43Z",
+      "release": "xq55-guard-v1.14-15",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T12:50:00Z"
+  "generatedAt": "2026-12-19T12:59:28Z"
 }
