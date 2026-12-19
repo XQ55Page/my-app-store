@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
@@ -381,7 +382,7 @@ private fun AppIcon(app: StoreApp) {
 /**
  * The site's black-and-gold header, as in XQ55 Website: near-black with a soft top glow,
  * the XQ55 logo as a faint gold watermark rising to the top edge, a gold thread underneath,
- * and the logo in its gold badge beside the name. Reaches up behind the status bar.
+ * and the store's own icon beside the name. Reaches up behind the status bar.
  */
 @Composable
 fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
@@ -424,11 +425,12 @@ fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
         contentAlignment = Alignment.CenterStart,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(44.dp).clip(CardShape)
-                    .background(Brush.linearGradient(listOf(c.goldLight, c.goldMid, c.goldDark)))
-                    .padding(7.dp),
-            ) { Image(logo, contentDescription = null, modifier = Modifier.fillMaxSize()) }
+            // The store's own icon, as on the home screen: both layers are 108 units with the
+            // visible part in the middle 72, so they are drawn at 108/72 of the badge and cut to it.
+            Box(Modifier.size(44.dp).clip(CardShape), contentAlignment = Alignment.Center) {
+                Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.requiredSize(66.dp))
+                Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(66.dp))
+            }
             Spacer(Modifier.width(12.dp))
             Text(
                 buildAnnotatedString {
