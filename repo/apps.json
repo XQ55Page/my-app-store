@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 11,
-      "versionName": "1.10",
+      "versionCode": 12,
+      "versionName": "1.11",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 905369792,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.10-11/xq55-guard-1.10.apk",
-      "size": 2397181,
-      "changelog": "App bar with name and logo, block mirroring and casting, version 1.10",
-      "updatedAt": "2026-12-19T09:52:47Z",
-      "release": "xq55-guard-v1.10-11",
+      "assetId": 905543716,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.11-12/xq55-guard-1.11.apk",
+      "size": 2487857,
+      "changelog": "Arrange connections, full app name, picture guide, green service button, version 1.11",
+      "updatedAt": "2026-12-19T10:44:17Z",
+      "release": "xq55-guard-v1.11-12",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T10:39:56Z"
+  "generatedAt": "2026-12-19T10:44:53Z"
 }
