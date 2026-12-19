@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 25,
-      "versionName": "1.8.8",
+      "versionCode": 26,
+      "versionName": "1.8.9",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 904424080,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.8-25/xq55-calendar-1.8.8.apk",
-      "size": 5557838,
-      "changelog": "1.8.8: prayer widget always shows AM and PM",
-      "updatedAt": "2026-12-19T04:39:18Z",
-      "release": "xq55-calendar-v1.8.8-25",
+      "assetId": 904824229,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.8.9-26/xq55-calendar-1.8.9.apk",
+      "size": 5562102,
+      "changelog": "1.8.9: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
+      "updatedAt": "2026-12-19T07:00:50Z",
+      "release": "xq55-calendar-v1.8.9-26",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -39,16 +39,16 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 28,
-      "versionName": "3.7",
+      "versionCode": 29,
+      "versionName": "3.8",
       "name": "XQ55 Click",
       "minSdk": 23,
-      "assetId": 904303016,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v3.7-28/xq55-click-3.7.apk",
+      "assetId": 904817208,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v3.8-29/xq55-click-3.8.apk",
       "size": 63137,
-      "changelog": "3.7: no local number sent abroad when the country code is empty, clear message for a too-long number",
-      "updatedAt": "2026-12-19T03:55:22Z",
-      "release": "xq55-click-v3.7-28",
+      "changelog": "3.8: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
+      "updatedAt": "2026-12-19T06:58:09Z",
+      "release": "xq55-click-v3.8-29",
       "about": {
         "ar": "راسل رقماً غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -93,16 +93,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 34,
-      "versionName": "0.8.5",
+      "versionCode": 35,
+      "versionName": "0.8.6",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 904328902,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.8.5-34/xq55-keyboard-0.8.5.apk",
-      "size": 34645927,
-      "changelog": "0.8.5: audit fixes — keystore errors keep data, clipboard load/retry, translate crash and wrong-field result, digits by field, no TTS of passwords, no-suggestion fields, emoji backspace, Arabic texts",
-      "updatedAt": "2026-12-19T04:05:12Z",
-      "release": "xq55-keyboard-v0.8.5-34",
+      "assetId": 904820318,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.8.6-35/xq55-keyboard-0.8.6.apk",
+      "size": 34650023,
+      "changelog": "0.8.6: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
+      "updatedAt": "2026-12-19T06:59:31Z",
+      "release": "xq55-keyboard-v0.8.6-35",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T05:22:36Z"
+  "generatedAt": "2026-12-19T07:01:39Z"
 }
