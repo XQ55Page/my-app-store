@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 4,
-      "versionName": "1.3",
+      "versionCode": 5,
+      "versionName": "1.4",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 904039337,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.3-4/xq55-guard-1.3.apk",
-      "size": 9922640,
-      "changelog": "Card title icons are decorative for screen readers",
-      "updatedAt": "2026-12-19T02:19:50Z",
-      "release": "xq55-guard-v1.3-4",
+      "assetId": 904280597,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.4-5/xq55-guard-1.4.apk",
+      "size": 9955688,
+      "changelog": "Add Wi-Fi, Bluetooth, NFC controls and a USB card, version 1.4",
+      "updatedAt": "2026-12-19T03:46:50Z",
+      "release": "xq55-guard-v1.4-5",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T02:20:16Z"
+  "generatedAt": "2026-12-19T03:47:30Z"
 }
