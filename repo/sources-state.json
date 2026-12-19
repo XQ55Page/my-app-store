@@ -10,9 +10,9 @@
     "versionCode": 19
   },
   "XQ55Page/xq55-docs": {
-    "sha": "be8ebfbf3cd5e7a50f9ab22eda07932367256cd8",
+    "sha": "72229b577d390fc74b579bbec22157fd978110a0",
     "package": "com.xq55.docs",
-    "versionCode": 36
+    "versionCode": 37
   },
   "XQ55Page/xq55-website": {
     "sha": "fa1eb05b208218d25af921395ad3a2d77f7d59fc",
@@ -35,8 +35,8 @@
     "versionCode": 25
   },
   "XQ55Page/xq55-guard": {
-    "sha": "80cb551f24c507ec253665c3af3e50e386c152fc",
+    "sha": "81174cdff6561db9c0fb0c8dfc0df8cbc254cb09",
     "package": "com.xq55.guard",
-    "versionCode": 7
+    "versionCode": 8
   }
 }

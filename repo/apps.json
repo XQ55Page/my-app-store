@@ -57,16 +57,16 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 36,
-      "versionName": "4.5",
+      "versionCode": 37,
+      "versionName": "4.6",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 899201354,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v4.5-36/xq55-docs-4.5.apk",
+      "assetId": 904471049,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v4.6-37/xq55-docs-4.6.apk",
       "size": 249345,
-      "changelog": "4.5: merge accepts images by type or name, Recent and Favorites re-read files on refresh, last page always saved, print cancel during layout, ignore repeated share taps, short temp names for long file names",
-      "updatedAt": "2026-12-18T03:46:12Z",
-      "release": "xq55-docs-v4.5-36",
+      "changelog": "4.6: full-height buttons again, grid thumbnails after preview, safer share, delete and purge",
+      "updatedAt": "2026-12-19T04:56:15Z",
+      "release": "xq55-docs-v4.6-37",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 7,
-      "versionName": "1.6",
+      "versionCode": 8,
+      "versionName": "1.7",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 904410398,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.6-7/xq55-guard-1.6.apk",
+      "assetId": 904475325,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.7-8/xq55-guard-1.7.apk",
       "size": 2351563,
-      "changelog": "Shrink code and resources with R8, version 1.6",
-      "updatedAt": "2026-12-19T04:34:08Z",
-      "release": "xq55-guard-v1.6-7",
+      "changelog": "Arabic names for GPS and USB, version 1.7",
+      "updatedAt": "2026-12-19T04:57:42Z",
+      "release": "xq55-guard-v1.7-8",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-19T04:39:40Z"
+  "generatedAt": "2026-12-19T04:58:22Z"
 }
